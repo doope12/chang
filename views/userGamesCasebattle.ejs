@@ -1,0 +1,148 @@
+<div class="flex column gap-2">
+	<div class="flex column gap-4">
+        <div class="flex column gap-2">
+            <div class="flex column gap-4 bg-card bg-opacity-50 rounded-1 b-l2 pt-8 pb-4 pl-4 pr-4">
+                <div class="flex column gap-4 items-center">
+                    <div class="flex column gap-2 items-center">
+                        <div class="avatar-field tier-<%= response.user.user.level.tier %>">
+                            <img class="avatar icon-huge rounded-full" src="<%= response.user.user.avatar %>">
+                        </div>
+
+                        <div class="flex justify-center gap-2 text-bold font-10">
+                            <div class="text-capitalised chat-link-<%= response.user.user.rank %>"><%= response.user.user.rank %></div>
+
+                            <div class="ellipsis"><%= response.user.user.name %></div>
+                        </div>
+
+                        <div class="level-bar flex items-center gap-1">
+                            <div class="text-bold">Lvl. <%= Math.min(response.user.user.level.level + 1, 100) - 1 %></div>
+
+                            <div class="progress-container rounded-0">
+                                <% var style = 'style="width: ' + response.user.user.level.progress + '%;"'; %>
+
+                                <div class="progress-bar transition-2 linear rounded-0" <%- style %>></div>
+                                <div class="progress-content flex row justify-center items-center gap-1 text-bold">
+                                    <span><%= response.user.user.level.have %></span>
+                                    <span>/</span>
+                                    <span><%= response.user.user.level.next %></span>
+                                </div>
+                            </div>
+
+                            <div class="text-bold"><%= Math.min(response.user.user.level.level + 1, 100) %></div>
+                        </div>
+                    </div>
+
+                    <% if(account.permissions.view_user){ %>
+                        <a href="/admin/users/<%= response.user.user.userid %>" target="_blank"><button class="button button-primary shadow-2">Manage</button></a>
+                    <% } %>
+                </div>
+
+                <div class="flex responsive row gap-2 items-center justify-between">
+                    <div class="text-muted-foreground">Member since <%= response.user.user.created %></div>
+                    <div><span class="text-muted-foreground">User ID:</span> <%= response.user.user.userid %></div>
+                </div>
+            </div>
+
+            <div class="flex responsive row gap-2">
+                <div class="flex column items-center gap-1 bg-card bg-opacity-50 rounded-1 b-l2 p-4 width-full">
+                    <div class="text-muted-foreground text-bold">Deposited</div>
+                    <div class="flex row items-center justify-center gap-1">
+                        <div class="coin main"></div>
+                        <span class="text-primary font-10"><%= response.user.stats.deposited %></span>
+                    </div>
+                </div>
+
+                <div class="flex column items-center gap-1 bg-card bg-opacity-50 rounded-1 b-l2 p-4 width-full">
+                    <div class="text-muted-foreground text-bold">Withdrawn</div>
+                    <div class="flex row items-center justify-center gap-1">
+                        <div class="coin main"></div>
+                        <span class="text-primary font-10"><%= response.user.stats.withdrawn %></span>
+                    </div>
+                </div>
+
+                <div class="flex column items-center gap-1 bg-card bg-opacity-50 rounded-1 b-l2 p-4 width-full">
+                    <div class="text-muted-foreground text-bold">Wagered</div>
+                    <div class="flex row items-center justify-center gap-1">
+                        <div class="coin main"></div>
+                        <span class="text-primary font-10"><%= response.user.stats.wagered %></span>
+                    </div>
+                </div>
+
+                <div class="flex column items-center gap-1 bg-card bg-opacity-50 rounded-1 b-l2 p-4 width-full">
+                    <div class="text-muted-foreground text-bold">Profit</div>
+                    <div class="flex row items-center justify-center gap-1">
+                        <div class="coin main"></div>
+                        <span class="text-primary font-10"><%= response.user.stats.profit %></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="account-tabs top flex wrap row gap-2 bb-l2">
+            <a href="/user/<%= response.user.user.userid %>/inventory"><button class="button">Inventory</button></a>
+            <a href="/user/<%= response.user.user.userid %>/deposits"><button class="button">Balance History</button></a>
+            <a href="/user/<%= response.user.user.userid %>/games"><button class="button active">Games History</button></a>
+            <a href="/user/<%= response.user.user.userid %>/transactions"><button class="button">Transactions History</button></a>
+        </div>
+
+        <div class="flex responsive row gap-4">
+            <div class="account-tabs flex wrap column gap-2 pr-4 br-l2">
+                <% settings.games.original.forEach(function(item){ %>
+                    <a href="/user/<%= response.user.user.userid %>/games/<%= item.game %>"><button class="button <% if(response.user.games.game == item.game){ %>active<% } %>"><%= item.name %></button></a>
+                <% }); %>
+            </div>
+
+            <div class="table-container width-full">
+                <div class="table-header">
+                    <div class="table-row">
+                        <div class="table-column text-left">Id</div>
+                        <div class="table-column text-left">Amount</div>
+                        <div class="table-column text-left">Winning</div>
+                        <div class="table-column text-left">Result</div>
+                        <div class="table-column text-left">Date</div>
+                    </div>
+                </div>
+
+                <div class="table-body" id="user_casebattle_history">
+                    <% if(response.user.games.list.length > 0){ %>
+                        <% response.user.games.list.forEach(function(item){ %>
+                            <div class="table-row <%= { win: 'text-success', loss: 'text-danger' }[item.status] %>">
+                                <div class="table-column text-left">#<%= item.id %></div>
+                                <div class="table-column text-left"><%= item.amount %></div>
+                                <div class="table-column text-left"><%= item.winning %></div>
+                                <div class="table-column text-left"><%= { win: 'Win', loss: 'Loss' }[item.status] %></div>
+                                <div class="table-column text-left"><%= item.date %></div>
+                            </div>
+                        <% }); %>
+                    <% } else { %>
+                        <div class="table-row">
+                            <div class="table-column text-center">No data found</div>
+                        </div>
+                    <% } %>
+                </div>
+
+                <div class="table-footer">
+                    <div class="flex items-center justify-center bg-secondary p-2">
+                        <div class="pagination-content flex row gap-2" id="pagination_user_casebattle_history">
+                            <div class="pagination-item flex items-center justify-center" data-page="1">«</div>
+
+                            <div class="flex row gap-1">
+                                <% var imin_page = response.user.games.page - 3; %>
+                                <% var imax_page = response.user.games.page + 3; %>
+
+                                <% var min_page = Math.max(1, imin_page - (imax_page > response.user.games.pages ? imax_page - response.user.games.pages : 0)); %>
+                                <% var max_page = Math.min(response.user.games.pages, imax_page + (imin_page < 1 ? 1 - imin_page : 0)); %>
+
+                                <% for(var i = min_page; i <= max_page; i++){ %>
+                                    <div class="pagination-item flex items-center justify-center <% if(response.user.games.page == i) { %>active<% } %>" data-page="<%= i %>"><%= i %></div>
+                                <% } %>
+                            </div>
+
+                            <div class="pagination-item flex items-center justify-center" data-page="<%= response.user.games.pages %>">»</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,112 @@
+<div class="flex column gap-2">
+    <div class="flex justify-between responsive gap-2">
+        <div class="flex row gap-2">
+            <a href="/admin/casecreator/edit/cases"><button class="button button-accent shadow-2">Cases</button></a>
+            <a href="/admin/casecreator/edit/dailycases"><button class="button button-accent shadow-2 active">Daily Cases</button></a>
+        </div>
+
+        <div class="flex row gap-2">
+            <button class="button button-primary shadow-2" data-modal="show" data-id="#modal_casecreator_categories">Manage Categories</button>
+            <a href="/admin/casecreator/create"><button class="button button-primary shadow-2">Create Cases</button></a>
+        </div>
+    </div>
+
+    <div class="flex items-start column gap-2">
+        <%- include('../components/inputField.ejs', {
+            type: 'text',
+            placeholder: 'Case name',
+            id: 'casecreator_case_name',
+            errors: [ 'required' ]
+        }); %>
+
+        <div class="file_field transition-5" data-border="#de4c41">
+            <div class="field_container">
+                <div class="field_content">
+                    <input type="file" class="field_element_input" id="casecreator_case_image" accept="image/*" value="">
+                    <div class="field_file">
+                        <div class="field_file_source"><img src=""></div>
+                    </div>
+
+                    <div class="field_label active transition-5">Case image</div>
+                </div>
+
+                <div class="field_extra">
+                    <button class="field_element_file button button-primary shadow-2 width-full">Choose File</button>
+                </div>
+            </div>
+
+            <div class="field_bottom"></div>
+        </div>
+
+        <%- include('../components/inputField.ejs', {
+            type: 'text',
+            placeholder: 'Level',
+            id: 'casecreator_case_level',
+            value: 0,
+            errors: [ 'required' ]
+        }); %>
+
+        <div class="flex column gap-1 width-full">
+            <div class="flex row responsive gap-2">
+                <%- include('../components/inputField.ejs', {
+                    type: 'text',
+                    placeholder: 'Search Item',
+                    id: 'casecreator_items_search'
+                }); %>
+
+                <%- include('../components/dropdownField.ejs', {
+                    type: 'bottom',
+                    placeholder: 'Game',
+                    id: 'casecreator_items_game',
+                    items: [
+                        { name: 'Counter-Strike 2', value: 'cs2' },
+                        { name: 'Rust', value: 'rust' }
+                    ]
+                }); %>
+
+                <%- include('../components/dropdownField.ejs', {
+                    type: 'bottom',
+                    placeholder: 'Order by',
+                    id: 'casecreator_items_order',
+                    items: [
+                        { name: 'Name A-Z', value: 0 },
+                        { name: 'Name Z-A', value: 1 },
+                        { name: 'Price acending', value: 2 },
+                        { name: 'Price descending', value: 3 }
+                    ]
+                }); %>
+            </div>
+
+            <div id="casecreator_items">
+                <div class="in-grid flex justify-center items-center font-8 p-4 history_message">No cases found</div>
+            </div>
+
+            <div class="flex items-center justify-center bg-secondary p-2 rounded-0">
+                <div class="pagination-content flex row gap-2 width-full" id="pagination_casecreator_items">
+                    <div class="flex row gap-2 justify-between items-center width-full">
+                        <div class="pagination-item flex items-center justify-center" data-page="1">«</div>
+
+                        <div class="bg-card rounded-1 b-l2 pl-2 pr-2 flex row items-center justify-center height-full">1/1</div>
+
+                        <div class="pagination-item flex items-center justify-center" data-page="1">»</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <div class="table-body" id="casecreator_case_items">
+                    <div class="in-grid bg-card flex justify-center items-center font-8 p-4 history_message">No items selected</div>
+                </div>
+            </div>
+
+            <div class="flex row justify-between items-center gap-2">
+                <div class="flex row justify-center items-center gap-2">
+                    <div class="bg-secondary p-2 rounded-0">Total Odds: <span id="casecreator_chance">0.00</span>%</div>
+                    <div class="bg-secondary p-2 rounded-0">Case Price: <span id="casecreator_price">N/A</span></div>
+                </div>
+
+                <button class="button button-primary shadow-2 disabled" id="casecreator_case_edit">Edit Case</button>
+            </div>
+        </div>
+    </div>
+</div>

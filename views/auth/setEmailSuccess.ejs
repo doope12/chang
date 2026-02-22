@@ -1,0 +1,10 @@
+<div class="width-full text-center text-bold font-10">Email Confirmation Sent</div>
+
+<div><span class="text-muted-foreground">An email with a confirmation link is on way to </span><%= response.email %></div>
+
+<div class="text-muted-foreground">If you don't receive an email soon, check that the email address you entered is correct, check your spam folder or reach out to support if the issue persist.</div>
+
+<div class="flex row gap-1 justify-center items-center width-full">
+    <span class="text-muted-foreground font-8">Don't want to register anymore?</span>
+    <a href="/auth/logout?returnUrl=<%= response.returnUrl %>"><div class="font-8">Log Out</div></a>
+</div>

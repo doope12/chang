@@ -1,0 +1,77 @@
+<div class="flex column items-center gap-4">
+	<div class="flex justify-start width-full">
+		<a href="/deposit"><button class="site-button black"><i class="fa fa-arrow-left mr-1"></i> Back to Options</button></a>
+	</div>
+
+	<div class="flex column gap-2 width-6 responsive overflow-a">
+		<div class="text-left">
+			<div class="font-10 text-bold">Deposit with <%= response.name %></div>
+
+			<div class="font-6 text-gray">You will receive coins automatically after sending <%= app.paths[2].toUpperCase() %> to the address displayed below.</div>
+		</div>
+
+        <script>
+            $(document).ready(function() {
+                $(".qrcode-crypto").empty();
+
+                var qrcode = new QRCode($(".qrcode-crypto")[0], {
+                    text: "<%= response.payment.address %>",
+                    width: 150,
+                    height: 150,
+                });
+            });
+        </script>
+
+        <div class="bg-light-transparent text-left rounded-1 b-d2 p-4 currency-panel">
+            <div class="flex row gap-2 responsive">
+                <div class="qrcode m-a qrcode-crypto qrcode-<%= app.paths[2] %>"></div>
+
+                <div class="flex column gap-2">
+                    <div class="font-8 text-bold">Send <span class="text-color"><%= response.payment.value %> <%= app.paths[2].toUpperCase() %></span> (+fee) via <span class="text-color"><%= response.network %></span> network to wallet address:</div>
+
+                    <div class="flex row items-center gap-2">
+                        <div class="input_field transition-5" data-border="#de4c41">
+                            <div class="field_container">
+                                <div class="field_content">
+                                    <input type="text" class="field_element_input" id="crypto_deposit_address" value="<%= response.payment.address %>" readonly="">
+
+                                    <div class="field_label transition-5">Wallet address</div>
+                                </div>
+
+                                <div class="field_extra"></div>
+                            </div>
+
+                            <div class="field_bottom"></div>
+                        </div>
+
+                        <button type="button" class="site-button payment-button" data-copy="input" data-input="#crypto_deposit_address">Copy</button>
+                    </div>
+
+                    <div class="font-6 text-warning">Please check the token <%= response.name %>, network <%= response.network %> and address carefully, it is not possible to recover funds sent to the wrong address.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-light-transparent flex row justify-between rounded-1 b-d2 p-4">
+            <div class="flex column gap-1">
+                <div class="text-gray text-bold">You receive (network fee excluded):</div>
+
+                <div class="flex row items-center gap-1 font-10">
+                    <div class="coins"></div>
+                    <span><%= response.payment.amount %></span>
+                </div>
+            </div>
+
+            <a href="/deposit/crypto/<%= app.paths[2] %>"><button type="button" class="site-button payment-button">Back</button></a>
+        </div>
+
+        <div class="bg-light-transparent text-left rounded-1 b-d2 p-4">
+            <div class="font-8 text-bold">This address is for one-time use only. Do not send multiple deposits to the same address.</div>
+        </div>
+
+        <div class="flex column items-center gap-1 width-full">
+            <div class="font-6 text-gray">Your payment will be processed through <%= app.abbreviation %></div>
+            <div class="font-6 text-gray">By purchasing coins on <%= app.abbreviation %>, I attest that I agree to the <a class="text-underline text-color" href="/tos" target="_blank">Terms of Service</a> in full.</div>
+        </div>
+	</div>
+</div>

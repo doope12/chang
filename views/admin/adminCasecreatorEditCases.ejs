@@ -1,0 +1,17 @@
+<div class="flex column gap-2">
+    <div class="flex justify-between responsive gap-2">
+        <div class="flex row gap-2">
+            <a href="/admin/casecreator/edit/cases"><button class="button button-accent shadow-2 active">Cases</button></a>
+            <a href="/admin/casecreator/edit/dailycases"><button class="button button-accent shadow-2">Daily Cases</button></a>
+        </div>
+
+        <div class="flex row gap-2">
+            <button class="button button-primary shadow-2" data-modal="show" data-id="#modal_casecreator_categories">Manage Categories</button>
+            <a href="/admin/casecreator/create"><button class="button button-primary shadow-2">Create Cases</button></a>
+        </div>
+    </div>
+
+    <div class="height-full" id="casecreator_cases">
+        <div class="in-grid flex justify-center items-center font-8 p-4 history_message">No cases found</div>
+    </div>
+</div>

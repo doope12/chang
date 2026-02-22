@@ -1,0 +1,57 @@
+<div class="flex column justify-center gap-2">
+	<div class="carousel rounded-1">
+		<div class="content flex row justify-between items-center">
+			<div class="action bg-secondary bg-opacity-50 flex justify-center items-center" data-type="left">
+				<i class="fa fa-angle-left" aria-hidden="true"></i>
+			</div>
+
+			<div class="list">
+				<div class="item active" data-page="crypto" data-index="0">
+					<div class="slot flex column items-start justify-between text-left">
+						<div class="flex column items-start gap-2">
+							<div class="title text-bold font-20 text-blue">TRUE CRYPTO CASINO</div>
+							<div class="description">Enjoy <span class="text-blue">blazing fast</span> transactions with <span class="text-blue">most popular</span> cryptocurrencies exclusive on <%= app.name %></div>
+						</div>
+
+						<a href="/deposit"><button class="button button-info shadow-2 large">Start Playing</button></a>
+					</div>
+				</div>
+
+				<div class="item" data-page="affiliates" data-index="1">
+					<div class="slot flex column items-start justify-between text-left">
+						<div class="flex column items-start gap-2">
+							<div class="title text-bold font-20 text-orange">BIG AFFILIATES REWARDS</div>
+							<div class="description">We give up to <span class="text-orange"><%= response.home.affiliates.commissions.bet %>% commission</span> of your friends bets and up to <span class="text-orange"><%= response.home.affiliates.commissions.deposit %>% commission</span> of your friends deposits!</div>
+						</div>
+
+						<a href="/deposit"><button class="button button-warning shadow-2 large">Start Playing</button></a>
+					</div>
+				</div>
+			</div>
+
+			<div class="action bg-secondary bg-opacity-50 flex justify-center items-center" data-type="right">
+				<i class="fa fa-angle-right" aria-hidden="true"></i>
+			</div>
+		</div>
+	</div>
+
+	<div class="flex column height-full width-full overflow-a p-2 gap-4 text-left">
+        <div class="section flex column gap-2">
+            <div class="flex row justify-start items-center gap-2">
+                <div class="flex column gap-1">
+                    <div class="title">Originals</div>
+                    <div class="description text-muted-foreground">Play one of our original games!</div>
+                </div>
+            </div>
+
+            <div class="home-games">
+                <% settings.games.original.forEach(function(item){ %>
+                    <%- include('./components/homeGame.ejs', { ...item, ...{
+                        image: '/img/games/original/' + item.game + '.jpg',
+                        enable: item.enable || account.permissions.play_disabled
+                    } }); %>
+                <% }); %>
+            </div>
+        </div>
+	</div>
+</div>

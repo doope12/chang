@@ -1,0 +1,68 @@
+<div class="footer">
+	<div class="flex column gap-6">
+		<div class="footer-top flex row justify-between gap-6 responsive">
+			<div class="footer-logo flex column gap-4">
+				<div class="justify-center">
+					<a class="justify-center flex" href="/">
+						<img src="/img/logo.png">
+					</a>
+				</div>
+
+				<div>Your favorite place to trade & win skins!</div>
+			</div>
+
+			<div class="footer-grid flex row gap-2">
+				<div class="column flex column items-start gap-4">
+					<div class="title font-9 text-bold">Support</div>
+
+					<div class="flex column text-left gap-2">
+						<a class="text-muted-foreground" href="/faq">FAQ</a>
+						<a class="text-muted-foreground" href="/tos">Terms of Service</a>
+						<a class="text-muted-foreground" href="/support">Support</a>
+					</div>
+				</div>
+
+				<div class="column flex column items-start gap-4">
+					<div class="title font-9 text-bold">Games</div>
+
+					<div class="flex column text-left gap-2">
+                    <% settings.games.original.forEach(function(item){ %>
+                        <% if(item.enable || account.permissions.play_disabled){ %>
+                            <a class="text-muted-foreground" href="/<%= item.game %>"><%= item.name %></a>
+                        <% } %>
+                    <% }); %>
+					</div>
+				</div>
+
+                <div class="column flex column items-start gap-4">
+					<div class="title font-9 text-bold">Informations</div>
+
+					<div class="flex column text-left gap-2">
+						<a class="text-muted-foreground" href="/fair">Provably Fair</a>
+						<a class="text-muted-foreground" href="/leaderboard">Leaderboard</a>
+						<a class="text-muted-foreground" href="/rewards">Rewards</a>
+						<a class="text-muted-foreground" href="/affiliates">Affiliates</a>
+					</div>
+				</div>
+
+				<div class="column flex column items-start gap-4">
+					<div class="title font-9 text-bold">Context</div>
+
+					<div class="flex column text-left gap-2">
+						<a class="text-muted-foreground" href="<%= app.links.twitter_page %>" target="_blank"><i class="fa fa-twitter mr-2" aria-hidden="true"></i> Twitter</a>
+						<a class="text-muted-foreground" href="<%= app.links.steam_group %>" target="_blank"><i class="fa fa-steam mr-2" aria-hidden="true"></i> Steam</a>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="footer-bottom flex justify-between items-center responsive gap-2 pt-2 bt-l2">
+			<div class="flex row items-center gap-4">
+				<div class="bg-primary bg-opacity-50 pt-1 pb-1 pr-2 pl-2 rounded-0 text-bold">+18</div>
+				<div class="text-muted-foreground">© <%= new Date().getFullYear() %> <%= app.name %>. All rights reserved.</div>
+			</div>
+
+			<img src="/img/fair.png">
+		</div>
+	</div>
+</div>

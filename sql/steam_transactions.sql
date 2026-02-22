@@ -1,0 +1,21 @@
+CREATE TABLE `steam_transactions` (
+    `id` bigint(32) NOT NULL AUTO_INCREMENT,
+    `status` bigint(32) NOT NULL DEFAULT 0,
+    `type` varchar(256) NOT NULL,
+    `refill` bigint(32) NOT NULL DEFAULT 0,
+    `userid` varchar(36) NOT NULL,
+    `name` varchar(256) NOT NULL,
+    `avatar` text NOT NULL,
+    `xp` bigint(32) NOT NULL,
+    `steamid` varchar(17) NOT NULL,
+    `items` text NOT NULL,
+    `amount` decimal(32,2) NOT NULL,
+    `code` varchar(24) NOT NULL,
+    `game` varchar(256) NOT NULL,
+    `tradeofferid` varchar(32) NOT NULL,
+    `tradeid` varchar(32) DEFAULT NULL,
+    `botsteamid` varchar(17) NOT NULL,
+    `update` bigint(32) NOT NULL,
+    `time` bigint(32) NOT NULL,
+    UNIQUE KEY `id` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf16 COLLATE=utf16_general_ci;

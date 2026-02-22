@@ -1,0 +1,14 @@
+<div class="roulette-jackpot flex column gap-4 justify-center items-center" id="roulette_jackpot">
+    <div class="flex row gap-2 justify-center items-center" id="roulette_jackpot_greens">
+        <% for(var i = 1; i <= 3; i++) { %>
+            <div class="item shadow-2 flex items-center justify-center <% if(greens >= i) { %>active<% } %>" data-green="<%= i %>"></div>
+        <% } %>
+    </div>
+
+    <div class="roulette-jackpot-info flex row items-center justify-center gap-1">
+        <div class="coin main"></div>
+        <span class="amount" id="roulette_jackpot_total"><%= amount %></span>
+
+        <div class="text-muted-foreground font-10 pointer" id="roulette_jackpot_history"><i class="fa fa-info-circle" aria-hidden="true"></i></div>
+    </div>
+</div>

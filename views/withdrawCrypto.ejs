@@ -1,0 +1,82 @@
+<div class="flex column items-center gap-4">
+	<div class="flex justify-start width-full">
+		<a href="/withdraw"><button class="button button-accent shadow-2"><i class="fa fa-arrow-left mr-1"></i> Back to Options</button></a>
+	</div>
+
+	<div class="crypto-panel flex column gap-2 width-8 responsive overflow-a">
+		<div class="flex column gap-1">
+			<div class="font-10 text-bold mb-2">Withdraw with <%= response.withdraw.currency %></div>
+
+			<div class="font-6 text-muted-foreground">All <%= response.withdraw.currency %> withdrawals are sent instantly.</div>
+		</div>
+
+		<div class="flex column gap-2 bg-card bg-opacity-50 text-left rounded-1 b-d2 p-4">
+			<div class="flex column gap-2">
+                <div class="font-8 text-bold"><%= response.withdraw.currency %> wallet address</div>
+
+                <div class="flex column gap-1">
+                    <div class="font-6 text-muted-foreground">Please enter the <%= response.withdraw.currency %> wallet address you want the withdrawal to be sent to.</div>
+                    <div class="font-6 text-muted-foreground">All withdraws more than <%= response.withdraw.manually.amount %> coins, require manually confirmations and checks.</div>
+                </div>
+
+                <%- include('./components/inputField.ejs', {
+                    type: 'text',
+                    placeholder: 'Your personal ' + app.paths[2].toUpperCase() + ' withdraw address',
+                    id: 'currency_withdraw_address',
+                    errors: [ 'required' ]
+                }); %>
+            </div>
+
+			<div class="flex row gap-2 responsive">
+				<%- include('./components/inputField.ejs', {
+                    type: 'text',
+                    placeholder: 'Withdraw Amount',
+                    currency: 'main',
+                    id: 'currency_withdraw_amount',
+                    value: '100.00',
+                    attributes: [
+                        { name: 'data-conversion', value: 'from' },
+                        { name: 'data-currency', value: app.paths[2] },
+                        { name: 'data-amount', value: 'withdraw_crypto' }
+                    ],
+                    errors: [ 'required', 'number', 'greater', 'lesser' ]
+                }); %>
+
+                <%- include('./components/inputField.ejs', {
+                    type: 'text',
+                    placeholder: 'Receive',
+                    currency: app.paths[2],
+                    attributes: [
+                        { name: 'data-conversion', value: 'to' },
+                        { name: 'data-currency', value: app.paths[2] }
+                    ],
+                    errors: [ 'number' ]
+                }); %>
+
+                <%- include('./components/inputField.ejs', {
+                    type: 'text',
+                    placeholder: 'Receive (estimated)',
+                    currency: app.paths[2],
+                    attributes: [
+                        { name: 'data-conversion', value: 'estimated' },
+                        { name: 'data-currency', value: app.paths[2] }
+                    ],
+                    errors: [ 'number' ]
+                }); %>
+			</div>
+
+            <div class="flex column gap-1">
+                <div class="font-6 text-warning">This action is irreversible. Please make sure the provided information is correct. Any additional network fees will be deducted from the cashout amount.</div>
+                <div class="font-6 text-warning">You cannot withdraw or transfer your funds to another account. You must withdraw your funds to a personal wallet.</div>
+            </div>
+
+			<button type="button" class="button button-primary shadow-2 large width-full" id="crypto_withdraw" data-currency="<%= app.paths[2] %>">Withdraw</button>
+
+            <div class="flex row justify-center gap-1"><span class="text-muted-foreground">Est. Network Fee:</span><% if(response.withdraw.fee){ %><span class="text-bold">$<%= response.withdraw.fee %></span><% } else { %><span class="text-bold">N/A</span><% } %></div>
+		</div>
+
+        <div class="flex column items-center gap-1 width-full">
+            <div class="font-6 text-muted-foreground">Your payment will be processed through <%= app.abbreviation %>.</div>
+        </div>
+	</div>
+</div>

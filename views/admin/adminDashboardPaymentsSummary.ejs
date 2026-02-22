@@ -1,0 +1,183 @@
+<div class="flex column gap-2">
+	<div class="flex row gap-2">
+		<a href="/admin/dashboard/summary"><button class="button button-accent shadow-2">Summary</button></a>
+		<a href="/admin/dashboard/games"><button class="button button-accent shadow-2">Games</button></a>
+		<a href="/admin/dashboard/payments"><button class="button button-accent shadow-2 active">Payments</button></a>
+	</div>
+
+	<div class="flex row gap-2">
+        <a href="/admin/dashboard/payments/deposits"><button class="button button-accent shadow-2">Deposits</button></a>
+        <a href="/admin/dashboard/payments/withdrawals"><button class="button button-accent shadow-2">Withdrawals</button></a>
+	</div>
+
+    <div class="flex responsive row gap-4 width-full">
+        <div class="dashboard-stats-grid">
+            <div class="dashboard-stats flex column items-center justify-between bg-card bg-opacity-50 b-l2 pl-2 pr-2 rounded-0" data-stats="total_deposits">
+                <div class="text-primary flex items-center height-full font-12"><span class="stats">0.00</span></div>
+                <div class="text-bold text-center width-full p-2 bt-l2">Total Deposits</div>
+            </div>
+
+            <div class="dashboard-stats flex column items-center justify-between bg-card bg-opacity-50 b-l2 pl-2 pr-2 rounded-0" data-stats="count_deposits">
+                <div class="text-primary flex items-center height-full font-12"><span class="stats">0</span></div>
+                <div class="text-bold text-center width-full p-2 bt-l2">Count Deposits</div>
+            </div>
+
+            <div class="dashboard-stats flex column items-center justify-between bg-card bg-opacity-50 b-l2 pl-2 pr-2 rounded-0" data-stats="total_withdrawals">
+                <div class="text-primary flex items-center height-full font-12"><span class="stats">0.00</span></div>
+                <div class="text-bold text-center width-full p-2 bt-l2">Total Withdrawals</div>
+            </div>
+
+            <div class="dashboard-stats flex column items-center justify-between bg-card bg-opacity-50 b-l2 pl-2 pr-2 rounded-0" data-stats="count_withdrawals">
+                <div class="text-primary flex items-center height-full font-12"><span class="stats">0</span></div>
+                <div class="text-bold text-center width-full p-2 bt-l2">Count Withdrawals</div>
+            </div>
+
+            <div class="dashboard-stats flex column items-center justify-between bg-card bg-opacity-50 b-l2 pl-2 pr-2 rounded-0" data-stats="offers_profit">
+                <div class="text-primary flex items-center height-full font-12"><span class="stats">0.00</span></div>
+                <div class="text-bold text-center width-full p-2 bt-l2">Profit</div>
+            </div>
+        </div>
+
+        <div class="dashboard-chart-grid">
+            <div class="dashboard-chart flex column items-start gap-2 bg-card bg-opacity-50 b-l2 pl-2 pr-2 pb-2 rounded-0" data-graph="deposit_count">
+                <div class="flex row gap-2 justify-between items-center width-full">
+                    <div class="text-bold font-10">Deposit Count</div>
+
+                    <%- include('../components/dropdownField.ejs', {
+                        type: 'bottom',
+                        classes: [ 'dashboard-graph' ],
+                        items: [
+                            { name: 'This Day', value: 'day' },
+                            { name: 'This Week', value: 'week' },
+                            { name: 'This Month', value: 'month' },
+                            { name: 'This Year', value: 'year' }
+                        ]
+                    }); %>
+                </div>
+
+                <div class="width-full height-full relative">
+                    <div class="dashboard-loader hidden bg-card bg-opacity-50 flex justify-center items-center">
+                        <div class="loader">
+                            <div class="loader-part loader-part-1">
+                                <div class="loader-dot loader-dot-1"></div>
+                                <div class="loader-dot loader-dot-2"></div>
+                            </div>
+
+                            <div class="loader-part loader-part-2">
+                                <div class="loader-dot loader-dot-1"></div>
+                                <div class="loader-dot loader-dot-2"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <canvas id="dashboard_chart_deposit_count"></canvas>
+                </div>
+            </div>
+
+            <div class="dashboard-chart flex column items-start gap-2 bg-card bg-opacity-50 b-l2 pl-2 pr-2 pb-2 rounded-0" data-graph="deposit_total">
+                <div class="flex row gap-2 justify-between items-center width-full">
+                    <div class="text-bold font-10">Deposit Total</div>
+
+                    <%- include('../components/dropdownField.ejs', {
+                        type: 'bottom',
+                        classes: [ 'dashboard-graph' ],
+                        items: [
+                            { name: 'This Day', value: 'day' },
+                            { name: 'This Week', value: 'week' },
+                            { name: 'This Month', value: 'month' },
+                            { name: 'This Year', value: 'year' }
+                        ]
+                    }); %>
+                </div>
+
+                <div class="width-full height-full relative">
+                    <div class="dashboard-loader hidden bg-card bg-opacity-50 flex justify-center items-center">
+                        <div class="loader">
+                            <div class="loader-part loader-part-1">
+                                <div class="loader-dot loader-dot-1"></div>
+                                <div class="loader-dot loader-dot-2"></div>
+                            </div>
+
+                            <div class="loader-part loader-part-2">
+                                <div class="loader-dot loader-dot-1"></div>
+                                <div class="loader-dot loader-dot-2"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <canvas id="dashboard_chart_deposit_total"></canvas>
+                </div>
+            </div>
+
+            <div class="dashboard-chart flex column items-start gap-2 bg-card bg-opacity-50 b-l2 pl-2 pr-2 pb-2 rounded-0" data-graph="withdraw_count">
+                <div class="flex row gap-2 justify-between items-center width-full">
+                    <div class="text-bold font-10">Withdraw Count</div>
+
+                    <%- include('../components/dropdownField.ejs', {
+                        type: 'bottom',
+                        classes: [ 'dashboard-graph' ],
+                        items: [
+                            { name: 'This Day', value: 'day' },
+                            { name: 'This Week', value: 'week' },
+                            { name: 'This Month', value: 'month' },
+                            { name: 'This Year', value: 'year' }
+                        ]
+                    }); %>
+                </div>
+
+                <div class="width-full height-full relative">
+                    <div class="dashboard-loader hidden bg-card bg-opacity-50 flex justify-center items-center">
+                        <div class="loader">
+                            <div class="loader-part loader-part-1">
+                                <div class="loader-dot loader-dot-1"></div>
+                                <div class="loader-dot loader-dot-2"></div>
+                            </div>
+
+                            <div class="loader-part loader-part-2">
+                                <div class="loader-dot loader-dot-1"></div>
+                                <div class="loader-dot loader-dot-2"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <canvas id="dashboard_chart_withdraw_count"></canvas>
+                </div>
+            </div>
+
+            <div class="dashboard-chart flex column items-start gap-2 bg-card bg-opacity-50 b-l2 pl-2 pr-2 pb-2 rounded-0" data-graph="withdraw_total">
+                <div class="flex row gap-2 justify-between items-center width-full">
+                    <div class="text-bold font-10">Withdraw Total</div>
+
+                    <%- include('../components/dropdownField.ejs', {
+                        type: 'bottom',
+                        classes: [ 'dashboard-graph' ],
+                        items: [
+                            { name: 'This Day', value: 'day' },
+                            { name: 'This Week', value: 'week' },
+                            { name: 'This Month', value: 'month' },
+                            { name: 'This Year', value: 'year' }
+                        ]
+                    }); %>
+                </div>
+
+                <div class="width-full height-full relative">
+                    <div class="dashboard-loader hidden bg-card bg-opacity-50 flex justify-center items-center">
+                        <div class="loader">
+                            <div class="loader-part loader-part-1">
+                                <div class="loader-dot loader-dot-1"></div>
+                                <div class="loader-dot loader-dot-2"></div>
+                            </div>
+
+                            <div class="loader-part loader-part-2">
+                                <div class="loader-dot loader-dot-1"></div>
+                                <div class="loader-dot loader-dot-2"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <canvas id="dashboard_chart_withdraw_total"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

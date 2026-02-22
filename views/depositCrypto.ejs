@@ -1,0 +1,106 @@
+<div class="flex column items-center gap-4">
+	<div class="flex justify-start width-full">
+		<a href="/deposit"><button class="button button-accent shadow-2"><i class="fa fa-arrow-left mr-1"></i> Back to Options</button></a>
+	</div>
+
+	<div class="crypto-panel flex column gap-2 width-8 responsive overflow-a" id="crypto_deposit_panel">
+		<div class="flex column gap-1">
+			<div class="font-10 text-bold">Deposit with <%= response.deposit.name %></div>
+
+			<div class="font-6 text-muted-foreground">You will receive coins automatically after sending <%= app.paths[2].toUpperCase() %> to the address displayed below.</div>
+		</div>
+
+        <div class="submit flex column gap-2">
+            <div class="flex column gap-2 bg-card bg-opacity-50 text-left rounded-1 b-d2 p-4">
+                <div class="flex column gap-2">
+                    <div class="font-8 text-bold"><%= response.deposit.name %> deposit amount</div>
+
+                    <%- include('./components/inputField.ejs', {
+                        type: 'text',
+                        placeholder: 'Amount ' + response.deposit.name,
+                        currency: app.paths[2],
+                        id: 'crypto_deposit_value',
+                        attributes: [
+                            { name: 'data-conversion', value: 'to' },
+                            { name: 'data-currency', value: app.paths[2] }
+                        ],
+                        errors: [ 'number' ]
+                    }); %>
+                </div>
+
+                <div class="flex column gap-2">
+                    <div class="font-8 text-bold">You receive (network fee excluded)</div>
+
+                    <div class="flex row items-center gap-2">
+                        <%- include('./components/inputField.ejs', {
+                            type: 'text',
+                            placeholder: 'Amount Coins',
+                            currency: 'main',
+                            value: '10.00',
+                            attributes: [
+                                { name: 'data-conversion', value: 'from' },
+                                { name: 'data-currency', value: app.paths[2] }
+                            ],
+                            errors: [ 'number', 'greater' ]
+                        }); %>
+
+                        <button type="button" class="button button-primary shadow-2 large" id="crypto_deposit" data-currency="<%= app.paths[2] %>">Deposit</button>
+                    </div>
+
+                    <div class="font-6 text-muted-foreground">The exchange rate shown above is an estimate. The final rate is determined by the time of the transaction.</div>
+                </div>
+            </div>
+
+            <div class="bg-card bg-opacity-50 text-left rounded-1 b-d2 p-4">
+                <div class="font-8 text-bold">Only deposit over the <%= response.deposit.network %> Network!</div>
+            </div>
+        </div>
+
+        <div class="payment flex column gap-2">
+            <div class="bg-card bg-opacity-50 text-left rounded-1 b-d2 p-4">
+                <div class="flex row gap-2 responsive">
+                    <div class="crypto-deposit-qrcode <%= app.paths[2] %>" id="crypto_deposit_qrcode"></div>
+
+                    <div class="flex column gap-2">
+                        <div class="font-8 text-bold">Send <span class="text-primary"><span id="crypto_deposit_payment_value">0.00</span> <%= app.paths[2].toUpperCase() %></span> (+fee) via <span class="text-primary"><%= response.deposit.network %></span> network to wallet address:</div>
+
+                        <div class="flex row items-center gap-2">
+                            <%- include('./components/inputField.ejs', {
+                                type: 'text',
+                                placeholder: 'Wallet address',
+                                id: 'crypto_deposit_payment_address'
+                            }); %>
+
+                            <button type="button" class="button button-primary shadow-2 large" data-copy="input" data-input="#crypto_deposit_payment_address">Copy</button>
+                        </div>
+
+                        <div class="font-6 text-warning">Before sending, please check the token <%= response.deposit.name %>, network <%= response.deposit.network %> and address carefully, it is not possible to recover funds sent to the wrong address.</div>
+                        <div class="font-6 text-danger">Important! Check regularly your deposits history from your account page. If your payment is in "Partially Paid" status, please send on same address the difference (+fee), otherwise the payment will not be completed and you will lose the funds sent.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-card bg-opacity-50 flex row justify-between rounded-1 b-d2 p-4">
+                <div class="flex column items-start gap-1">
+                    <div class="text-muted-foreground text-bold">You receive (network fee excluded):</div>
+
+                    <div class="flex row items-center justify-center gap-1">
+                        <div class="coin main"></div>
+                        <span class="font-10" id="crypto_deposit_payment_amount">0.00</span>
+                    </div>
+                </div>
+
+                <button type="button" class="button button-primary shadow-2 large" id="crypto_deposit_back">Back</button>
+            </div>
+
+            <div class="bg-card bg-opacity-50 text-left rounded-1 b-d2 p-4">
+                <div class="font-8 text-bold">This address is for one-time use only. Do not send multiple deposits to the same address.</div>
+            </div>
+        </div>
+
+        <div class="flex column items-center gap-1 width-full">
+            <div class="font-6 text-muted-foreground">Your payment will be processed through <%= app.abbreviation %>.</div>
+            <div class="font-6 text-muted-foreground">By purchasing coins on <%= app.abbreviation %>, I attest that I agree to the <a class="text-underline text-primary" href="/tos" target="_blank">Terms of Service</a> in full.</div>
+        </div>
+	</div>
+</div>

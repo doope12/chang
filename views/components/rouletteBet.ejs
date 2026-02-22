@@ -1,0 +1,12 @@
+<div class="roulette-betitem bg-secondary bg-opacity-50 flex items-center justify-between p-2 rounded-1" data-id="<%= id %>" data-amount="<%= amount %>">
+    <div class="flex items-center gap-1">
+        <%- include('./userAvatar.ejs', { user, size: 'small', classes: [], features: [] }); %>
+
+        <div class="text-left width-full ellipsis"><%= user.name %></div>
+    </div>
+
+    <div class="flex row items-center justify-center gap-1">
+        <div class="coin main"></div>
+        <span><%= amount %></span>
+    </div>
+</div>

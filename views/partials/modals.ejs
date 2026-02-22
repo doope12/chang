@@ -1,0 +1,1481 @@
+<% if(page == 'admin' && app.paths[1] == 'gamebots') { %>
+<div class="modal medium" id="modal_gamebots_moderate">
+	<div class="modal-dialog flex justify-center items-center">
+		<div class="modal-content rounded-1">
+			<div class="modal-header flex items-center justify-between">
+				<div class="modal-title">Moderate bot</div>
+				<div class="modal-close flex justify-center items-center rounded-0" data-modal="hide"><i aria-hidden="true" class="fa fa-times"></i></div>
+			</div>
+			<div class="modal-body text-left">
+				<div class="flex column gap-2 text-left">
+					<div class="flex column items-start gap-2">
+						<div class="text-left font-8">Edit Balance</div>
+
+                        <%- include('../components/inputField.ejs', {
+                            type: 'text',
+                            placeholder: 'Amount',
+                            id: 'admin_gamebots_balance_amount',
+                            value: '0.00',
+                            errors: [ 'required', 'number' ],
+                            features: [
+                                '<button class="button button-primary shadow-2" id="admin_gamebots_balance_edit" data-userid="">Confirm</button>'
+                            ]
+                        }); %>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<% } %>
+
+<% if(page == 'admin' && app.paths[1] == 'casecreator') { %>
+<div class="modal large" id="modal_casecreator_categories">
+	<div class="modal-dialog flex justify-center items-center">
+		<div class="modal-content rounded-1">
+			<div class="modal-header flex items-center justify-between">
+				<div class="modal-title">Manage Categories</div>
+				<div class="modal-close flex justify-center items-center rounded-0" data-modal="hide"><i aria-hidden="true" class="fa fa-times"></i></div>
+			</div>
+			<div class="modal-body text-left">
+				<div class="flex column gap-2 height-full overflow-h">
+					<%- include('../components/inputField.ejs', {
+                        type: 'text',
+                        placeholder: 'Category Name',
+                        id: 'casecreator_category_name',
+                        errors: [ 'required' ],
+                        features: [
+                            '<button class="button button-primary shadow-2" id="casecreator_category_create">Create</button>'
+                        ]
+                    }); %>
+
+					<div id="casecreator_categories_list">
+						<div class="in-grid flex justify-center items-center font-8 p-4 history_message">No unboxing categories found</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<% } %>
+
+<% if(page != 'admin') { %>
+<div class="modal large" id="modal_user_inventory">
+	<div class="modal-dialog flex justify-center items-center">
+		<div class="modal-content rounded-1">
+			<div class="modal-header flex items-center justify-between">
+				<div class="modal-title">Inventory</div>
+				<div class="modal-close flex justify-center items-center rounded-0" data-modal="hide"><i aria-hidden="true" class="fa fa-times"></i></div>
+			</div>
+			<div class="modal-body text-left">
+				<div class="flex column gap-2 height-full overflow-h">
+					<div class="flex row justify-between items-center gap-2 pt-2 pb-2 bb-l2">
+						<div class="bg-card p-2 rounded-0">Inventory value: <span id="inventory_value">0.00</span>$</div>
+
+						<button class="button button-primary shadow-2" id="inventory_sell_all">Sell All</button>
+					</div>
+
+					<div id="inventory_list">
+						<div class="in-grid flex justify-center items-center font-8 p-4 history_message">No items found</div>
+					</div>
+
+					<div class="flex items-center justify-center bg-secondary p-2 bt-l2">
+						<div class="pagination-content flex row gap-2 width-full" id="pagination_inventory_items">
+							<div class="flex row gap-2 justify-between items-center width-full">
+								<div class="pagination-item flex items-center justify-center" data-page="1">«</div>
+
+								<div class="bg-card rounded-1 b-l2 pl-2 pr-2 flex row items-center justify-center height-full">1/1</div>
+
+								<div class="pagination-item flex items-center justify-center" data-page="1">»</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<% } %>
+
+<% if(page != 'admin') { %>
+<div class="modal small" id="modal_offers_pending">
+	<div class="modal-dialog flex justify-center items-center">
+		<div class="modal-content rounded-1">
+			<div class="modal-header flex items-center justify-between">
+				<div class="modal-title">Offer Pending Status</div>
+				<div class="modal-close flex justify-center items-center rounded-0" data-modal="hide"><i aria-hidden="true" class="fa fa-times"></i></div>
+			</div>
+			<div class="modal-body text-left">
+				<div class="offers_pending_method hidden" data-method="steam">
+					<div class="offers_pending_type hidden" data-type="deposit">
+						<div class="offers_pending_status hidden" data-status="-1">
+							<div class="temp-payment-skins-list bundle_items_pending">
+							</div>
+
+							<div class="mt-2 font-8">
+								<div>Your deposit trade offer with id <span class="text-primary">#<span class="offer_id"></span></span> was declined, canceled or rolled back.</div>
+							</div>
+
+							<div class="flex justify-center gap-1 mt-2">
+								<button type="button" class="button button-primary shadow-2" data-modal="hide">OK</button>
+							</div>
+						</div>
+
+						<div class="offers_pending_status hidden" data-status="1">
+							<div class="temp-payment-skins-list bundle_items_pending">
+							</div>
+
+							<div class="bg-primary bg-opacity-50 rounded-1 b-l2 flex items-center justify-center mt-2 text-center font-9 width-full inline-block">
+								<div class="counter_content m-1">Expire in <span class="counter">00:00</span></div>
+							</div>
+
+							<div class="mt-2 font-8">
+								<div>Your deposit trade offer with id <span class="text-primary">#<span class="offer_id"></span></span> and with security code <span class="text-primary offer_code"></span> was sent. Please accept the trade offer until the time expires.</div>
+							</div>
+
+							<div class="flex justify-center gap-1 mt-2">
+								<a class="offer_trade" href="" target="_blank"><button type="button" class="button button-accent shadow-2">Trade Offer</button></a>
+								<button type="button" class="button button-primary shadow-2" data-modal="hide">Close</button>
+							</div>
+						</div>
+
+						<div class="offers_pending_status hidden" data-status="2">
+							<div class="temp-payment-skins-list bundle_items_pending">
+							</div>
+
+							<div class="bg-primary bg-opacity-50 rounded-1 b-l2 flex items-center justify-center mt-2 text-center font-9 width-full inline-block">
+								<div class="counter_content m-1">Clearing in <span class="counter">00d 00h 00m 00s</span></div>
+							</div>
+
+							<div class="mt-2 font-8">
+								<div>Your deposit trade offer with id <span class="text-primary">#<span class="offer_id"></span></span> was successfully accepted, but the trade is now locked while the status of the trade is still in the Trade Protection window.</div>
+							</div>
+
+							<div class="mt-2 font-8">
+								<div>While the trade is under the 7-day protection period, your balance won't be credited right away to keep things secure. Once that week is up, your coins will be automatically credited ready to use like normal.</div>
+							</div>
+
+							<div class="flex justify-center gap-1 mt-2">
+								<button type="button" class="button button-primary shadow-2" data-modal="hide">OK</button>
+							</div>
+						</div>
+
+						<div class="offers_pending_status hidden" data-status="3">
+							<div class="temp-payment-skins-list bundle_items_pending">
+							</div>
+
+							<div class="mt-2 font-8">
+								<div>Your deposit trade offer with id <span class="text-primary">#<span class="offer_id"></span></span> was successfully accepted and completed. <span class="offer_got_coins">You received <span class="offer_coins"></span> coins.</span></div>
+							</div>
+
+							<div class="flex justify-center gap-1 mt-2">
+								<button type="button" class="button button-primary shadow-2" data-modal="hide">OK</button>
+							</div>
+						</div>
+					</div>
+
+					<div class="offers_pending_type hidden" data-type="withdraw">
+						<div class="offers_pending_status hidden" data-status="-1">
+							<div class="temp-payment-skins-list bundle_items_pending">
+							</div>
+
+							<div class="mt-2 font-8">
+								<div>Your withdraw trade offer with id <span class="text-primary">#<span class="offer_id"></span></span> was declined, canceled or rolled back. You received <span class="offer_coins"></span> coins refund.</div>
+							</div>
+
+							<div class="flex justify-center gap-1 mt-2">
+								<button type="button" class="button button-primary shadow-2" data-modal="hide">OK</button>
+							</div>
+						</div>
+
+						<div class="offers_pending_status hidden" data-status="0">
+							<div class="temp-payment-skins-list bundle_items_pending">
+							</div>
+
+							<div class="mt-2 font-8">
+								<div>Your withdraw trade offer with id <span class="text-primary">#<span class="offer_id"></span></span> and with security code <span class="text-primary offer_code"></span> was created and must Steam Guard confirmation. Please wait for bot Steam Guard confirmation.</div>
+							</div>
+
+							<div class="flex justify-center gap-1 mt-2">
+								<button type="button" class="button button-primary shadow-2" data-modal="hide">Close</button>
+							</div>
+						</div>
+
+						<div class="offers_pending_status hidden" data-status="1">
+							<div class="temp-payment-skins-list bundle_items_pending">
+							</div>
+
+							<div class="bg-primary bg-opacity-50 rounded-1 b-l2 flex items-center justify-center mt-2 text-center font-9 width-full inline-block">
+								<div class="counter_content m-1">Expire in <span class="counter">00:00</span></div>
+							</div>
+
+							<div class="mt-2 font-8">
+								<div>Your withdraw trade offer with id <span class="text-primary">#<span class="offer_id"></span></span> and with security code <span class="text-primary offer_code"></span> was sent. Please accept the trade offer until the time expires.</div>
+							</div>
+
+							<div class="flex justify-center gap-1 mt-2">
+								<a class="offer_trade" href="" target="_blank"><button type="button" class="button button-accent shadow-2">Trade Offer</button></a>
+								<button type="button" class="button button-primary shadow-2" data-modal="hide">Close</button>
+							</div>
+						</div>
+
+						<div class="offers_pending_status hidden" data-status="2">
+							<div class="temp-payment-skins-list bundle_items_pending">
+							</div>
+
+							<div class="bg-primary bg-opacity-50 rounded-1 b-l2 flex items-center justify-center mt-2 text-center font-9 width-full inline-block">
+								<div class="counter_content m-1">Clearing in <span class="counter">00d 00h 00m 00s</span></div>
+							</div>
+
+							<div class="mt-2 font-8">
+								<div>Your withdraw trade offer with id <span class="text-primary">#<span class="offer_id"></span></span> was successfully accepted, but the trade is now locked while the status of the trade is still in the Trade Protection window.</div>
+							</div>
+
+							<div class="mt-2 font-8">
+								<div>While the trade is under the 7-day protection period, you are covered to keep things secure. If, for any reason, the trade gets reversed during the protection window, your coins will be sent back to your account. Once that week is up, the withdraw will be marked as completed.</div>
+							</div>
+
+							<div class="flex justify-center gap-1 mt-2">
+								<button type="button" class="button button-primary shadow-2" data-modal="hide">OK</button>
+							</div>
+						</div>
+
+						<div class="offers_pending_status hidden" data-status="3">
+							<div class="temp-payment-skins-list bundle_items_pending">
+							</div>
+
+							<div class="mt-2 font-8">
+								<div>Your withdraw trade offer with id <span class="text-primary">#<span class="offer_id"></span></span> was successfully accepted and completed.</div>
+							</div>
+
+							<div class="flex justify-center gap-1 mt-2">
+								<button type="button" class="button button-primary shadow-2" data-modal="hide">OK</button>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="offers_pending_method hidden" data-method="currency">
+
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<% } %>
+
+<div class="modal medium" id="modal_view_bundle">
+	<div class="modal-dialog flex justify-center items-center">
+		<div class="modal-content rounded-1">
+			<div class="modal-header flex items-center justify-between">
+				<div class="modal-title">View Bundle</div>
+				<div class="modal-close flex justify-center items-center rounded-0" data-modal="hide"><i aria-hidden="true" class="fa fa-times"></i></div>
+			</div>
+			<div class="modal-body text-left">
+				<div class="temp-payment-skins-list bundle-items"></div>
+			</div>
+			<div class="modal-footer text-center">
+				<button type="button" class="button button-primary shadow-2" data-modal="hide">Close</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<% if(page == 'casebattle' && app.paths[1] != 'list' && app.paths[1] != 'create') { %>
+<div class="modal medium" id="modal_fair_round">
+	<div class="modal-dialog flex justify-center items-center">
+		<div class="modal-content rounded-1">
+			<div class="modal-header flex items-center justify-between">
+				<div class="modal-title">Round Results</div>
+				<div class="modal-close flex justify-center items-center rounded-0" data-modal="hide"><i aria-hidden="true" class="fa fa-times"></i></div>
+			</div>
+			<div class="modal-body text-left">
+				<div class="flex column gap-4">
+					<div class="flex column gap-2">
+						<div class="font-6 width-full ellipsis"><span class="text-muted-foreground mr-1">Server Seed (hashed):</span><span class="pointer" id="fair_server_seed_hashed" data-copy="text" data-text="">-</span></div>
+						<div class="font-6 width-full ellipsis"><span class="text-muted-foreground mr-1">Server Seed:</span><span class="pointer" id="fair_server_seed" data-copy="text" data-text="">-</span></div>
+						<div class="font-6 width-full ellipsis"><span class="text-muted-foreground mr-1">Public Seed:</span><span class="pointer" id="fair_public_seed" data-copy="text" data-text="">-</span></div>
+						<div class="font-6 width-full ellipsis"><span class="text-muted-foreground mr-1">Nonce:</span><span class="pointer" id="fair_nonce" data-copy="text" data-text="">-</span></div>
+						<div class="font-6 width-full ellipsis"><span class="text-muted-foreground mr-1">EOS block:</span><a id="fair_block_link" href="" target="_black"><span id="fair_block">-</span></a></div>
+					</div>
+
+					<div class="flex column gap-2" id="fair_draw">
+						<div class="font-6 width-full ellipsis"><span class="text-muted-foreground mr-1">Draw Public Seed:</span><span class="pointer" id="fair_draw_public_seed" data-copy="text" data-text="">-</span></div>
+						<div class="font-6 width-full ellipsis"><span class="text-muted-foreground mr-1">Draw EOS block:</span><a id="fair_draw_block_link" href="" target="_black"><span id="fair_draw_block">-</span></a></div>
+					</div>
+				</div>
+			</div>
+			<div class="modal-footer text-center">
+				<button type="button" class="button button-primary shadow-2" data-modal="hide">Close</button>
+			</div>
+		</div>
+	</div>
+</div>
+<% } %>
+
+<% if(page == 'roulette') { %>
+<div class="modal medium" id="modal_fair_roulette">
+	<div class="modal-dialog flex justify-center items-center">
+		<div class="modal-content rounded-1">
+			<div class="modal-header flex items-center justify-between">
+				<div class="modal-title">Provably Fair</div>
+				<div class="modal-close flex justify-center items-center rounded-0" data-modal="hide"><i aria-hidden="true" class="fa fa-times"></i></div>
+			</div>
+			<div class="modal-body text-left">
+				<div class="flex column gap-4">
+					<%- include('../components/inputField.ejs', {
+                        type: 'text',
+                        placeholder: 'Round Id',
+                        id: 'roulette_info_id',
+                        value: 'hidden',
+                        readonly: true
+                    }); %>
+
+                    <%- include('../components/inputField.ejs', {
+                        type: 'text',
+                        placeholder: 'Public Seed',
+                        id: 'roulette_info_public_seed',
+                        value: 'hidden',
+                        readonly: true,
+                        features: [
+                            '<button class="button" data-copy="input" data-input="#roulette_info_public_seed">Copy</button>'
+                        ]
+                    }); %>
+				</div>
+			</div>
+			<div class="modal-footer text-center">
+				<button type="button" class="button button-primary shadow-2" data-modal="hide">Close</button>
+			</div>
+		</div>
+	</div>
+</div>
+<% } %>
+
+<% if(page == 'blackjack') { %>
+<div class="modal medium" id="modal_fair_blackjack">
+	<div class="modal-dialog flex justify-center items-center">
+		<div class="modal-content rounded-1">
+			<div class="modal-header flex items-center justify-between">
+				<div class="modal-title">Provably Fair</div>
+				<div class="modal-close flex justify-center items-center rounded-0" data-modal="hide"><i aria-hidden="true" class="fa fa-times"></i></div>
+			</div>
+			<div class="modal-body text-left">
+				<div class="flex column gap-4">
+					<%- include('../components/inputField.ejs', {
+						type: 'text',
+						placeholder: 'Round Id',
+						id: 'blackjack_fair_id',
+						value: 'hidden',
+						readonly: true
+					}); %>
+
+					<%- include('../components/inputField.ejs', {
+						type: 'text',
+						placeholder: 'Server Seed (hashed)',
+						id: 'blackjack_fair_server_seed_hashed',
+						value: 'hidden',
+						readonly: true,
+						features: [
+							'<button class="button" data-copy="input" data-input="#blackjack_fair_server_seed_hashed">Copy</button>'
+						]
+					}); %>
+
+					<%- include('../components/inputField.ejs', {
+						type: 'text',
+						placeholder: 'Server Seed',
+						id: 'blackjack_fair_server_seed',
+						value: 'hidden',
+						readonly: true,
+						features: [
+							'<button class="button" data-copy="input" data-input="#blackjack_fair_server_seed">Copy</button>'
+						]
+					}); %>
+
+					<%- include('../components/inputField.ejs', {
+						type: 'text',
+						placeholder: 'Client Seed',
+						id: 'blackjack_fair_client_seed',
+						value: 'hidden',
+						readonly: true,
+						features: [
+							'<button class="button" data-copy="input" data-input="#blackjack_fair_client_seed">Copy</button>'
+						]
+					}); %>
+
+					<%- include('../components/inputField.ejs', {
+						type: 'text',
+						placeholder: 'Nonce',
+						id: 'blackjack_fair_nonce',
+						value: 'hidden',
+						readonly: true
+					}); %>
+
+					<%- include('../components/inputField.ejs', {
+						type: 'text',
+						placeholder: 'Combined Seed',
+						id: 'blackjack_fair_combined_seed',
+						value: 'hidden',
+						readonly: true,
+						features: [
+							'<button class="button" data-copy="input" data-input="#blackjack_fair_combined_seed">Copy</button>'
+						]
+					}); %>
+
+					<%- include('../components/inputField.ejs', {
+						type: 'text',
+						placeholder: 'Salt',
+						id: 'blackjack_fair_salt',
+						value: 'hidden',
+						readonly: true,
+						features: [
+							'<button class="button" data-copy="input" data-input="#blackjack_fair_salt">Copy</button>'
+						]
+					}); %>
+
+					<%- include('../components/textareaField.ejs', {
+						name: 'Deck Order',
+						id: 'blackjack_fair_deck',
+						value: '',
+						readonly: true,
+						classes: [],
+						errors: [],
+						attributes: [],
+						features: [
+							'<button class="button" data-copy="input" data-input="#blackjack_fair_deck">Copy</button>'
+						]
+					}); %>
+				</div>
+			</div>
+			<div class="modal-footer text-center">
+				<button type="button" class="button button-primary shadow-2" data-modal="hide">Close</button>
+			</div>
+		</div>
+	</div>
+</div>
+<% } %>
+
+<% if(page == 'baccarat') { %>
+<div class="modal medium" id="modal_fair_baccarat">
+	<div class="modal-dialog flex justify-center items-center">
+		<div class="modal-content rounded-1">
+			<div class="modal-header flex items-center justify-between">
+				<div class="modal-title">Provably Fair</div>
+				<div class="modal-close flex justify-center items-center rounded-0" data-modal="hide"><i aria-hidden="true" class="fa fa-times"></i></div>
+			</div>
+			<div class="modal-body text-left">
+				<div class="flex column gap-4">
+					<%- include('../components/inputField.ejs', {
+						type: 'text',
+						placeholder: 'Round Id',
+						id: 'baccarat_fair_id',
+						value: 'hidden',
+						readonly: true
+					}); %>
+
+					<%- include('../components/inputField.ejs', {
+						type: 'text',
+						placeholder: 'Server Seed (hashed)',
+						id: 'baccarat_fair_server_seed_hashed',
+						value: 'hidden',
+						readonly: true,
+						features: [
+							'<button class="button" data-copy="input" data-input="#baccarat_fair_server_seed_hashed">Copy</button>'
+						]
+					}); %>
+
+					<%- include('../components/inputField.ejs', {
+						type: 'text',
+						placeholder: 'Server Seed',
+						id: 'baccarat_fair_server_seed',
+						value: 'hidden',
+						readonly: true,
+						features: [
+							'<button class="button" data-copy="input" data-input="#baccarat_fair_server_seed">Copy</button>'
+						]
+					}); %>
+
+					<%- include('../components/inputField.ejs', {
+						type: 'text',
+						placeholder: 'Client Seed',
+						id: 'baccarat_fair_client_seed',
+						value: 'hidden',
+						readonly: true,
+						features: [
+							'<button class="button" data-copy="input" data-input="#baccarat_fair_client_seed">Copy</button>'
+						]
+					}); %>
+
+					<%- include('../components/inputField.ejs', {
+						type: 'text',
+						placeholder: 'Nonce',
+						id: 'baccarat_fair_nonce',
+						value: 'hidden',
+						readonly: true
+					}); %>
+
+					<%- include('../components/inputField.ejs', {
+						type: 'text',
+						placeholder: 'Combined Seed',
+						id: 'baccarat_fair_combined_seed',
+						value: 'hidden',
+						readonly: true,
+						features: [
+							'<button class="button" data-copy="input" data-input="#baccarat_fair_combined_seed">Copy</button>'
+						]
+					}); %>
+
+					<%- include('../components/inputField.ejs', {
+						type: 'text',
+						placeholder: 'Salt',
+						id: 'baccarat_fair_salt',
+						value: 'hidden',
+						readonly: true,
+						features: [
+							'<button class="button" data-copy="input" data-input="#baccarat_fair_salt">Copy</button>'
+						]
+					}); %>
+
+					<%- include('../components/textareaField.ejs', {
+						name: 'Deck Order',
+						id: 'baccarat_fair_deck',
+						value: '',
+						readonly: true,
+						classes: [],
+						errors: [],
+						attributes: [],
+						features: [
+							'<button class="button" data-copy="input" data-input="#baccarat_fair_deck">Copy</button>'
+						]
+					}); %>
+				</div>
+			</div>
+			<div class="modal-footer text-center">
+				<button type="button" class="button button-primary shadow-2" data-modal="hide">Close</button>
+			</div>
+		</div>
+	</div>
+</div>
+<% } %>
+
+<% if(page != 'admin') { %>
+<div class="modal large" id="modal_dailycases_cases">
+	<div class="modal-dialog flex justify-center items-center">
+		<div class="modal-content rounded-1">
+			<div class="modal-header flex items-center justify-between">
+				<div class="modal-title">Daily Cases</div>
+				<div class="modal-close flex justify-center items-center rounded-0" data-modal="hide"><i aria-hidden="true" class="fa fa-times"></i></div>
+			</div>
+			<div class="modal-body text-left">
+				<div id="dailycases_cases">
+					<div class="in-grid flex justify-center items-center font-8 p-4 history_message">No daily cases found</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<% } %>
+
+<% if(page != 'admin') { %>
+<div class="modal large" id="modal_dailycases_case">
+	<div class="modal-dialog flex justify-center items-center">
+		<div class="modal-content rounded-1">
+			<div class="modal-header flex items-center justify-between">
+				<div class="modal-title">Daily Cases - <span id="dailycases_case_name">none</span></div>
+				<div class="modal-close flex justify-center items-center rounded-0" data-modal="hide"><i aria-hidden="true" class="fa fa-times"></i></div>
+			</div>
+			<div class="modal-body text-left">
+				<div class="dailycases-case relative mt-2 transition-5" id="dailycases_case">
+					<div class="group-reel flex" id="dailycases_spinner">
+						<div class="flex" id="dailycases_field"></div>
+					</div>
+
+					<div class="shadow shadow-left"></div>
+					<div class="shadow shadow-right"></div>
+
+					<div class="absolute top-0 bottom-0 left-0 right-0 flex justify-center">
+						<div class="pointer flex items-center"></div>
+					</div>
+				</div>
+
+				<div class="mt-2 text-center">
+					<button class="button button-pink shadow-2" id="dailycases_open" data-id="">OPEN CASE (LVL. <span id="dailycases_case_level">0</span>)</button>
+				</div>
+
+				<div class="mt-2 p-2">
+					<div class="text-left font-9">This case contains:</div>
+
+					<div class="dailycases-list" id="dailycases_list"></div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<% } %>
+
+<% if(page == 'roulette') { %>
+<div class="modal medium" id="modal_roulette_jackpot">
+	<div class="modal-dialog flex justify-center items-center">
+		<div class="modal-content rounded-1">
+			<div class="modal-header flex items-center justify-between">
+				<div class="modal-title">Triple Green Bonus</div>
+				<div class="modal-close flex justify-center items-center rounded-0" data-modal="hide"><i aria-hidden="true" class="fa fa-times"></i></div>
+			</div>
+			<div class="modal-body text-left">
+				<div class="flex column gap-2 overflow-a height-full">
+					<div class="flex column gap-1">
+						<div class="text-left text-muted-foreground text-indent-1">A portion (1%) of all bets placed on the roulette will be added to the Triple Green Bonus pot.</div>
+						<div class="text-left text-muted-foreground text-indent-1">Once there is three greens in a row, the Triple Green Bonus pot will be distributed to all players who have placed a bet on during all of these rounds.</div>
+					</div>
+
+					<div>
+						<div class="table-container">
+							<div class="table-header">
+								<div class="table-row">
+									<div class="table-column text-left">Bonus Amount</div>
+									<div class="table-column text-left">Winners</div>
+									<div class="table-column text-left">Date</div>
+									<div class="table-column text-right">Details</div>
+								</div>
+							</div>
+
+							<div class="table-body" id="roulette_jackpot_history_list">
+								<div class="table-row">
+									<div class="table-column text-center text-center">No data found</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="modal large" id="modal_roulette_jackpot_winners">
+	<div class="modal-dialog flex justify-center items-center">
+		<div class="modal-content rounded-1">
+			<div class="modal-header flex items-center justify-between">
+				<div class="modal-title">Triple Green Bonus Winners</div>
+				<div class="modal-close flex justify-center items-center rounded-0" data-modal="hide"><i aria-hidden="true" class="fa fa-times"></i></div>
+			</div>
+			<div class="modal-body text-left">
+				<div class="flex column gap-2 overflow-a">
+					<div class="table-container">
+						<div class="table-header">
+							<div class="table-row">
+								<div class="table-column text-left">User</div>
+								<div class="table-column text-left">Bet Amount</div>
+								<div class="table-column text-right">Winnings</div>
+							</div>
+						</div>
+
+						<div class="table-body" id="roulette_jackpot_winners_list">
+							<div class="table-row">
+								<div class="table-column text-center text-center">No data found</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<% } %>
+
+<% if(page == 'casebattle' && app.paths[1] == 'create') { %>
+<div class="modal large" id="modal_casebattle_add">
+	<div class="modal-dialog flex justify-center items-center">
+		<div class="modal-content rounded-1">
+			<div class="modal-header flex items-center justify-between">
+				<div class="modal-title">Select Cases</div>
+				<div class="modal-close flex justify-center items-center rounded-0" data-modal="hide"><i aria-hidden="true" class="fa fa-times"></i></div>
+			</div>
+			<div class="modal-body">
+				<div class="flex column gap-2 overflow-h">
+					<div class="flex row responsive justify-between gap-2 bg-card p-2">
+						<div class="flex column justify-between gap-2">
+							<div class="text-primary text-bold">Total Cost</div>
+
+                            <div class="flex row items-center justify-center gap-1">
+                                <div class="coin main"></div>
+                                <span class="text-bold font-8" id="casebattle_add_total">0.00</span>
+                            </div>
+						</div>
+
+						<button class="button button-primary shadow-2" id="casebattle_add_confirm">Confirm</button>
+					</div>
+
+					<div class="flex row responsive gap-2">
+						<%- include('../components/inputField.ejs', {
+                            type: 'text',
+                            placeholder: 'Search Case',
+                            id: 'casebattle_add_search'
+                        }); %>
+
+                        <%- include('../components/dropdownField.ejs', {
+                            type: 'bottom',
+                            placeholder: 'Game',
+                            id: 'casebattle_add_game',
+                            items: [
+                                { name: 'Counter-Strike 2', value: 'cs2' },
+                                { name: 'Rust', value: 'rust' }
+                            ]
+                        }); %>
+
+                        <%- include('../components/dropdownField.ejs', {
+                            type: 'bottom',
+                            placeholder: 'Order by',
+                            id: 'casebattle_add_order',
+                            items: [
+                                { name: 'Name A-Z', value: 0 },
+                                { name: 'Name Z-A', value: 1 },
+                                { name: 'Price acending', value: 2 },
+                                { name: 'Price descending', value: 3 }
+                            ]
+                        }); %>
+					</div>
+
+					<div id="casebattle_add_list">
+						<div class="in-grid flex justify-center items-center font-8 p-4 history_message">No cases found</div></div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<% } %>
+
+<% if(page == 'admin' && app.paths[1] == 'settings') { %>
+<div class="modal medium" id="modal_tracking_joins_dashboard">
+	<div class="modal-dialog flex justify-center items-center">
+		<div class="modal-content rounded-1">
+			<div class="modal-header flex items-center justify-between">
+				<div class="modal-title">Dashboard Tracking Joins</div>
+				<div class="modal-close flex justify-center items-center rounded-0" data-modal="hide"><i aria-hidden="true" class="fa fa-times"></i></div>
+			</div>
+			<div class="modal-body">
+				<div class="dashboard-chart flex column items-start gap-2" data-graph="tracking_joins" data-id="0">
+                    <div class="flex row gap-2 justify-between items-center width-full">
+                        <div class="text-bold font-10">Tracking Joins</div>
+
+                        <%- include('../components/dropdownField.ejs', {
+                            type: 'bottom',
+                            classes: [ 'dashboard-graph' ],
+                            items: [
+                                { name: 'This Day', value: 'day' },
+                                { name: 'This Week', value: 'week' },
+                                { name: 'This Month', value: 'month' },
+                                { name: 'This Year', value: 'year' }
+                            ]
+                        }); %>
+                    </div>
+
+                    <div class="width-full height-full relative">
+                        <div class="dashboard-loader hidden bg-card bg-opacity-50 flex justify-center items-center">
+                            <div class="loader">
+                                <div class="loader-part loader-part-1">
+                                    <div class="loader-dot loader-dot-1"></div>
+                                    <div class="loader-dot loader-dot-2"></div>
+                                </div>
+
+                                <div class="loader-part loader-part-2">
+                                    <div class="loader-dot loader-dot-1"></div>
+                                    <div class="loader-dot loader-dot-2"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <canvas id="dashboard_chart_tracking_joins"></canvas>
+                    </div>
+                </div>
+			</div>
+			<div class="modal-footer text-center">
+				<button type="button" class="button button-primary shadow-2" data-modal="hide">Close</button>
+			</div>
+		</div>
+	</div>
+</div>
+<% } %>
+
+<div class="modal small" id="modal_confirm_action">
+	<div class="modal-dialog flex justify-center items-center">
+		<div class="modal-content rounded-1">
+			<div class="modal-header flex items-center justify-between">
+				<div class="modal-title">Confirmation</div>
+				<div class="modal-close flex justify-center items-center rounded-0" data-modal="hide"><i aria-hidden="true" class="fa fa-times"></i></div>
+			</div>
+			<div class="modal-body text-left">
+				<div class="text-center mb-2">Do you confirm your next action?</div>
+
+				<div class="grid split-column-2 gap-1">
+					<button class="button button-accent shadow-2" id="confirm_action_no" data-modal="hide">Cancel</button>
+					<button class="button button-primary shadow-2" id="confirm_action_yes" data-modal="hide">Confirm</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="modal small" id="modal_confirm_identity">
+	<div class="modal-dialog flex justify-center items-center">
+		<div class="modal-content rounded-1">
+			<div class="modal-header flex items-center justify-between">
+				<div class="modal-title">Confirmation</div>
+				<div class="modal-close flex justify-center items-center rounded-0" data-modal="hide"><i aria-hidden="true" class="fa fa-times"></i></div>
+			</div>
+			<div class="modal-body text-left">
+				<div class="text-center mb-2">Confirm your identity by providing a secret code!</div>
+
+                <%- include('../components/inputField.ejs', {
+                    type: 'password',
+                    placeholder: 'Secret',
+                    id: 'confirm_identity_secret',
+                    errors: [ 'required' ]
+                }); %>
+
+				<div class="grid split-column-2 gap-1 mt-2">
+					<button class="button button-accent shadow-2" id="confirm_identity_no" data-modal="hide">Cancel</button>
+					<button class="button button-primary shadow-2" id="confirm_identity_yes" data-modal="hide">Confirm</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<% if(page != 'admin') { %>
+<div class="modal small" id="modal_error_insufficient_balance">
+	<div class="modal-dialog flex justify-center items-center">
+		<div class="modal-content rounded-1">
+			<div class="modal-header flex items-center justify-between">
+				<div class="modal-title">Oops, your balance is too low</div>
+				<div class="modal-close flex justify-center items-center rounded-0" data-modal="hide"><i aria-hidden="true" class="fa fa-times"></i></div>
+			</div>
+			<div class="modal-body text-left">
+				<div class="text-left mb-2">You need <span class="amount">0.00</span> coins more to continue your action.</div>
+
+				<div class="flex justify-center items-center">
+					<a href="/deposit"><button class="button button-primary shadow-2">Deposit</button></a>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<% } %>
+
+<% if(page != 'admin') { %>
+<div class="modal small" id="modal_error_withdraw_rollover">
+	<div class="modal-dialog flex justify-center items-center">
+		<div class="modal-content rounded-1">
+			<div class="modal-header flex items-center justify-between">
+				<div class="modal-title">Play through required</div>
+				<div class="modal-close flex justify-center items-center rounded-0" data-modal="hide"><i aria-hidden="true" class="fa fa-times"></i></div>
+			</div>
+			<div class="modal-body text-left">
+                <div class="flex column gap-1 mb-2">
+                    <div class="text-left text-muted-foreground">You have recently deposited or claimed a reward. We require you to play through this amount one time before withdrawing to prevent abuse.</div>
+				    <div class="text-left">You must play through with <span class="amount">0.00</span> coins more to unlock the withdraw.</div>
+                </div>
+
+				<div class="flex justify-center items-center">
+					<a href="/"><button class="button button-primary shadow-2">Play</button></a>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<% } %>
+
+<% if(page != 'admin') { %>
+<div class="modal small" id="modal_error_auth">
+	<div class="modal-dialog flex justify-center items-center">
+		<div class="modal-content rounded-1">
+			<div class="modal-header flex items-center justify-between">
+				<div class="modal-title">Sign in</div>
+				<div class="modal-close flex justify-center items-center rounded-0" data-modal="hide"><i aria-hidden="true" class="fa fa-times"></i></div>
+			</div>
+			<div class="modal-body text-left">
+				<div class="text-left mb-2">Please sign in to start playing!</div>
+
+				<div class="flex justify-center items-center">
+					<a href="/login?returnUrl=/<%= app.paths.join('/') %>"><button class="button button-primary shadow-2">Sign In</button></a>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<% } %>
+
+<% if((page == 'deposit' || page == 'withdraw') && app.paths[1] == 'steam') { %>
+<div class="modal small" id="modal_error_bind_steam">
+	<div class="modal-dialog flex justify-center items-center">
+		<div class="modal-content rounded-1">
+			<div class="modal-header flex items-center justify-between">
+				<div class="modal-title">Oops, action required</div>
+				<div class="modal-close flex justify-center items-center rounded-0" data-modal="hide"><i aria-hidden="true" class="fa fa-times"></i></div>
+			</div>
+			<div class="modal-body text-left">
+				<div class="text-left mb-2">To continue loading your Steam inventory, please bind your Steam account.</div>
+
+				<div class="flex justify-center items-center">
+					<a href="/auth/steam?link=true&returnUrl=/<%= app.paths.join('/') %>">
+						<button class="button button-primary shadow-2 width-full">Bind with Steam</button>
+					</a>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="modal medium" id="modal_error_steam_tradelink">
+	<div class="modal-dialog flex justify-center items-center">
+		<div class="modal-content rounded-1">
+			<div class="modal-header flex items-center justify-between">
+				<div class="modal-title">Oops, action required</div>
+				<div class="modal-close flex justify-center items-center rounded-0" data-modal="hide"><i aria-hidden="true" class="fa fa-times"></i></div>
+			</div>
+			<div class="modal-body text-left">
+				<div class="text-left mb-2">To continue loading your Steam inventory, please confirm your valid Steam Trade Link.</div>
+
+                <%- include('../components/inputField.ejs', {
+                    type: 'text',
+                    placeholder: 'Steam Trade Link',
+                    classes: [ 'steam_tradelink' ],
+                    value: user ? user.tradekink : null,
+                    errors: [ 'default_steam_trade_link', 'steam_trade_link' ],
+                    features: [
+                        '<button class="button button-primary shadow-2" id="save_steam_tradelink">Confirm</button>'
+                    ]
+                }); %>
+			</div>
+		</div>
+	</div>
+</div>
+<% } %>
+
+<% if((page == 'deposit' || page == 'withdraw') && app.paths[1] == 'p2p') { %>
+<div class="modal medium" id="modal_error_steam_webapi_token">
+	<div class="modal-dialog flex justify-center items-center">
+		<div class="modal-content rounded-1">
+			<div class="modal-header flex items-center justify-between">
+				<div class="modal-title">Oops, action required</div>
+				<div class="modal-close flex justify-center items-center rounded-0" data-modal="hide"><i aria-hidden="true" class="fa fa-times"></i></div>
+			</div>
+			<div class="modal-body text-left">
+				<div class="overflow-a height-full flex column gap-2">
+					<div class="text-left text-indent-1">To continue loading your Steam inventory, please confirm your valid Steam WebAPI Token.</div>
+
+                    <div class="text-left text-indent-1">In order to list on our platform, you will need to provide your Steam WebAPI token. Please follow the steps below directly from your desktop or laptop device to obtain it:</div>
+
+					<ol class="bg-card flex column gap-4 pt-4 pb-4 rounded-1" type="1">
+						<li>Make sure that you are signed in to Steam in your browser</li>
+						<li>Visit <a class="text-primary text-underline" href="https://steamcommunity.com/pointssummary/ajaxgetasyncconfig" target="_blank">https://steamcommunity.com/pointssummary/ajaxgetasyncconfig</a></li>
+						<li>Copy your 'webapi_token'</li>
+						<li>You are ready to trade!</li>
+					</ol>
+
+                    <%- include('../components/inputField.ejs', {
+                        type: 'text',
+                        placeholder: 'Steam WebAPI Token',
+                        classes: [ 'steam_webapi_token' ],
+                        value: user ? user.webapi_token : null,
+                        errors: [ 'default_steam_webapi_token', 'steam_webapi_token' ],
+                        features: [
+                            '<button class="button button-primary shadow-2" id="save_steam_webapi_token">Confirm</button>'
+                        ]
+                    }); %>
+
+					<div class="flex column gap-1">
+						<div class="text-left text-muted-foreground text-indent-1">Do not share this Steam WebAPI Token with anyone else. Our staff will never ask you for it.</div>
+						<div class="text-left text-muted-foreground text-indent-1">Do not revoke or change your Steam WebAPI Token during a trade as you may lose your items and coins.</div>
+						<div class="text-left text-muted-foreground text-indent-1">Steam WebAPI Tokens are temporary and require daily updates.</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<% } %>
+
+<% if(page == 'deposit' && app.paths[1] == 'steam') { %>
+<div class="modal medium" id="modal_steam_webapi_token">
+	<div class="modal-dialog flex justify-center items-center">
+		<div class="modal-content rounded-1">
+			<div class="modal-header flex items-center justify-between">
+				<div class="modal-title">Missing items?</div>
+				<div class="modal-close flex justify-center items-center rounded-0" data-modal="hide"><i aria-hidden="true" class="fa fa-times"></i></div>
+			</div>
+			<div class="modal-body text-left">
+				<div class="overflow-a height-full flex column gap-2">
+					<div class="text-left text-indent-1">We require your Steam token to retrieve any items added to your Steam inventory within the last 10 days. We suggest you to add your WebApi token to have a better and smoother experience.</div>
+
+                    <div class="text-left text-indent-1">In order to list on our platform, you will need to provide your Steam WebAPI token. Please follow the steps below directly from your desktop or laptop device to obtain it:</div>
+
+					<ol class="bg-card flex column gap-4 pt-4 pb-4 rounded-1" type="1">
+						<li>Make sure that you are signed in to Steam in your browser</li>
+						<li>Visit <a class="text-primary text-underline" href="https://steamcommunity.com/pointssummary/ajaxgetasyncconfig" target="_blank">https://steamcommunity.com/pointssummary/ajaxgetasyncconfig</a></li>
+						<li>Copy your 'webapi_token'</li>
+						<li>You are ready to trade!</li>
+					</ol>
+
+                    <%- include('../components/inputField.ejs', {
+                        type: 'text',
+                        placeholder: 'Steam WebAPI Token',
+                        classes: [ 'steam_webapi_token' ],
+                        value: user ? user.webapi_token : null,
+                        errors: [ 'default_steam_webapi_token', 'steam_webapi_token' ],
+                        features: [
+                            '<button class="button button-primary shadow-2" id="save_steam_webapi_token">Confirm</button>'
+                        ]
+                    }); %>
+
+					<div class="flex column gap-1">
+						<div class="text-left text-muted-foreground text-indent-1">Do not share this Steam WebAPI Token with anyone else. Our staff will never ask you for it.</div>
+						<div class="text-left text-muted-foreground text-indent-1">Do not revoke or change your Steam WebAPI Token during a trade as you may lose your items and coins.</div>
+						<div class="text-left text-muted-foreground text-indent-1">Steam WebAPI Tokens are temporary and require daily updates.</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<% } %>
+
+<% if(page == 'account' || ((page == 'deposit' || page == 'withdraw') && app.paths[1] == 'p2p')) { %>
+<div class="modal large" id="modal_instructions_steam_webapi_token">
+	<div class="modal-dialog flex justify-center items-center">
+		<div class="modal-content rounded-1">
+			<div class="modal-header flex items-center justify-between">
+				<div class="modal-title">Steam WebAPI Token</div>
+				<div class="modal-close flex justify-center items-center rounded-0" data-modal="hide"><i aria-hidden="true" class="fa fa-times"></i></div>
+			</div>
+			<div class="modal-body text-left">
+				<div class="flex column gap-2 overflow-a height-full">
+					<div class="text-left text-muted-foreground text-indent-1">Following the recent changes to Steam's API, the traditional methods that were used by many peer-to-peer trading platforms to facilitate P2P Trading is no longer supported.</div>
+					<div class="text-left text-muted-foreground text-indent-1">As a temporary measure to address these recent changes, we've introduced an alternative method that involves some extra steps from you. It's important to understand that these steps are only necessary if you're listing skins on our P2P Trading Platform. However, if you're simply purchasing skins and not listing them, you won't need to follow these additional steps.</div>
+					<div class="text-left text-muted-foreground text-indent-1">In order to list on our platform, you will need to provide your Steam WebAPI token. Please follow the steps below directly from your desktop or laptop device to obtain it:</div>
+
+					<ol class="bg-card flex column gap-4 pt-4 pb-4 rounded-1" type="1">
+						<li>Make sure that you are signed in to Steam in your browser</li>
+						<li>Visit <a class="text-primary text-underline" href="https://steamcommunity.com/pointssummary/ajaxgetasyncconfig" target="_blank">https://steamcommunity.com/pointssummary/ajaxgetasyncconfig</a></li>
+						<li>Copy your 'webapi_token'</li>
+						<li>You are ready to trade!</li>
+					</ol>
+
+					<div class="text-left text-muted-foreground text-indent-1">Please note that the token you provide will only work temporarily. Daily refreshes of the token are necessary to ensure that your account remains fully functional and able to trade on our platform.</div>
+					<div class="text-left text-muted-foreground text-indent-1">Logging out of your Steam account or invalidating your session will make the token invalid and impact your trades.</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<% } %>
+
+<% if(page != 'admin') { %>
+<div class="modal medium" id="modal_command_online">
+	<div class="modal-dialog flex justify-center items-center">
+		<div class="modal-content rounded-1">
+			<div class="modal-header flex items-center justify-between">
+				<div class="modal-title">Online list</div>
+				<div class="modal-close flex justify-center items-center rounded-0" data-modal="hide"><i aria-hidden="true" class="fa fa-times"></i></div>
+			</div>
+			<div class="modal-body text-left">
+				<div id="online_list">
+					<div class="in-grid flex justify-center items-center font-8 p-4 history_message">No players online</div>
+				</div>
+			</div>
+			<div class="modal-footer text-center">
+				<button type="button" class="button button-primary shadow-2" data-modal="hide">Close</button>
+			</div>
+		</div>
+	</div>
+</div>
+<% } %>
+
+<% if(page != 'admin') { %>
+<div class="modal medium" id="modal_command_help">
+	<div class="modal-dialog flex justify-center items-center">
+		<div class="modal-content rounded-1">
+			<div class="modal-header flex items-center justify-between">
+				<div class="modal-title">Help</div>
+				<div class="modal-close flex justify-center items-center rounded-0" data-modal="hide"><i aria-hidden="true" class="fa fa-times"></i></div>
+			</div>
+			<div class="modal-body text-left">
+				<div class="acordeon width-full rounded-1 overflow-a" id="chat_commands">
+					<div class="in-grid flex justify-center items-center font-8 p-4 history_message">No commands available</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<% } %>
+
+<% if(page != 'admin') { %>
+<div class="modal medium" id="modal_command_tip">
+	<div class="modal-dialog flex justify-center items-center">
+		<div class="modal-content rounded-1">
+			<div class="modal-header flex items-center justify-between">
+				<div class="modal-title">Tip to Player</div>
+				<div class="modal-close flex justify-center items-center rounded-0" data-modal="hide"><i aria-hidden="true" class="fa fa-times"></i></div>
+			</div>
+			<div class="modal-body text-left">
+				<div class="flex row gap-2 items-center responsive">
+					<div class="bg-card p-2 rounded-1 width-4 height-full responsive">
+						<div class="flex row gap-2 items-center">
+							<div id="tip_player_avatar"></div>
+
+							<div class="ellipsis" id="tip_player_name">none</div>
+						</div>
+					</div>
+
+					<%- include('../components/inputField.ejs', {
+                        type: 'text',
+                        placeholder: 'Tip Amount',
+                        id: 'tip_player_amount',
+                        attributes: [
+                            { name: 'data-amount', value: 'tip_player' }
+                        ],
+                        value: '0.01',
+                        errors: [ 'required', 'number', 'greater', 'lesser' ]
+                    }); %>
+				</div>
+			</div>
+			<div class="modal-footer text-center">
+				<button type="button" class="button button-primary shadow-2" data-modal="hide" id="send_tip_player" data-userid="">Send</button>
+				<button type="button" class="button button-primary shadow-2" data-modal="hide">Close</button>
+			</div>
+		</div>
+	</div>
+</div>
+<% } %>
+
+<% if(page != 'admin') { %>
+<div class="modal medium" id="modal_command_mute">
+	<div class="modal-dialog flex justify-center items-center">
+		<div class="modal-content rounded-1">
+			<div class="modal-header flex items-center justify-between">
+				<div class="modal-title">Mute Player</div>
+				<div class="modal-close flex justify-center items-center rounded-0" data-modal="hide"><i aria-hidden="true" class="fa fa-times"></i></div>
+			</div>
+			<div class="modal-body text-left overflow-u">
+				<div class="flex column gap-2">
+					<div class="flex row gap-2 items-center responsive">
+						<div class="bg-card p-2 rounded-1 width-4 height-full responsive">
+							<div class="flex row gap-2 items-center">
+								<div id="mute_player_avatar"></div>
+
+								<div class="ellipsis" id="mute_player_name">none</div>
+							</div>
+						</div>
+
+						<%- include('../components/inputField.ejs', {
+                            type: 'text',
+                            placeholder: 'Reason',
+                            id: 'mute_player_reason',
+                            errors: [ 'required' ]
+                        }); %>
+					</div>
+
+					<div class="flex row gap-2">
+                        <%- include('../components/dropdownField.ejs', {
+                            type: 'bottom',
+                            placeholder: 'Format Date',
+                            id: 'mute_player_date',
+                            items: [
+                                { name: 'Minutes', value: 'minutes' },
+                                { name: 'Hours', value: 'hours' },
+                                { name: 'Days', value: 'days' },
+                                { name: 'Months', value: 'months' },
+                                { name: 'Years', value: 'years' }
+                            ]
+                        }); %>
+
+                        <%- include('../components/inputField.ejs', {
+                            type: 'text',
+                            placeholder: 'Amount',
+                            id: 'mute_player_amount',
+                            value: 5,
+                            errors: [ 'required', 'number', 'positive_integer' ]
+                        }); %>
+					</div>
+				</div>
+			</div>
+			<div class="modal-footer text-center">
+				<button type="button" class="button button-primary shadow-2" data-modal="hide" id="mute_player_set" data-userid="">Mute</button>
+				<button type="button" class="button button-primary shadow-2" data-modal="hide" id="mute_player_permanently" data-userid="">Permanently</button>
+				<button type="button" class="button button-primary shadow-2" data-modal="hide">Close</button>
+			</div>
+		</div>
+	</div>
+</div>
+<% } %>
+
+<% if(page != 'admin') { %>
+<div class="modal large" id="modal_command_ignorelist">
+	<div class="modal-dialog flex justify-center items-center">
+		<div class="modal-content rounded-1">
+			<div class="modal-header flex items-center justify-between">
+				<div class="modal-title">Ignore List</div>
+				<div class="modal-close flex justify-center items-center rounded-0" data-modal="hide"><i aria-hidden="true" class="fa fa-times"></i></div>
+			</div>
+			<div class="modal-body text-left">
+				<div class="chat-ignorelist overflow-a" id="chat_ignorelist">
+					<div class="in-grid flex justify-center items-center font-8 p-4 history_message">No ignored players</div>
+				</div>
+			</div>
+			<div class="modal-footer text-center">
+				<button type="button" class="button button-primary shadow-2" data-modal="hide">Close</button>
+			</div>
+		</div>
+	</div>
+</div>
+<% } %>
+
+<% if(page != 'admin') { %>
+<div class="modal medium" id="modal_tip_rain">
+	<div class="modal-dialog flex justify-center items-center">
+		<div class="modal-content rounded-1">
+			<div class="modal-header flex items-center justify-between">
+				<div class="modal-title">Tip to Rain</div>
+				<div class="modal-close flex justify-center items-center rounded-0" data-modal="hide"><i aria-hidden="true" class="fa fa-times"></i></div>
+			</div>
+			<div class="modal-body text-left">
+				<div class="flex column gap-2 overflow-a height-full">
+					<div class="flex column gap-1">
+						<div class="text-left text-muted-foreground text-indent-1">Rain is a unique, free-to-play rewards feature. Users who have minimum level 1 can solve a captcha to join and receive a share of a coins pot, which is funded by community tips during that period. Players can tip rains for added fun and rewards.</div>
+						<div class="text-left text-muted-foreground text-indent-1">You can choose to donate your balance towards the rain pot. Everyone will see your tip in chat. Minimum tip is 0.01 coins. Tipping rain doesn't make you eligible to join.</div>
+					</div>
+
+                    <%- include('../components/inputField.ejs', {
+                        type: 'text',
+                        placeholder: 'Tip Amount',
+                        id: 'chat_rain_tip_amount',
+                        attributes: [
+                            { name: 'data-amount', value: 'tip_rain' }
+                        ],
+                        value: '0.01',
+                        errors: [ 'required', 'number', 'greater', 'lesser' ]
+                    }); %>
+				</div>
+			</div>
+			<div class="modal-footer text-center">
+				<button type="button" class="button button-primary shadow-2" data-modal="hide" id="chat_rain_tip">Send</button>
+				<button type="button" class="button button-primary shadow-2" data-modal="hide">Close</button>
+			</div>
+		</div>
+	</div>
+</div>
+<% } %>
+
+<% if(page != 'admin') { %>
+<div class="modal medium" id="modal_auth_change_password">
+	<div class="modal-dialog flex justify-center items-center">
+		<div class="modal-content rounded-1">
+			<div class="modal-header flex items-center justify-between">
+				<div class="modal-title">Change Password</div>
+				<div class="modal-close flex justify-center items-center rounded-0" data-modal="hide"><i aria-hidden="true" class="fa fa-times"></i></div>
+			</div>
+
+			<div class="modal-body text-left">
+				<form class="form_auth" method="POST" action="/auth/change-password">
+					<div class="flex column items-center gap-2">
+						<%- include('../components/inputField.ejs', {
+                            type: 'password',
+                            placeholder: 'Current password',
+                            attributes: [
+                                { name: 'name', value: 'current_password' }
+                            ],
+                            errors: [ 'required', 'password' ],
+                            features: [
+                                '<button type="button" class="button field_element_password" data-type="show"><i class="fa fa-eye" aria-hidden="true"></i></button>',
+                                '<button type="button" class="button field_element_password" data-type="hide"><i class="fa fa-eye-slash" aria-hidden="true"></i></button>'
+                            ]
+                        }); %>
+
+                        <%- include('../components/inputField.ejs', {
+                            type: 'password',
+                            placeholder: 'New password',
+                            attributes: [
+                                { name: 'name', value: 'password' }
+                            ],
+                            errors: [ 'required', 'password' ],
+                            features: [
+                                '<button type="button" class="button field_element_password" data-type="show"><i class="fa fa-eye" aria-hidden="true"></i></button>',
+                                '<button type="button" class="button field_element_password" data-type="hide"><i class="fa fa-eye-slash" aria-hidden="true"></i></button>'
+                            ]
+                        }); %>
+
+                        <%- include('../components/inputField.ejs', {
+                            type: 'password',
+                            placeholder: 'Confirm new password',
+                            attributes: [
+                                { name: 'name', value: 'confirm_password' }
+                            ],
+                            errors: [ 'required', 'password' ],
+                            features: [
+                                '<button type="button" class="button field_element_password" data-type="show"><i class="fa fa-eye" aria-hidden="true"></i></button>',
+                                '<button type="button" class="button field_element_password" data-type="hide"><i class="fa fa-eye-slash" aria-hidden="true"></i></button>'
+                            ]
+                        }); %>
+
+						<button type="submit" class="button button-primary shadow-2 mt-1">Submit</button>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+</div>
+<% } %>
+
+<div class="modal small" id="modal_auth_logout">
+	<div class="modal-dialog flex justify-center items-center">
+		<div class="modal-content rounded-1">
+			<div class="modal-header flex items-center justify-between">
+				<div class="modal-title">Logout</div>
+				<div class="modal-close flex justify-center items-center rounded-0" data-modal="hide"><i aria-hidden="true" class="fa fa-times"></i></div>
+			</div>
+
+			<div class="modal-body text-left">
+                <div class="flex column items-center gap-2">
+                    <div class="text-center">Do you wish to log out?</div>
+
+                    <div class="grid split-column-2 gap-1 width-full">
+                        <button class="button button-accent shadow-2" data-modal="hide">Cancel</button>
+
+                        <a href="/auth/logout?returnUrl=/<%= app.paths.join('/') %>">
+                            <button class="button button-primary shadow-2 width-full">Logout</button>
+                        </a>
+                    </div>
+			    </div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<% if(page != 'admin') { %>
+<div class="modal small" id="modal_twofa_email_verification">
+	<div class="modal-dialog flex justify-center items-center">
+		<div class="modal-content rounded-1">
+			<div class="modal-header flex items-center justify-between">
+				<div class="modal-title">Check Your Inbox</div>
+				<div class="modal-close flex justify-center items-center rounded-0" data-modal="hide"><i aria-hidden="true" class="fa fa-times"></i></div>
+			</div>
+			<div class="modal-body text-left">
+                <div class="flex column items-center gap-2">
+                    <div class="text-left">Enter the 6-digit security code we sent on your email address.</div>
+
+                    <div class="flex column items-center gap-2 width-full">
+                        <%- include('../components/inputField.ejs', {
+                            type: 'text',
+                            placeholder: 'Security Code',
+                            id: 'email_verification_code',
+                            errors: [ 'required' ]
+                        }); %>
+
+                        <button class="button button-primary shadow-2 mt-1" id="activate_email_verification">Submit</button>
+                    </div>
+			    </div>
+			</div>
+		</div>
+	</div>
+</div>
+<% } %>
+
+<% if(page == 'account' && app.paths[1] == 'security'){ %>
+<div class="modal medium" id="modal_twofa_authenticator_app">
+	<div class="modal-dialog flex justify-center items-center">
+		<div class="modal-content rounded-1">
+			<div class="modal-header flex items-center justify-between">
+				<div class="modal-title">Enable Authenticator App</div>
+				<div class="modal-close flex justify-center items-center rounded-0" data-modal="hide"><i aria-hidden="true" class="fa fa-times"></i></div>
+			</div>
+			<div class="modal-body text-left">
+                <div class="flex column items-center gap-2">
+                    <div class="width-full flex row justify-center">
+                        <div class="account-qrcode" id="authenticator_app_qrcode"></div>
+                    </div>
+
+                    <div class="flex row gap-2 items-center justify-center bg-card bg-opacity-50 rounded-1 p-4 width-full">
+                        <div class="ellipsis" id="authenticator_app_secret">none</div>
+                        <div class="text-muted-foreground" id="authenticator_app_secret_copy" data-copy="text" data-text="none">Copy</div>
+                    </div>
+
+                    <%- include('../components/inputField.ejs', {
+                        type: 'text',
+                        placeholder: 'Authentication Code',
+                        id: 'authenticator_app_token',
+                        errors: [ 'required' ],
+                        features: [
+                            '<button class="button button-primary shadow-2" id="activate_authenticator_app">Activate</button>'
+                        ]
+                    }); %>
+			    </div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="modal medium" id="modal_twofa_authenticator_app_codes">
+	<div class="modal-dialog flex justify-center items-center">
+		<div class="modal-content rounded-1">
+			<div class="modal-header flex items-center justify-between">
+				<div class="modal-title">Your Authenticator App Backup Codes</div>
+				<div class="modal-close flex justify-center items-center rounded-0" data-modal="hide"><i aria-hidden="true" class="fa fa-times"></i></div>
+			</div>
+			<div class="modal-body text-left">
+                <div class="flex column gap-2">
+                    <div class="text-muted-foreground">If you lose access to your authenticator app, you can sign in to your account using the backup codes available here.</div>
+                    <div class="text-muted-foreground">Write, copy, or download these backup codes and keep them somewhere safe.</div>
+
+                    <div class="grid split-column-2 gap-1 width-full" id="authenticator_app_codes"></div>
+
+                    <div class="flex row gap-2 width-full">
+                        <button class="button button-accent shadow-2 large width-full" id="authenticator_app_codes_copy" data-copy="text" data-text="none">Copy</button>
+                        <button class="button button-accent shadow-2 large width-full" id="authenticator_app_codes_download" data-download="<%= app.abbreviation %> Authenticator App Codes.txt" data-text="none">Download</button>
+                    </div>
+
+                    <div class="text-muted-foreground"><span class="text-bold">Note:</span> You can only use each backup code once.</div>
+			    </div>
+			</div>
+			<div class="modal-footer text-center">
+				<button type="button" class="button button-primary shadow-2" id="generate_codes_authenticator_app">Generate new codes</button>
+				<button type="button" class="button button-accent shadow-2" data-modal="hide">Close</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="modal small locked <% if(!response.account.security.request){ %>active<% } %>" id="modal_confirm_verification">
+	<div class="modal-dialog flex justify-center items-center">
+		<div class="modal-content rounded-1">
+			<div class="modal-header flex items-center justify-between">
+				<div class="modal-title">Verification Authentication Required</div>
+				<div class="modal-close flex justify-center items-center rounded-0" data-modal="hide"><i aria-hidden="true" class="fa fa-times"></i></div>
+			</div>
+			<div class="modal-body text-left">
+				<div class="flex column gap-2">
+                    <div class="text-muted-foreground">To access the Security page, we need to verify it's you.</div>
+
+                    <div class="grid split-column-2 gap-1">
+                        <a href="/authorize?returnUrl=/<%= app.paths.join('/') %>"><button class="button button-primary shadow-2 width-full">Continue</button></a>
+                        <a href="/account"><button class="button button-accent shadow-2 width-full" data-modal="hide">Cancel</button></a>
+                    </div>
+			    </div>
+			</div>
+		</div>
+	</div>
+</div>
+<% } %>
+
+<div class="modal small" id="modal_recaptcha">
+	<div class="modal-dialog flex justify-center items-center">
+		<div class="modal-content rounded-1">
+			<div class="modal-header flex items-center justify-between">
+				<div class="modal-title">Verify Recaptcha</div>
+				<div class="modal-close flex justify-center items-center rounded-0" data-modal="hide"><i aria-hidden="true" class="fa fa-times"></i></div>
+			</div>
+			<div class="modal-body font-8">
+				<div class="flex justify-center" id="g-recaptcha"></div>
+			</div>
+		</div>
+	</div>
+</div>

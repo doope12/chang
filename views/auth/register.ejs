@@ -1,0 +1,79 @@
+<div class="width-full text-center text-bold font-10">Create Account</div>
+
+<div class="flex column gap-4">
+    <form class="form_auth" autocomplete="register" method="POST" action="/auth/register?returnUrl=<%= response.returnUrl %>">
+        <div class="flex column items-center gap-2">
+            <%- include('../components/inputField.ejs', {
+                type: 'text',
+                placeholder: 'Name',
+                attributes: [
+                    { name: 'name', value: 'name' },
+                    { name: 'autocomplete', value: 'name' }
+                ],
+                errors: [ 'required', 'name' ],
+            }); %>
+
+            <%- include('../components/inputField.ejs', {
+                type: 'text',
+                placeholder: 'Email',
+                attributes: [
+                    { name: 'name', value: 'email' },
+                    { name: 'autocomplete', value: 'email' }
+                ],
+                errors: [ 'required', 'email' ]
+            }); %>
+
+            <%- include('../components/inputField.ejs', {
+                type: 'password',
+                placeholder: 'Password',
+                attributes: [
+                    { name: 'name', value: 'password' },
+                    { name: 'autocomplete', value: 'password' }
+                ],
+                errors: [ 'required', 'password' ],
+                features: [
+                    '<button type="button" class="button field_element_password" data-type="show"><i class="fa fa-eye" aria-hidden="true"></i></button>',
+                    '<button type="button" class="button field_element_password" data-type="hide"><i class="fa fa-eye-slash" aria-hidden="true"></i></button>'
+                ]
+            }); %>
+
+            <%- include('../components/inputField.ejs', {
+                type: 'password',
+                placeholder: 'Confirm Password',
+                attributes: [
+                    { name: 'name', value: 'confirm_password' }
+                ],
+                errors: [ 'required', 'password' ],
+                features: [
+                    '<button type="button" class="button field_element_password" data-type="show"><i class="fa fa-eye" aria-hidden="true"></i></button>',
+                    '<button type="button" class="button field_element_password" data-type="hide"><i class="fa fa-eye-slash" aria-hidden="true"></i></button>'
+                ]
+            }); %>
+
+            <button type="submit" class="button button-primary shadow-2 mt-2">Create Account</button>
+        </div>
+    </form>
+
+    <div class="title-text width-full flex items-center justify-center">or sign up with</div>
+
+    <div class="flex responsive row gap-2">
+        <a class="width-full" href="/auth/steam?link=false&returnUrl=<%= response.returnUrl %>">
+            <div class="social-login steam rounded-1 flex justify-center items-center width-full"></div>
+        </a>
+
+        <a class="width-full" href="/auth/google?link=false&returnUrl=<%= response.returnUrl %>">
+            <div class="social-login google rounded-1 flex justify-center items-center width-full"></div>
+        </a>
+
+        <a class="width-full" href="/auth/discord?link=false&returnUrl=<%= response.returnUrl %>">
+            <div class="social-login discord rounded-1 flex justify-center items-center width-full"></div>
+        </a>
+
+        <div class="social-login facebook rounded-1 flex justify-center items-center width-full disabled"></div>
+    </div>
+
+    <div class="flex row gap-1 justify-center items-center width-full">
+        <span class="text-muted-foreground font-8">Already have an account?</span>
+        <a href="/login?returnUrl=<%= response.returnUrl %>"><div class="font-8">Sign In</div></a>
+    </div>
+</div>

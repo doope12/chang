@@ -1,0 +1,42 @@
+<div class="flex column gap-2">
+	<div class="panel-histories medium flex gap-1" id="unboxing_history">
+		<div class="history_message flex justify-center items-center width-full height-full">No unboxes</div>
+	</div>
+
+	<div class="flex row gap-2 justify-between font-9">
+		<div id="unboxing_name"></div>
+
+		<div class="flex row items-center justify-center gap-1">
+			<div class="coin main"></div>
+			<div id="unboxing_price">0.00</div>
+		</div>
+	</div>
+
+	<div class="flex column gap-2 overflow-h" id="unboxing_case_spinner"></div>
+
+	<div class="flex row gap-2 justify-center items-center responsive">
+		<%- include('./components/dropdownField.ejs', {
+            type: 'bottom',
+            placeholder: 'Amount',
+            id: 'unboxing_amount',
+            items: [
+                { name: '1', value: 1 },
+                { name: '2', value: 2 },
+                { name: '3', value: 3 },
+                { name: '4', value: 4 },
+                { name: '5', value: 5 }
+            ]
+        }); %>
+
+		<div class="flex row gap-2 justify-center items-center">
+			<button class="button button-pink shadow-2" id="unboxing_demo">DEMO</button>
+			<button class="button button-primary shadow-2" id="unboxing_open">OPEN CASE</button>
+		</div>
+	</div>
+
+	<div class="flex column gap-2">
+		<div class="text-left font-9">This case contains:</div>
+
+		<div class="unboxing-list" id="unboxing_list"></div>
+	</div>
+</div>

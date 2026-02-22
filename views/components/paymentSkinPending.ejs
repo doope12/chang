@@ -1,0 +1,121 @@
+<div class="item bundle_offer unselectable flex column p-1 rounded-1" data-id="<%= id %>" data-method="<%= method %>" data-price="<%= price %>" data-offer="<%= JSON.stringify({ type, method, game, status, data }) %>" data-items="<%= JSON.stringify(items) %>">
+    <div class="item-pending-title text-left text-upper"><%= type %> <%= method %></div>
+
+    <div class="listing-slot <%= items[0].quality %> rounded-0">
+        <div class="item-bundle-settings transition-5" style="opacity: 0; display: unset;">
+            <div class="flex column gap-2 items-center justify-center height-full width-full">
+                <button class="button button-primary shadow-2 inspect_pending_offer">INSPECT</button>
+            </div>
+        </div>
+
+        <% if(items.length == 1){ %>
+            <% if(items[0].exterior != null){ %><div class="item-quality text-left"><%= items[0].exterior %></div><% } %>
+
+            <div class="item-image-content flex items-center justify-center p-2">
+                <img class="item-image transition-5" src="<%= items[0].image %>">
+            </div>
+
+            <% if(items[0].stickers.length > 0){ %>
+                <div class="item-stickers-content flex justify-end">
+                    <div class="item-stickers flex">
+                        <% items[0].stickers.forEach(function(sticker){ %>
+                            <div class="item-sticker flex justify-start" title="<%= sticker.name %>">
+                                <img src="<%= sticker.image %>">
+                            </div>
+                        <% }); %>
+                    </div>
+                </div>
+            <% } %>
+
+            <div class="item-name-content text-left">
+                <% if(items[0].title != null){ %>
+                    <% if(items[0].subtitle != null){ %>
+                        <div class="item-brand ellipsis"><%= items[0].title %></div>
+                        <div class="item-name ellipsis"><%= items[0].subtitle %></div>
+                    <% } else { %>
+                        <div class="item-name ellipsis"><%= items[0].title %></div>
+                    <% } %>
+                <% } %>
+            </div>
+
+            <% if(items[0].wear != null){ %>
+                <div class="item-wear-bar flex column justify-end">
+                    <% var left = 'style="left: ' + items[0].wear * 100 + '%;"'; %>
+
+                    <div class="wear-bar-pointer flex justify-center width-0" <%- left %>></div>
+                    <div class="wear-bar-content rounded-1">
+                        <div class="wear-bar-exterior wear-bar-content-fn"></div>
+                        <div class="wear-bar-exterior wear-bar-content-mw"></div>
+                        <div class="wear-bar-exterior wear-bar-content-ft"></div>
+                        <div class="wear-bar-exterior wear-bar-content-ww"></div>
+                        <div class="wear-bar-exterior wear-bar-content-bs"></div>
+                    </div>
+                </div>
+
+                <div class="item-wear text-right">~<%= items[0].wear %></div>
+            <% } %>
+        <% } else { %>
+            <div class="item-image-content item-bundle-content flex items-center justify-center p-2">
+                <% for(var i = 0; i < 3; i++){ %>
+                    <div class="item-bundle flex items-center">
+                        <% if(i < items.length) { %>
+                            <img class="item-bundle-image transition-5" src="<%= items[i].image %>">
+
+                            <% if(items[i].stickers && items[i].stickers.length > 0){ %>
+                                <div class="item-bundle-stickers-content">
+                                    <div class="item-stickers flex">
+                                        <% items[i].stickers.forEach(function(sticker){ %>
+                                            <div class="item-sticker flex justify-start" title="<%= sticker.name %>">
+                                                <img src="<%= sticker.image %>">
+                                            </div>
+                                        <% }); %>
+                                    </div>
+                                </div>
+                            <% } %>
+                        <% } %>
+                    </div>
+                <% } %>
+
+                <div class="item-bundle flex items-center view_more_bundle">
+                    <% if(items.length > 3){ %>
+                        <div class="item-bundle-image-more text-center">
+                            <div class="font-8">+<%= items.length - 3 %></div>
+                            <div class="font-6">more</div>
+                        </div>
+                    <% } else { %>
+                        <div class="item-bundle-image-more text-center">
+                            <div class="font-8"><%= items.length %> Items</div>
+                            <div class="font-6">view</div>
+                        </div>
+                    <% } %>
+                </div>
+            </div>
+
+            <div class="item-name-content text-left">
+                <div class="item-brand ellipsis">Items bundle x<%= items.length %></div>
+                <div class="item-name ellipsis"><%= {'cs2': 'CS2', 'dota2': 'Dota 2', 'rust': 'Rust', 'tf2': 'Team Fortress 2'}[game] %></div>
+            </div>
+        <% } %>
+
+        <div class="item-price flex row items-center justify-left gap-1">
+            <div class="coin main"></div>
+            <span><%= price %></span>
+
+            <% if(offset > 0){ %>
+                <span class="text-danger font-6">(+<%= offset %>%)</span>
+            <% } else if(offset < 0) { %>
+                <span class="text-success font-6">(-<%= -offset %>%)</span>
+            <% } %>
+        </div>
+    </div>
+
+    <div class="item-pending-status text-center"><%= {
+        'steam': {
+            '-1': 'Offer declined',
+            '0': 'Waiting for bot confirmation...',
+            '1': 'Waiting for accepting...',
+            '2': 'Waiting for clearing...',
+            '3': 'Offer accepted'
+        }
+    }[method][status] %></div>
+</div>

@@ -1,0 +1,26 @@
+<div class="item-selected-content <%= quality %> p-2 flex gap-1 items-center justify-between rounded-0"  data-id="<%= id %>" data-price="<%= price %>">
+    <div class="flex ellipsis gap-2">
+        <img class="icon-large" src="<%= image %>">
+        <div class="ellipsis text-left">
+            <div class="mb-2">
+                <div class="ellipsis font-6 text-bold">
+                    <% if(title != null){ %><%= title %><% } %>
+                    <% if(subtitle != null){ %><%= ' | ' + subtitle %><% } %>
+                </div>
+
+                <% if(exterior != null){ %><div class="ellipsis font-5 text-muted-foreground"><%= exterior %></div><% } %>
+            </div>
+
+            <div class="font-7">
+                <div class="flex row items-center justify-left gap-1">
+                    <div class="coin main"></div>
+                    <span class="casebattle-total"><%= price %></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="pointer" id="remove_item" data-id="<%= id %>">
+        <i class="fa fa-times" aria-hidden="true"></i>
+    </div>
+</div>

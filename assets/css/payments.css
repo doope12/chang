@@ -1,0 +1,672 @@
+/* SKINS */
+
+.payment-skins-list {
+	width: 100%;
+	display: grid;
+    gap: 0.5rem;
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+}
+
+.payment-skins-list .item {
+	height: unset !important;
+    width: 100%;
+    cursor: pointer;
+    position: relative;
+    border: solid 2px var(--secondary);
+    background-color: var(--card);
+    padding: 10px;
+}
+
+.payment-skins-list .item.active {
+	border: solid 2px #21934c; /* color */
+}
+
+.payment-skins-list .item.disabled{
+    pointer-events: auto !important;
+}
+
+.payment-skins-list .item.consumer_grade { background-image: radial-gradient(circle at 50% 30%, #b0c3d933 0%, #00000000 60%); }
+.payment-skins-list .item.mil_spec_grade { background-image: radial-gradient(circle at 50% 30%, #4b69ff33 0%, #00000000 60%); }
+.payment-skins-list .item.industrial_grade { background-image: radial-gradient(circle at 50% 30%, #5e98d933 0%, #00000000 60%); }
+.payment-skins-list .item.restricted { background-image: radial-gradient(circle at 50% 30%, #8847ff33 0%, #00000000 60%); }
+.payment-skins-list .item.classified { background-image: radial-gradient(circle at 50% 30%, #d32ce633 0%, #00000000 60%); }
+.payment-skins-list .item.covert { background-image: radial-gradient(circle at 50% 30%, #eb4b4b33 0%, #00000000 60%); }
+.payment-skins-list .item.base_grade { background-image: radial-gradient(circle at 50% 30%, #b0c3d933 0%, #00000000 60%); }
+.payment-skins-list .item.extraordinary { background-image: radial-gradient(circle at 50% 30%, #eb4b4b33 0%, #00000000 60%); }
+.payment-skins-list .item.high_grade { background-image: radial-gradient(circle at 50% 30%, #4b69ff33 0%, #00000000 60%); }
+.payment-skins-list .item.remarkable { background-image: radial-gradient(circle at 50% 30%, #8847ff33 0%, #00000000 60%); }
+.payment-skins-list .item.exotic { background-image: radial-gradient(circle at 50% 30%, #d32ce633 0%, #00000000 60%); }
+.payment-skins-list .item.contraband { background-image: radial-gradient(circle at 50% 30%, #e4ae3933 0%, #00000000 60%); }
+.payment-skins-list .item.distinguished { background-image: radial-gradient(circle at 50% 30%, #4b69ff33 0%, #00000000 60%); }
+.payment-skins-list .item.exceptional { background-image: radial-gradient(circle at 50% 30%, #8847ff33 0%, #00000000 60%); }
+.payment-skins-list .item.superior { background-image: radial-gradient(circle at 50% 30%, #d32ce633 0%, #00000000 60%); }
+.payment-skins-list .item.master { background-image: radial-gradient(circle at 50% 30%, #eb4b4b33 0%, #00000000 60%); }
+
+/*.payment-skins-list .item.consumer_grade { border-bottom: solid 4px #b0c3d9 !important; }
+.payment-skins-list .item.mil_spec_grade { border-bottom: solid 4px #4b69ff !important; }
+.payment-skins-list .item.industrial_grade { border-bottom: solid 4px #5e98d9 !important; }
+.payment-skins-list .item.restricted { border-bottom: solid 4px #8847ff !important; }
+.payment-skins-list .item.classified { border-bottom: solid 4px #d32ce6 !important; }
+.payment-skins-list .item.covert { border-bottom: solid 4px #eb4b4b !important; }
+.payment-skins-list .item.base_grade { border-bottom: solid 4px #b0c3d9 !important; }
+.payment-skins-list .item.extraordinary { border-bottom: solid 4px #eb4b4b !important; }
+.payment-skins-list .item.high_grade { border-bottom: solid 4px #4b69ff !important; }
+.payment-skins-list .item.remarkable { border-bottom: solid 4px #8847ff !important; }
+.payment-skins-list .item.exotic { border-bottom: solid 4px #d32ce6 !important; }
+.payment-skins-list .item.contraband { border-bottom: solid 4px #e4ae39 !important; }
+.payment-skins-list .item.distinguished { border-bottom: solid 4px #4b69ff !important; }
+.payment-skins-list .item.exceptional { border-bottom: solid 4px #8847ff !important; }
+.payment-skins-list .item.superior { border-bottom: solid 4px #d32ce6 !important; }
+.payment-skins-list .item.master { border-bottom: solid 4px #eb4b4b !important; }*/
+
+.payment-skins-list .item .selected {
+	background-color: #21934c; /* color */
+	width: 25px;
+	height: 25px;
+	position: absolute;
+	top: 4px;
+	right: 4px;
+	border-radius: 0.25rem;
+	color: #0f5b2d; /* color */
+	z-index: 1;
+}
+
+.payment-skins-list .item:not(.active) .selected{
+    display: none;
+}
+
+.payment-skins-list .item .image {
+    aspect-ratio: 4 / 3;
+    width: 100%;
+    max-width: 100%;
+}
+
+.payment-skins-list .item .image > img {
+	max-width: 80%;
+    max-height: 80%;
+    -o-object-fit: contain;
+    object-fit: contain;
+    margin: 0 auto;
+	z-index: 1;
+	-webkit-filter: drop-shadow(0 15px 15px rgba(0, 0, 0, 0.7));
+    filter: drop-shadow(0 15px 15px rgba(0, 0, 0, 0.7));
+}
+
+.payment-skins-list .item:not(.disabled):hover .image > img {
+	max-width: 85%;
+    max-height: 85%;
+	transform: rotateZ(-2deg);
+}
+
+.payment-skins-list .item .stickers {
+    position: absolute;
+    left: 0px;
+    height: 100%;
+    z-index: 1;
+}
+
+.payment-skins-list .item .charms {
+    position: absolute;
+    right: 0px;
+    height: 100%;
+    z-index: 1;
+}
+
+.payment-skins-list .item .stickers .sticker, .payment-skins-list .item .charms .charm {
+	height: calc(100% / 4);
+    padding: 2px 0px;
+}
+
+.payment-skins-list .item .stickers .sticker img, .payment-skins-list .item .charms .charm img {
+	height: 100%;
+}
+
+.payment-skins-list .item .name {
+    height: 30px;
+}
+
+.payment-skins-list .item .info {
+    white-space: nowrap;
+}
+
+.payment-skins-list .item .wear {
+    height: 34px;
+    width: 100%;
+    padding-top: 8px;
+}
+
+.payment-skins-list .item .wear .pointer {
+	position: absolute;
+    top: -8px;
+    font-size: 14px;
+	border-radius: 100%;
+}
+
+.payment-skins-list .item .wear .pointer:after {
+	display: block;
+    content: "";
+    width: 0;
+    height: 0;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 6px solid var(--color-white);
+    margin-bottom: 2px;
+}
+
+.payment-skins-list .item .wear .line.fn {
+	background-color: #2cb8d7; /* color */
+	width: 7%;
+    height: 5px;
+    border-radius: 2px 0px 0px 2px;
+}
+
+.payment-skins-list .item .wear .line.mw {
+	background-color: #cce52e; /* color */
+	width: 8%;
+    height: 5px;
+}
+
+.payment-skins-list .item .wear .line.ft {
+	background-color: #f1c425; /* color */
+	width: 23%;
+    height: 5px;
+}
+
+.payment-skins-list .item .wear .line.ww {
+	background-color: #fd8f29; /* color */
+	width: 7%;
+    height: 5px;
+}
+
+.payment-skins-list .item .wear .line.bs {
+	background-color: #ee484e; /* color */
+	width: 55%;
+    height: 5px;
+    border-radius: 0px 2px 2px 0px;
+}
+
+.payment-skins-list .item .wear > .fn { color: #2cb8d7; /* color */ }
+.payment-skins-list .item .wear > .mw { color: #cce52e; /* color */ }
+.payment-skins-list .item .wear > .ft { color: #f1c425; /* color */ }
+.payment-skins-list .item .wear > .ww { color: #fd8f29; /* color */ }
+.payment-skins-list .item .wear > .bs { color: #ee484e; /* color */ }
+
+.payment-skins-list .skeleton.item-image-box {
+    aspect-ratio: 4 / 3;
+    width: 100%;
+    border-radius: 4px;
+}
+
+.payment-skins-list .skeleton.item-wear-box {
+    height: 5px;
+    width: 100%;
+    border-radius: 2px;
+}
+
+.payment-skins-list .skeleton.item-subtitle-box {
+    height: 10px;
+    width: 80px;
+    border-radius: 4px;
+}
+
+.payment-skins-list .skeleton.item-title-box {
+    height: 14px;
+    width: 120px;
+    border-radius: 4px;
+}
+
+.payment-skins-list .skeleton.item-price-box {
+    height: 22px;
+    width: 40px;
+    border-radius: 4px;
+}
+
+/* END SKINS */
+
+/* OFFERS */
+
+.offers-options-name {
+	font-size: 16px;
+    letter-spacing: 1px;
+}
+
+.offers-options {
+	display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+}
+
+.offers-options a.disabled{
+	opacity: 1 !important;
+}
+
+.offers-options a.disabled .offers-option{
+	background-color: var(--card-disabled) !important;
+}
+
+.offers-options a.disabled .offers-option-image{
+	opacity: 0.5 !important;
+}
+
+.offers-options a:not(.disabled) .offers-option-info{
+	display: none;
+}
+
+.offers-option {
+	height: 125px;
+	background-color: var(--card);
+}
+
+.offers-option-image-content {
+	background-color: var(--secondary);
+	width: 100%;
+	height: 70%;
+	position: relative;
+}
+
+.offers-option-info{
+	position: absolute;
+	bottom: 5px;
+	right: 5px;
+	background-color: var(--card);
+}
+
+.offers-option-image {
+	max-height: 80%;
+    max-width: 80%;
+}
+
+.offers-option-name {
+	width: 100%;
+    height: 30%;
+    font-size: 14px;
+    letter-spacing: 2px;
+    font-weight: 500;
+    text-align: center;
+}
+
+.header-items {
+	display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(50px, 1fr));
+    gap: 5px;
+    padding: 15px;
+	border-bottom: 2px solid var(--card);
+	text-transform: uppercase;
+    font-weight: 500;
+    letter-spacing: 0.05rem;
+    font-size: 12px;
+}
+
+/* END OFFERS */
+
+/* OFFERS CRYPTO */
+
+.crypto-panel.active .submit{
+    display: none;
+}
+
+.crypto-panel:not(.active) .payment{
+    display: none;
+}
+
+.coin.btc {
+	background: url(../img/payments/crypto/btc.png) no-repeat 50% 50%;
+	background-size: contain;
+}
+
+.coin.eth {
+	background: url(../img/payments/crypto/eth.png) no-repeat 50% 50%;
+	background-size: contain;
+}
+
+.coin.ltc {
+	background: url(../img/payments/crypto/ltc.png) no-repeat 50% 50%;
+	background-size: contain;
+}
+
+.coin.bch {
+	background: url(../img/payments/crypto/bch.png) no-repeat 50% 50%;
+	background-size: contain;
+}
+
+.coin.usdttrc20 {
+	background: url(../img/payments/crypto/usdttrc20.png) no-repeat 50% 50%;
+	background-size: contain;
+}
+
+.coin.usdterc20 {
+	background: url(../img/payments/crypto/usdterc20.png) no-repeat 50% 50%;
+	background-size: contain;
+}
+
+.coin.usdtbsc {
+	background: url(../img/payments/crypto/usdtbsc.png) no-repeat 50% 50%;
+	background-size: contain;
+}
+
+.coin.usdtsol {
+	background: url(../img/payments/crypto/usdtsol.png) no-repeat 50% 50%;
+	background-size: contain;
+}
+
+.coin.usdtmatic {
+	background: url(../img/payments/crypto/usdtmatic.png) no-repeat 50% 50%;
+	background-size: contain;
+}
+
+.coin.usdc {
+	height: 28px;
+	width: 28px;
+	display: inline-flex;
+	vertical-align: middle;
+	background: url(../img/payments/crypto/usdc.png) no-repeat 50% 50%;
+	background-size: contain;
+}
+
+.coin.ton {
+	background: url(../img/payments/crypto/ton.png) no-repeat 50% 50%;
+	background-size: contain;
+}
+
+.coin.trx {
+	background: url(../img/payments/crypto/trx.png) no-repeat 50% 50%;
+	background-size: contain;
+}
+
+.coin.doge {
+	background: url(../img/payments/crypto/doge.png) no-repeat 50% 50%;
+	background-size: contain;
+}
+
+.coin.xrp {
+	background: url(../img/payments/crypto/xrp.png) no-repeat 50% 50%;
+	background-size: contain;
+}
+
+.coin.bnbbsc {
+	background: url(../img/payments/crypto/bnbbsc.png) no-repeat 50% 50%;
+	background-size: contain;
+}
+
+.coin.sol {
+	background: url(../img/payments/crypto/sol.png) no-repeat 50% 50%;
+	background-size: contain;
+}
+
+.coin.shibbsc {
+	background: url(../img/payments/crypto/shibbsc.png) no-repeat 50% 50%;
+	background-size: contain;
+}
+
+.crypto-deposit-qrcode {
+	width: 150px;
+	height: 150px;
+    min-width: 150px;
+	min-height: 150px;
+	display: inline-table;
+	border: 10px solid var(--color-white);
+	border-radius: 10px;
+	position: relative;
+	background-color: var(--color-white);
+}
+
+.crypto-deposit-qrcode img {
+	height: 100%;
+}
+
+.crypto-deposit-qrcode.btc::after {
+	display: block;
+	content: "";
+	width: 50px;
+	height: 50px;
+	background: url(../img/payments/crypto/btc.png) no-repeat 50% 50%;
+	background-size: contain;
+	position: absolute;
+	top: 0px;
+	bottom: 0px;
+	margin: auto;
+	left: 0px;
+	right: 0px;
+}
+
+.crypto-deposit-qrcode.eth::after {
+	display: block;
+	content: "";
+	width: 50px;
+	height: 50px;
+	background: url(../img/payments/crypto/eth.png) no-repeat 50% 50%;
+	background-size: contain;
+	position: absolute;
+	top: 0px;
+	bottom: 0px;
+	margin: auto;
+	left: 0px;
+	right: 0px;
+}
+
+.crypto-deposit-qrcode.ltc::after {
+	display: block;
+	content: "";
+	width: 50px;
+	height: 50px;
+	background: url(../img/payments/crypto/ltc.png) no-repeat 50% 50%;
+	background-size: contain;
+	position: absolute;
+	top: 0px;
+	bottom: 0px;
+	margin: auto;
+	left: 0px;
+	right: 0px;
+}
+
+.crypto-deposit-qrcode.bch::after {
+	display: block;
+	content: "";
+	width: 50px;
+	height: 50px;
+	background: url(../img/payments/crypto/bch.png) no-repeat 50% 50%;
+	background-size: contain;
+	position: absolute;
+	top: 0px;
+	bottom: 0px;
+	margin: auto;
+	left: 0px;
+	right: 0px;
+}
+
+.crypto-deposit-qrcode.usdttrc20::after {
+	display: block;
+	content: "";
+	width: 50px;
+	height: 50px;
+	background: url(../img/payments/crypto/usdttrc20.png) no-repeat 50% 50%;
+	background-size: contain;
+	position: absolute;
+	top: 0px;
+	bottom: 0px;
+	margin: auto;
+	left: 0px;
+	right: 0px;
+}
+
+.crypto-deposit-qrcode.usdterc20::after {
+	display: block;
+	content: "";
+	width: 50px;
+	height: 50px;
+	background: url(../img/payments/crypto/usdterc20.png) no-repeat 50% 50%;
+	background-size: contain;
+	position: absolute;
+	top: 0px;
+	bottom: 0px;
+	margin: auto;
+	left: 0px;
+	right: 0px;
+}
+
+.crypto-deposit-qrcode.usdtbsc::after {
+	display: block;
+	content: "";
+	width: 50px;
+	height: 50px;
+	background: url(../img/payments/crypto/usdtbsc.png) no-repeat 50% 50%;
+	background-size: contain;
+	position: absolute;
+	top: 0px;
+	bottom: 0px;
+	margin: auto;
+	left: 0px;
+	right: 0px;
+}
+
+.crypto-deposit-qrcode.usdtsol::after {
+	display: block;
+	content: "";
+	width: 50px;
+	height: 50px;
+	background: url(../img/payments/crypto/usdtsol.png) no-repeat 50% 50%;
+	background-size: contain;
+	position: absolute;
+	top: 0px;
+	bottom: 0px;
+	margin: auto;
+	left: 0px;
+	right: 0px;
+}
+
+.crypto-deposit-qrcode.usdtmatic::after {
+	display: block;
+	content: "";
+	width: 50px;
+	height: 50px;
+	background: url(../img/payments/crypto/usdtmatic.png) no-repeat 50% 50%;
+	background-size: contain;
+	position: absolute;
+	top: 0px;
+	bottom: 0px;
+	margin: auto;
+	left: 0px;
+	right: 0px;
+}
+
+.crypto-deposit-qrcode.usdc::after {
+	display: block;
+	content: "";
+	width: 50px;
+	height: 50px;
+	background: url(../img/payments/crypto/usdc.png) no-repeat 50% 50%;
+	background-size: contain;
+	position: absolute;
+	top: 0px;
+	bottom: 0px;
+	margin: auto;
+	left: 0px;
+	right: 0px;
+}
+
+.crypto-deposit-qrcode.ton::after {
+	display: block;
+	content: "";
+	width: 50px;
+	height: 50px;
+	background: url(../img/payments/crypto/ton.png) no-repeat 50% 50%;
+	background-size: contain;
+	position: absolute;
+	top: 0px;
+	bottom: 0px;
+	margin: auto;
+	left: 0px;
+	right: 0px;
+}
+
+.crypto-deposit-qrcode.trx::after {
+	display: block;
+	content: "";
+	width: 50px;
+	height: 50px;
+	background: url(../img/payments/crypto/trx.png) no-repeat 50% 50%;
+	background-size: contain;
+	position: absolute;
+	top: 0px;
+	bottom: 0px;
+	margin: auto;
+	left: 0px;
+	right: 0px;
+}
+
+.crypto-deposit-qrcode.doge::after {
+	display: block;
+	content: "";
+	width: 50px;
+	height: 50px;
+	background: url(../img/payments/crypto/doge.png) no-repeat 50% 50%;
+	background-size: contain;
+	position: absolute;
+	top: 0px;
+	bottom: 0px;
+	margin: auto;
+	left: 0px;
+	right: 0px;
+}
+
+.crypto-deposit-qrcode.xrp::after {
+	display: block;
+	content: "";
+	width: 50px;
+	height: 50px;
+	background: url(../img/payments/crypto/xrp.png) no-repeat 50% 50%;
+	background-size: contain;
+	position: absolute;
+	top: 0px;
+	bottom: 0px;
+	margin: auto;
+	left: 0px;
+	right: 0px;
+}
+
+.crypto-deposit-qrcode.bnbbsc::after {
+	display: block;
+	content: "";
+	width: 50px;
+	height: 50px;
+	background: url(../img/payments/crypto/bnbbsc.png) no-repeat 50% 50%;
+	background-size: contain;
+	position: absolute;
+	top: 0px;
+	bottom: 0px;
+	margin: auto;
+	left: 0px;
+	right: 0px;
+}
+
+.crypto-deposit-qrcode.sol::after {
+	display: block;
+	content: "";
+	width: 50px;
+	height: 50px;
+	background: url(../img/payments/crypto/sol.png) no-repeat 50% 50%;
+	background-size: contain;
+	position: absolute;
+	top: 0px;
+	bottom: 0px;
+	margin: auto;
+	left: 0px;
+	right: 0px;
+}
+
+.crypto-deposit-qrcode.shibbsc::after {
+	display: block;
+	content: "";
+	width: 50px;
+	height: 50px;
+	background: url(../img/payments/crypto/shibbsc.png) no-repeat 50% 50%;
+	background-size: contain;
+	position: absolute;
+	top: 0px;
+	bottom: 0px;
+	margin: auto;
+	left: 0px;
+	right: 0px;
+}
+
+/* END OFFERS CRYPTO */

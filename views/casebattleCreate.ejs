@@ -1,0 +1,129 @@
+<div class="flex column gap-2">
+	<div class="flex column gap-2">
+		<div class="flex justify-end responsive gap-2 bb-l2 pb-2">
+			<div class="flex row gap-2">
+				<a href="/casebattle/list/active"><button class="button button-accent shadow-2 <% if(app.paths[2] == 'active') { %>active<% } %>">Active battles</button></a>
+				<a href="/casebattle/list/finished"><button class="button button-accent shadow-2 <% if(app.paths[2] == 'finished') { %>active<% } %>">Finished battles</button></a>
+				<a href="/casebattle/list/my"><button class="button button-accent shadow-2 <% if(app.paths[2] == 'my') { %>active<% } %>">My battles</button></a>
+			</div>
+		</div>
+
+		<div class="flex row justify-between items-center responsive gap-2 pr-2 pl-2">
+			<div class="flex row gap-4">
+				<div class="flex row gap-2 justify-center items-center">
+					<img style="height: 40px;" src="/img/swords1.png">
+
+					<div class="flex column items-start gap-1">
+						<div class="font-10 text-bold text-primary"><span id="casebattle_stats_active">0</span></div>
+						<div class="font-6">Active</div>
+					</div>
+				</div>
+
+				<div class="flex row gap-2 justify-center items-center">
+					<img style="height: 40px;" src="/img/swords2.png">
+
+					<div class="flex column items-start gap-1">
+						<div class="font-10 text-bold text-primary"><span id="casebattle_stats_total">0</span></div>
+						<div class="font-6">Total Battles</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="flex row gap-4">
+				<div class="flex column justify-between gap-2">
+					<div class="text-primary text-bold">Cashback</div>
+
+                    <div class="flex row items-center justify-center gap-1">
+                        <div class="coin main"></div>
+                        <span class="text-bold font-8" id="casebattle_create_cashback">0.00</span>
+                    </div>
+				</div>
+
+				<div class="flex row gap-4">
+					<div class="flex column justify-between gap-2">
+						<div class="text-primary text-bold">Total Cost</div>
+
+                        <div class="flex row items-center justify-center gap-1">
+                            <div class="coin main"></div>
+                            <span class="text-bold font-8" id="casebattle_create_total">0.00</span>
+                        </div>
+					</div>
+
+					<button class="button button-primary shadow-2" id="casebattle_create_confirm">Create Battle</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="flex column gap-2">
+		<div class="width-full pb-2 bb-l2" id="casebattle_create_list">
+			<div class="case-item flex column gap-1">
+				<div class="case-slot rounded-0">
+					<div class="flex justify-center items-center height-full width-full">
+						<button class="button button-primary shadow-2 casebattle-add">Add Cases</button>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="flex row responsive justify-between items-center gap-2 width-full p-2 mt-2 bg-card b-d2 rounded-1">
+			<div class="flex row gap-4">
+				<div class="flex column items-start gap-4">
+					<div class="text-primary text-bold">STANDARD BATTLE</div>
+
+					<div class="flex row gap-2">
+						<button class="button button-accent shadow-2 casebattle_set_mode active" data-mode="0">1v1</button>
+						<button class="button button-accent shadow-2 casebattle_set_mode" data-mode="1">1v1v1</button>
+						<button class="button button-accent shadow-2 casebattle_set_mode" data-mode="2">1v1v1v1</button>
+					</div>
+				</div>
+
+				<div class="flex column items-start gap-4">
+					<div class="text-primary text-bold">TEAM BATTLE</div>
+
+					<div class="flex row gap-2">
+						<button class="button button-accent shadow-2 casebattle_set_mode" data-mode="3">2v2</button>
+					</div>
+				</div>
+			</div>
+
+			<div class="flex row items-center gap-6">
+				<div class="flex column justify-between items-start gap-2">
+					<div class="flex column items-start">
+						<div class="text-primary text-bold">PRIVACY</div>
+						<div class="text-left text-muted-foreground font-6">Game privacy settings</div>
+					</div>
+
+                    <%- include('./components/switchField.ejs', {
+                        placeholder: 'Privacy',
+                        id: 'casebattle_set_privacy'
+                    }); %>
+				</div>
+
+				<div class="flex column justify-between items-start gap-2">
+					<div class="flex column items-start">
+						<div class="text-primary text-bold">FREE ENTRY</div>
+						<div class="text-left text-muted-foreground font-6">The others players can join for free</div>
+					</div>
+
+                    <%- include('./components/switchField.ejs', {
+                        placeholder: 'Free Entry',
+                        id: 'casebattle_set_free'
+                    }); %>
+				</div>
+
+				<div class="flex column justify-between items-start gap-2">
+					<div class="flex column items-start">
+						<div class="text-primary text-bold">CRAZY MODE</div>
+						<div class="text-left text-muted-foreground font-6">Select your Case Battle mode</div>
+					</div>
+
+                    <%- include('./components/switchField.ejs', {
+                        placeholder: 'Crazy Mode',
+                        id: 'casebattle_set_crazy'
+                    }); %>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

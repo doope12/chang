@@ -1,0 +1,91 @@
+<div class="bet-container flex justify-center">
+	<div class="bg-card bg-opacity-50 rounded-1 b-d2 flex column gap-2">
+		<%- include('./components/betAmount.ejs', { game: 'dice', amount: '0.01', actions: [ 'clear', 'max' ], features: [] }); %>
+
+		<div class="bet-cashout bg-secondary rounded-1 b-l2 flex row justify-between items-center gap-2 pl-4 pr-4 pt-2 pb-2 disabled">
+			<div class="flex row items-center justify-center gap-1">
+				<div class="coin main"></div>
+				<span>Bet</span>
+			</div>
+
+			<div class="flex column items-end justify-center gap-1">
+				<span class="amount" id="dice_cashout_amount">0.00</span>
+
+				<div class="profit">
+					<span data-type="negative">-</span>
+					<span data-type="positive">+</span>
+
+					<span class="positive" id="dice_cashout_profit">0.00</span>
+				</div>
+			</div>
+		</div>
+
+		<button class="button button-primary shadow-2 large width-full" id="dice_bet">Place Bet</button>
+	</div>
+
+	<div class="flex justify-center column gap-4 bg-card bg-opacity-50 rounded-1 b-d2">
+		<div class="dice-container flex column">
+			<div class="dice-roll flex justify-center items-center">
+				<div class="dice-case flex row" id="dice_case">
+					<% for(var i = 0; i < 4; i++){ %>
+					<div class="dice-reel flex column" id="dice_spinner" data-id="<%= i %>">
+						<% for(var j = 0; j < 4; j++){ %>
+						<div class="flex column">
+							<% for(var k = 0; k <= 9; k++){ %>
+							<div class="reel-item flex justify-center items-center"><div class="reel-content flex justify-center items-center"><%= k %></div></div>
+							<% } %>
+						</div>
+						<% } %>
+					</div>
+					<% } %>
+
+					<div class="shadow vertically shadow-top"></div>
+					<div class="shadow vertically shadow-bottom"></div>
+				</div>
+			</div>
+
+			<div class="dice-slider flex justify-center items-center">
+				<div class="relative width-full">
+					<div class="pointer hidden" id="dice_pointer"><div class="item"><div class="content">0.00</div></div></div>
+
+					<div class="chance">
+						<input type="range" id="dice_chanceslider" min="0.01" max="100" step="0.01" value="47.50">
+					</div>
+
+					<div class="bar flex row justify-between gap-2">
+						<div class="item flex row justify-center items-center">0</div>
+						<div class="item flex row justify-center items-center">25</div>
+						<div class="item flex row justify-center items-center">50</div>
+						<div class="item flex row justify-center items-center">75</div>
+						<div class="item flex row justify-center items-center">100</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="dice-select flex column gap-4 justify-end items-center">
+				<div class="flex row gap-2">
+					<button class="button button-accent shadow-2 dice-mode active" data-mode="under"><img src="/img/dice/under.png"></button>
+					<button class="button button-accent shadow-2 dice-mode" data-mode="over"><img src="/img/dice/over.png"></button>
+				</div>
+
+				<div class="bg-secondary rounded-1 b-l2 flex responsive row gap-2 items-center width-full pl-4 pr-4 pt-2 pb-2">
+					<%- include('./components/inputField.ejs', {
+                        type: 'text',
+                        placeholder: 'Multiplier',
+                        id: 'dice_multiplier',
+                        value: '2.00',
+                        readonly: true
+                    }); %>
+
+                    <%- include('./components/inputField.ejs', {
+                        type: 'text',
+                        placeholder: 'Win Chance',
+                        id: 'dice_chanceinput',
+                        value: '47.50',
+                        errors: [ 'required', 'number' ]
+                    }); %>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

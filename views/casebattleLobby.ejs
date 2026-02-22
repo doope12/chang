@@ -1,0 +1,72 @@
+<div class="flex column gap-2">
+	<div class="flex column gap-2">
+		<div class="flex justify-end responsive gap-2 bb-l2 pb-2">
+			<div class="flex row gap-2">
+				<a href="/casebattle/list/active"><button class="button button-accent shadow-2 <% if(app.paths[2] == 'active') { %>active<% } %>">Active battles</button></a>
+				<a href="/casebattle/list/finished"><button class="button button-accent shadow-2 <% if(app.paths[2] == 'finished') { %>active<% } %>">Finished battles</button></a>
+				<a href="/casebattle/list/my"><button class="button button-accent shadow-2 <% if(app.paths[2] == 'my') { %>active<% } %>">My battles</button></a>
+			</div>
+		</div>
+
+		<div class="flex row justify-between items-center responsive gap-2 pr-2 pl-2">
+			<div class="flex row gap-4">
+				<div class="flex row gap-2 justify-center items-center">
+					<img style="height: 40px;" src="/img/swords1.png">
+
+					<div class="flex column items-start gap-1">
+						<div class="font-10 text-bold text-primary"><span id="casebattle_stats_active">0</span></div>
+						<div class="font-6">Active</div>
+					</div>
+				</div>
+
+				<div class="flex row gap-2 justify-center items-center">
+					<img style="height: 40px;" src="/img/swords2.png">
+
+					<div class="flex column items-start gap-1">
+						<div class="font-10 text-bold text-primary"><span id="casebattle_stats_total">0</span></div>
+						<div class="font-6">Total Battles</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="flex row responsive gap-2">
+				<a href="/casebattle/create"><button class="button button-primary shadow-2">Create battle</button></a>
+			</div>
+		</div>
+
+		<div class="flex row responsive items-center gap-1">
+            <%- include('./components/inputField.ejs', {
+                type: 'text',
+                placeholder: 'Search Case',
+                id: 'casebattle_search'
+            }); %>
+
+            <%- include('./components/dropdownField.ejs', {
+                type: 'bottom',
+                placeholder: 'Players',
+                id: 'casebattle_players',
+                items: [
+                    { name: 'All', value: 0 },
+                    { name: '2', value: 2 },
+                    { name: '3', value: 3 },
+                    { name: '4', value: 4 }
+                ]
+            }); %>
+
+            <%- include('./components/dropdownField.ejs', {
+                type: 'bottom',
+                placeholder: 'Order by',
+                id: 'casebattle_order',
+                items: [
+                    { name: 'Latest', value: 0 },
+                    { name: 'Amount acending', value: 1 },
+                    { name: 'Amount descending', value: 2 }
+                ]
+            }); %>
+		</div>
+	</div>
+
+	<div class="flex column gap-2" id="casebattle_betlist">
+		<div class="in-grid bg-card flex justify-center items-center font-8 p-4 history_message">No active case battles</div>
+	</div>
+</div>

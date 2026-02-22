@@ -1,0 +1,100 @@
+<div class="flex column gap-2">
+	<div class="flex column gap-4">
+        <div class="flex column gap-2">
+            <div class="flex column gap-4 bg-card bg-opacity-50 rounded-1 b-l2 pt-8 pb-4 pl-4 pr-4">
+                <div class="flex column gap-2 items-center">
+                    <div class="avatar-field tier-<%= response.account.user.level.tier %>">
+                        <img class="avatar icon-huge rounded-full" src="<%= response.account.user.avatar %>">
+                    </div>
+
+                    <div class="flex justify-center gap-2 text-bold font-10">
+                        <div class="text-capitalised chat-link-<%= response.account.user.rank %>"><%= response.account.user.rank %></div>
+
+                        <div class="ellipsis"><%= response.account.user.name %></div>
+                    </div>
+
+                    <div class="level-bar flex items-center gap-1">
+                        <div class="text-bold">Lvl. <%= Math.min(response.account.user.level.level + 1, 100) - 1 %></div>
+
+                        <div class="progress-container rounded-0">
+                            <% var style = 'style="width: ' + response.account.user.level.progress + '%;"'; %>
+
+                            <div class="progress-bar transition-2 linear rounded-0" <%- style %>></div>
+                            <div class="progress-content flex row justify-center items-center gap-1 text-bold">
+                                <span><%= response.account.user.level.have %></span>
+                                <span>/</span>
+                                <span><%= response.account.user.level.next %></span>
+                            </div>
+                        </div>
+
+                        <div class="text-bold"><%= Math.min(response.account.user.level.level + 1, 100) %></div>
+                    </div>
+                </div>
+
+                <div class="flex responsive row gap-2 items-center justify-between">
+                    <div class="text-muted-foreground">Member since <%= response.account.user.created %></div>
+                    <div><span class="text-muted-foreground">User ID:</span> <%= response.account.user.userid %></div>
+                </div>
+            </div>
+
+            <div class="flex responsive row gap-2">
+                <div class="flex column items-center gap-1 bg-card bg-opacity-50 rounded-1 b-l2 p-4 width-full">
+                    <div class="text-muted-foreground text-bold">Deposited</div>
+                    <div class="flex row items-center justify-center gap-1">
+                        <div class="coin main"></div>
+                        <span class="text-primary font-10"><%= response.account.stats.deposited %></span>
+                    </div>
+                </div>
+
+                <div class="flex column items-center gap-1 bg-card bg-opacity-50 rounded-1 b-l2 p-4 width-full">
+                    <div class="text-muted-foreground text-bold">Withdrawn</div>
+                    <div class="flex row items-center justify-center gap-1">
+                        <div class="coin main"></div>
+                        <span class="text-primary font-10"><%= response.account.stats.withdrawn %></span>
+                    </div>
+                </div>
+
+                <div class="flex column items-center gap-1 bg-card bg-opacity-50 rounded-1 b-l2 p-4 width-full">
+                    <div class="text-muted-foreground text-bold">Wagered</div>
+                    <div class="flex row items-center justify-center gap-1">
+                        <div class="coin main"></div>
+                        <span class="text-primary font-10"><%= response.account.stats.wagered %></span>
+                    </div>
+                </div>
+
+                <div class="flex column items-center gap-1 bg-card bg-opacity-50 rounded-1 b-l2 p-4 width-full">
+                    <div class="text-muted-foreground text-bold">Profit</div>
+                    <div class="flex row items-center justify-center gap-1">
+                        <div class="coin main"></div>
+                        <span class="text-primary font-10"><%= response.account.stats.profit %></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="account-tabs top flex wrap row gap-2 bb-l2">
+            <a href="/account/inventory"><button class="button">Inventory</button></a>
+            <a href="/account/settings"><button class="button">Settings</button></a>
+            <a href="/account/deposits"><button class="button">Balance History</button></a>
+            <a href="/account/games"><button class="button">Games History</button></a>
+            <a href="/account/transactions"><button class="button">Transactions History</button></a>
+            <a href="/account/exclusion"><button class="button active">Self Exclusion</button></a>
+            <a href="/account/security"><button class="button">Security</button></a>
+        </div>
+
+        <div class="flex column items-start gap-2">
+            <div class="text-left text-bold font-8">Self Exclusion</div>
+
+            <div class="flex column gap-1">
+                <div class="text-muted-foreground">If enabled, you won't be able to bet, claim rewards, join on rain event, send coins or deposit anything until the restriction expires. Withdraws and chat privileges will remain active. Use it if you'd like to take a break from playing for an extended period. For custom restrictions, you can always contact us. During this time, we will NOT remove your restrictions for ANY reason, even if you change your mind.</div>
+                <div class="text-muted-foreground"><% if(response.account.exclusion.active) { %><span class="text-danger">Self Exclusion Active - Expires <%= response.account.exclusion.expire %></span><% } else { %><span class="text-success">Self Exclusion Inactive</span><% } %></div>
+            </div>
+
+            <div class="flex row gap-1">
+                <button class="button button-primary shadow-2 self_exclision" data-exclusion="24hours">24 hours</button>
+                <button class="button button-primary shadow-2 self_exclision" data-exclusion="7days">7 days</button>
+                <button class="button button-primary shadow-2 self_exclision" data-exclusion="30days">30 days</button>
+            </div>
+        </div>
+    </div>
+</div>

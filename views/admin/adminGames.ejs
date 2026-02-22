@@ -1,0 +1,20 @@
+<div class="flex column gap-2">
+    <div class="flex column items-start gap-2 bg-card bg-opacity-50 rounded-1 b-l2 p-2 width-full">
+        <div class="text-left text-bold font-8">Original Game Modes</div>
+
+        <div class="text-muted-foreground">Toggle to enable or disable the specific original game mode.</div>
+
+        <div class="flex row wrap gap-2">
+            <% settings.games.original.forEach(function(item){ %>
+                <%- include('../components/switchField.ejs', {
+                    placeholder: item.name,
+                    classes: [ 'admin_switch_settings' ],
+                    attributes: [
+                        { name: 'data-settings', value: 'games_games_original_' + item.game + '_enable' }
+                    ],
+                    checked: item.enable
+                }); %>
+            <% }); %>
+        </div>
+    </div>
+</div>

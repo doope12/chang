@@ -1,0 +1,16 @@
+<div class="flex column gap-4 justify-center items-center height-full width-full">
+    <img class="width-4 responsive" src="/img/logo.png">
+
+    <div class="mt-2 mb-2 font-12"><%= response.reason %></div>
+
+    <div class="text-space-1 pl-4 pr-4 pt-2 pb-2 bt-l2 bb-l2 font-15">MAINTENANCE</div>
+
+    <div class="grid split-column-2 gap-2">
+        <a target="_blank" href="<%= app.links.twitter_page %>"><div class="social-login twitter icon-medium rounded-1 flex justify-center items-center"></div></a>
+        <a target="_blank" href="<%= app.links.steam_group %>"><div class="social-login steam icon-medium rounded-1 flex justify-center items-center"></div></a>
+    </div>
+
+    <% if(!user) { %>
+        <a href="/login?returnUrl=/<%= app.paths.join('/') %>"><button class="button button-accent shadow-2">Sign In</button></a>
+    <% } %>
+</div>

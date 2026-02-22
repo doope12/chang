@@ -1,0 +1,104 @@
+<div class="flex column gap-4">
+	<div class="flex row justify-end items-center width-full">
+		<button class="button button-accent shadow-2" data-modal="show" data-id="#modal_fair_roulette">Provably fair</button>
+	</div>
+
+	<div class="roulette-grid items-end justify-between gap-2">
+		<div class="roulette-tab flex column items-start justify-center gap-2">
+			<span class="text-muted-foreground font-8 text-bold">Last 100 Rolls</span>
+
+			<div class="roulette-history flex row gap-2">
+				<%- include('./components/rouletteHundredHistorySkeleton.ejs', { color: 'red' }); %>
+				<%- include('./components/rouletteHundredHistorySkeleton.ejs', { color: 'green' }); %>
+				<%- include('./components/rouletteHundredHistorySkeleton.ejs', { color: 'black' }); %>
+				<%- include('./components/rouletteHundredHistorySkeleton.ejs', { color: 'bait' }); %>
+			</div>
+		</div>
+
+		<%- include('./components/rouletteJackpotSkeleton.ejs'); %>
+
+		<div class="roulette-tab flex column items-end justify-center gap-2">
+			<span class="text-muted-foreground font-8 text-bold">Previous Rolls</span>
+
+			<div class="roulette-history flex row gap-1" id="roulette_rolls">
+                <% for(var i = 0; i < 10; i++){ %>
+                    <%- include('./components/rouletteHistorySkeleton.ejs'); %>
+                <% } %>
+            </div>
+		</div>
+	</div>
+
+	<%- include('./components/rouletteCaseSkeleton.ejs'); %>
+
+	<div class="progress-container width-full rounded-0">
+		<div class="progress-bar" id="roulette_counter" style="width: 100%"></div>
+	</div>
+
+    <%- include('./components/betAmount.ejs', { game: 'roulette', amount: '0.01', actions: [ 'clear', '0.01', '0.10', '1.00', '10.00', '100.00', 'half', 'double', 'max' ], features: [] }); %>
+
+	<div class="roulette-panels flex gap-4 responsive">
+		<div class="width-4 responsive" id="roulette_panel_red">
+			<div class="flex column gap-2">
+				<button class="button button-primary shadow-2 large width-full roulette-bet" data-color="red"><div class="width-full flex row items-center justify-between gap-2"><div class="flex row items-center justify-center gap-2"><img src="/img/roulette/red.png"><span>Place Bet</span></div><span class="font-10">2x</span></div></button>
+
+				<div class="flex column gap-1">
+					<%- include('./components/rouletteTotalBetsSkeleton.ejs'); %>
+
+					<div class="roulette-betslist grid gap-1">
+                        <% for(var i = 0; i < 3; i++){ %>
+                            <%- include('./components/rouletteBetSkeleton.ejs'); %>
+                        <% } %>
+                    </div>
+				</div>
+			</div>
+		</div>
+
+		<div class="width-4 responsive" id="roulette_panel_green">
+			<div class="flex column gap-2">
+				<button class="button button-primary shadow-2 large width-full roulette-bet" data-color="green"><div class="width-full flex row items-center justify-between gap-2"><div class="flex row items-center justify-center gap-2"><img src="/img/roulette/green.png"><span>Place Bet</span></div><span class="font-10">14x</span></div></button>
+
+				<div class="flex column gap-1">
+					<%- include('./components/rouletteTotalBetsSkeleton.ejs'); %>
+
+					<div class="roulette-betslist grid gap-1">
+                        <% for(var i = 0; i < 3; i++){ %>
+                            <%- include('./components/rouletteBetSkeleton.ejs'); %>
+                        <% } %>
+                    </div>
+				</div>
+			</div>
+		</div>
+
+		<div class="width-4 responsive" id="roulette_panel_black">
+			<div class="flex column gap-2">
+				<button class="button button-primary shadow-2 large width-full roulette-bet" data-color="black"><div class="width-full flex row items-center justify-between gap-2"><div class="flex row items-center justify-center gap-2"><img src="/img/roulette/black.png"><span>Place Bet</span></div><span class="font-10">2x</span></div></button>
+
+				<div class="flex column gap-1">
+					<%- include('./components/rouletteTotalBetsSkeleton.ejs'); %>
+
+					<div class="roulette-betslist grid gap-1">
+                        <% for(var i = 0; i < 3; i++){ %>
+                            <%- include('./components/rouletteBetSkeleton.ejs'); %>
+                        <% } %>
+                    </div>
+				</div>
+			</div>
+		</div>
+
+		<div class="width-4 responsive" id="roulette_panel_bait">
+			<div class="flex column gap-2">
+				<button class="button button-primary shadow-2 large width-full roulette-bet" data-color="bait"><div class="width-full flex row items-center justify-between gap-2"><div class="flex row items-center justify-center gap-2"><img src="/img/roulette/bait.png"><span>Place Bet</span></div><span class="font-10">7x</span></div></button>
+
+				<div class="flex column gap-1">
+					<%- include('./components/rouletteTotalBetsSkeleton.ejs'); %>
+
+					<div class="roulette-betslist grid gap-1">
+                        <% for(var i = 0; i < 3; i++){ %>
+                            <%- include('./components/rouletteBetSkeleton.ejs'); %>
+                        <% } %>
+                    </div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

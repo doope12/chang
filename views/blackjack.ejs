@@ -1,0 +1,59 @@
+<div class="blackjack-layout flex justify-center">
+    <div class="blackjack-panel bg-card bg-opacity-50 rounded-1 b-d2 flex column gap-2">
+        <div class="flex row justify-end">
+            <button class="button button-accent shadow-2" id="blackjack_fair" data-modal="show" data-id="#modal_fair_blackjack">Provably fair</button>
+        </div>
+
+        <div class="blackjack-status text-center text-muted-foreground" id="blackjack_status">Place a bet to start.</div>
+
+        <%- include('./components/betAmount.ejs', { game: 'blackjack', amount: '0.01', actions: [ 'clear', '0.10', '1.00', '10.00', 'max' ], features: [] }); %>
+
+        <div class="bet-cashout bg-secondary rounded-1 b-l2 flex row justify-between items-center gap-2 pl-4 pr-4 pt-2 pb-2 disabled">
+            <div class="flex row items-center justify-center gap-1">
+                <div class="coin main"></div>
+                <span>Result</span>
+            </div>
+
+            <div class="flex column items-end justify-center gap-1">
+                <span class="amount" id="blackjack_cashout_amount">0.00</span>
+
+                <div class="profit">
+                    <span data-type="negative">-</span>
+                    <span data-type="positive">+</span>
+
+                    <span class="positive" id="blackjack_cashout_profit">0.00</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="blackjack-actions flex column gap-2">
+            <button class="button button-primary shadow-2 large width-full" id="blackjack_bet">Place Bet</button>
+
+            <div class="blackjack-actions-row flex row gap-2 hidden" id="blackjack_actions">
+                <button class="button button-success shadow-2 width-full" id="blackjack_hit">Hit</button>
+                <button class="button button-warning shadow-2 width-full" id="blackjack_stand">Stand</button>
+                <button class="button button-accent shadow-2 width-full" id="blackjack_double">Double</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="blackjack-table bg-card bg-opacity-50 rounded-1 b-d2 flex column gap-4">
+        <div class="blackjack-hand">
+            <div class="blackjack-hand-header flex row justify-between items-center">
+                <div class="text-bold">Dealer</div>
+                <div class="blackjack-total" id="blackjack_dealer_total">?</div>
+            </div>
+            <div class="blackjack-cards" id="blackjack_dealer_hand"></div>
+        </div>
+
+        <div class="blackjack-divider"></div>
+
+        <div class="blackjack-hand">
+            <div class="blackjack-hand-header flex row justify-between items-center">
+                <div class="text-bold">Player</div>
+                <div class="blackjack-total" id="blackjack_player_total">0</div>
+            </div>
+            <div class="blackjack-cards" id="blackjack_player_hand"></div>
+        </div>
+    </div>
+</div>

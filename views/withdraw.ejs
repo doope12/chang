@@ -1,0 +1,41 @@
+<div class="flex column gap-2">
+	<div>
+		<div class="offers-options-name">Withdraw with Steam</div>
+
+		<div class="offers-options mt-2">
+			<% response.withdraw.enable.steam.forEach(function(item){ %>
+                <a class="<% if(!item.enable && !account.permissions.trade_disabled){ %>disabled<% } %>" href="/withdraw/steam/<%= item.method %>">
+                    <div class="offers-option p-2 rounded-2">
+                        <div class="offers-option-image-content flex items-center justify-center rounded-1">
+                            <div class="offers-option-info font-5 pl-2 pr-2 pt-1 pb-1 rounded-1">Disabled</div>
+
+                            <img class="offers-option-image" src="/img/payments/steam/<%= item.method %>.png">
+                        </div>
+
+                        <div class="offers-option-name flex justify-center items-center"><%= item.name %></div>
+                    </div>
+                </a>
+            <% }); %>
+		</div>
+	</div>
+
+	<div>
+		<div class="offers-options-name">Withdraw with Cryptocurrency</div>
+
+		<div class="offers-options mt-2">
+			<% response.withdraw.enable.crypto.forEach(function(item){ %>
+                <a class="<% if(!item.enable && !account.permissions.trade_disabled){ %>disabled<% } %>" href="/withdraw/crypto/<%= item.method %>">
+                    <div class="offers-option p-2 rounded-2">
+                        <div class="offers-option-image-content flex items-center justify-center rounded-1">
+                            <div class="offers-option-info font-5 pl-2 pr-2 pt-1 pb-1 rounded-1">Disabled</div>
+
+                            <img class="offers-option-image" src="/img/payments/crypto/<%= item.method %>.png">
+                        </div>
+
+                        <div class="offers-option-name flex justify-center items-center"><%= item.name %></div>
+                    </div>
+                </a>
+            <% }); %>
+		</div>
+	</div>
+</div>

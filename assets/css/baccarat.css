@@ -1,0 +1,217 @@
+.baccarat-layout {
+    gap: 24px;
+    align-items: stretch;
+    width: 100%;
+    min-height: calc(100vh - 120px);
+    padding: 24px;
+}
+
+.baccarat-panel {
+    width: 340px;
+    min-width: 260px;
+    max-width: 360px;
+    padding: 18px;
+}
+
+.baccarat-table {
+    flex: 1;
+    min-height: 520px;
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px;
+}
+
+.baccarat-table::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 20% 20%, rgba(180, 0, 40, 0.2), transparent 45%),
+        radial-gradient(circle at 80% 0%, rgba(200, 160, 0, 0.18), transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(0, 120, 200, 0.12), transparent 40%);
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+.baccarat-table::after {
+    content: "";
+    position: absolute;
+    inset: 10% 6%;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    pointer-events: none;
+}
+
+.baccarat-table > * {
+    position: relative;
+    z-index: 1;
+}
+
+.baccarat-status {
+    font-weight: bold;
+}
+
+.baccarat-hand {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.baccarat-hand-header {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.baccarat-total {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.baccarat-cards {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    min-height: 110px;
+    justify-content: center;
+}
+
+.baccarat-card {
+    width: 92px;
+    height: 128px;
+    border-radius: 10px;
+    background: linear-gradient(160deg, #fafafa 0%, #eaeaea 100%);
+    border: 2px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 10px;
+    font-weight: bold;
+    position: relative;
+}
+
+.baccarat-card.deal {
+    animation: baccarat-deal 420ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    transform-origin: 50% 80%;
+}
+
+.baccarat-card.third {
+    animation: baccarat-third 500ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    transform-origin: 50% 80%;
+}
+
+.baccarat-card.red {
+    color: #d64545;
+}
+
+.baccarat-card.black {
+    color: #1f1f1f;
+}
+
+.baccarat-card .baccarat-rank {
+    font-size: 18px;
+    line-height: 1;
+}
+
+.baccarat-card .baccarat-suit {
+    font-size: 20px;
+    text-align: right;
+}
+
+.baccarat-bet-types .baccarat-bet-type {
+    opacity: 0.55;
+    transition: opacity 0.2s, box-shadow 0.2s, transform 0.15s;
+}
+
+.baccarat-bet-types .baccarat-bet-type.active {
+    opacity: 1;
+    box-shadow: 0 0 0 2px var(--primary), 0 4px 16px rgba(147, 112, 219, 0.25);
+    transform: scale(1.04);
+}
+
+.baccarat-bet-types .baccarat-bet-type:hover {
+    opacity: 0.85;
+}
+
+.baccarat-payout-info {
+    padding: 4px 2px;
+}
+
+.baccarat-divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.1) 50%, transparent 100%);
+    margin: 8px 0;
+}
+
+.baccarat-result-badge {
+    display: inline-block;
+    padding: 6px 18px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin: 8px 0;
+}
+
+.baccarat-result-badge.player-win {
+    background: rgba(59, 130, 246, 0.2);
+    color: #60a5fa;
+    border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.baccarat-result-badge.banker-win {
+    background: rgba(234, 179, 8, 0.2);
+    color: #facc15;
+    border: 1px solid rgba(234, 179, 8, 0.3);
+}
+
+.baccarat-result-badge.tie-win {
+    background: rgba(34, 197, 94, 0.2);
+    color: #4ade80;
+    border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+@keyframes baccarat-deal {
+    0% {
+        opacity: 0;
+        transform: translate(0, 30px) rotate(3deg) scale(0.92);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes baccarat-third {
+    0% {
+        opacity: 0;
+        transform: translate(20px, 0) rotate(-8deg) scale(0.85);
+    }
+    50% {
+        opacity: 1;
+        transform: translate(-3px, 0) rotate(1deg) scale(1.02);
+    }
+    100% {
+        opacity: 1;
+        transform: translate(0, 0) rotate(0deg) scale(1);
+    }
+}
+
+@media (max-width: 768px) {
+    .baccarat-layout {
+        flex-direction: column;
+        padding: 12px;
+    }
+
+    .baccarat-panel {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .baccarat-table {
+        min-height: 400px;
+    }
+}

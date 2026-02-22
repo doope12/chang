@@ -1,0 +1,95 @@
+<div class="item flex column justify-between gap-2 rounded-0 <%= quality %> <% if(!accepted || tradelocked != null){ %>disabled<% } %>" data-id="<%= id %>" data-accepted="<%= (!accepted || tradelocked != null ? 0 : 1) %>" data-name="<%= fullname %>" data-price="<%= price %>" data-items="<%= JSON.stringify([{ id, hashname, fullname, title, subtitle, exterior, image, price, offset, quality, stickers, charms, wear }]) %>">
+    <div class="selected flex justify-center items-center font-8"><i class="fa fa-check" aria-hidden="true"></i></div>
+
+    <div class="image flex row justify-center items-center relative">
+        <img class="transition-5" src="<%= image %>">
+
+        <% if(stickers.length > 0){ %>
+            <div class="stickers flex wrap column justify-end">
+                <% stickers.forEach(function(sticker){ %>
+                    <div class="sticker flex justify-center items-center" title="<%= sticker.name %>">
+                        <img src="<%= sticker.image %>">
+                    </div>
+                <% }); %>
+            </div>
+        <% } %>
+
+        <% if(charms.length > 0){ %>
+            <div class="charms flex wrap column justify-end">
+                <% charms.forEach(function(charm){ %>
+                    <div class="charm flex justify-center items-center" title="<%= charm.name %>">
+                        <img src="<%= charm.image %>">
+                    </div>
+                <% }); %>
+            </div>
+        <% } %>
+    </div>
+
+    <div class="flex column gap-2">
+        <div class="flex row gap-2 items-end justify-between">
+            <% if(title != null){ %>
+                <% if(subtitle != null){ %>
+                    <div class="name flex column justify-between gap-1 overflow-h">
+                        <div class="text-bold text-muted-foreground font-5 ellipsis"><%= title %></div>
+                        <div class="text-bold font-7 ellipsis"><%= subtitle %></div>
+                    </div>
+                <% } else { %>
+                    <div class="name flex column justify-end overflow-h">
+                        <div class="text-bold font-7 ellipsis"><%= title %></div>
+                    </div>
+                <% } %>
+            <% } %>
+
+            <% if(!accepted || tradelocked != null){ %>
+                <% if(tradelocked != null){ %>
+                    <div class="info font-4 bg-danger bg-opacity-50 border-danger border-1 rounded-0 p-1 flex row items-center gap-1">
+                        <i class="fa fa-lock" aria-hidden="true"></i>
+                        <span><%= Math.floor((tradelocked - time()) / (24 * 60 * 60)) %>D <%= Math.floor(((tradelocked - time()) % (24 * 60 * 60)) / (60 * 60)) %>H</span>
+                    </div>
+                <% } else if(!accepted){ %>
+                    <div class="info font-4 bg-danger bg-opacity-50 border-danger border-1 rounded-0 p-1 flex row items-center gap-1">
+                        <i class="fa fa-lock" aria-hidden="true"></i>
+                        <span>Not accepted</span>
+                    </div>
+                <% } %>
+            <% } %>
+        </div>
+
+        <div class="flex row items-center justify-between gap-2">
+            <div class="price flex row items-center gap-1">
+                <div class="coin main"></div>
+                <span class="text-bold font-7"><%= price %></span>
+            </div>
+
+            <% if(offset > 0){ %>
+                <span class="text-muted-foreground font-5">+<%= offset %>%</span>
+            <% } else if(offset < 0) { %>
+                <span class="text-muted-foreground font-5">-<%= -offset %>%</span>
+            <% } %>
+        </div>
+
+        <% if(wear != null){ %>
+            <div class="wear flex column justify-between gap-2">
+                <div class="flex row relative">
+                    <% var left = 'style="left: ' + wear * 100 + '%;"'; %>
+
+                    <div class="pointer flex justify-center width-0" <%- left %>></div>
+
+                    <div class="line fn"></div>
+                    <div class="line mw"></div>
+                    <div class="line ft"></div>
+                    <div class="line ww"></div>
+                    <div class="line bs"></div>
+                </div>
+
+                <% if(exterior != null){ %>
+                    <div class="text-bold font-6 <%= { 'Battle-Scarred': 'bs', 'Well-Worn': 'ww', 'Field-Tested': 'ft', 'Minimal Wear': 'mw', 'Factory New': 'fn' }[exterior] %>"><%= { 'Battle-Scarred': 'BS', 'Well-Worn': 'WW', 'Field-Tested': 'FT', 'Minimal Wear': 'MW', 'Factory New': 'FN' }[exterior] %> - <%= wear %></div>
+                <% } else { %>
+                    <div class="text-bold font-6"><%= wear %></div>
+                <% } %>
+            </div>
+        <% } else { %>
+            <div class="wear flex row items-end relative"></div>
+        <% } %>
+    </div>
+</div>

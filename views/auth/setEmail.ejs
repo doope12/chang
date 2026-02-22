@@ -1,0 +1,26 @@
+<div class="width-full text-center text-bold font-10">Set Your Email</div>
+
+<div class="text-muted-foreground">Please enter your email address to finish setting up your account. A confirmation link will be sent to verify your email.</div>
+
+<div class="flex column gap-4">
+    <form class="form_auth" autocomplete="set-email" method="POST" action="/auth/set-email?returnUrl=<%= response.returnUrl %>">
+        <div class="flex column items-center gap-2">
+            <%- include('../components/inputField.ejs', {
+                type: 'text',
+                placeholder: 'Email',
+                attributes: [
+                    { name: 'name', value: 'email' },
+                    { name: 'autocomplete', value: 'email' }
+                ],
+                errors: [ 'required', 'email' ]
+            }); %>
+
+            <button type="submit" class="button button-primary shadow-2 mt-2">Submit</button>
+        </div>
+    </form>
+
+    <div class="flex row gap-1 justify-center items-center width-full">
+        <span class="text-muted-foreground font-8">Don't want to register anymore?</span>
+        <a href="/auth/logout?returnUrl=<%= response.returnUrl %>"><div class="font-8">Log Out</div></a>
+    </div>
+</div>

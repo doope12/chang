@@ -1,0 +1,29 @@
+<div class="width-full text-center text-bold font-10">Check Your Inbox</div>
+
+<div class="text-muted-foreground">Enter the 6-digit security code we sent to your email address.</div>
+
+<div class="flex column gap-4">
+    <form class="form_auth" autocomplete="twofa" method="POST" action="/twofa/email-verification?returnUrl=<%= response.returnUrl %>&token=<%= response.token %>">
+        <div class="flex column items-center gap-2">
+            <%- include('../components/inputField.ejs', {
+                type: 'text',
+                placeholder: 'Security Code',
+                attributes: [
+                    { name: 'name', value: 'code' },
+                    { name: 'autocomplete', value: 'code' }
+                ],
+                errors: [ 'required' ]
+            }); %>
+
+            <button type="submit" class="button button-primary shadow-2 mt-2">Submit</button>
+        </div>
+    </form>
+
+    <div class="flex row gap-1 justify-center items-center width-full">
+        <a href="/twofa/options?returnUrl=<%= response.returnUrl %>&token=<%= response.token %>"><div class="font-8">Try another way</div></a>
+    </div>
+
+    <div class="flex row gap-1 justify-center items-center width-full">
+        <a href="/login?returnUrl=<%= response.returnUrl %>"><div class="font-8">Back to Sign In</div></a>
+    </div>
+</div>

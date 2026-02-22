@@ -1,0 +1,30 @@
+<div class="roulette-case flex row items-center rounded-1 relative" id="roulette_case">
+    <div class="group-reel flex" id="roulette_spinner">
+        <% for(var i = 0; i <= 7; i++) { %>
+            <div class="flex row items-center">
+                <div class="reel-item red flex justify-center items-center transition-2"><div class="reel-content shadow-2 flex justify-center items-center"></div></div>
+                <div class="reel-item black flex justify-center items-center transition-2"><div class="reel-content shadow-2 flex justify-center items-center"></div></div>
+                <div class="reel-item red flex justify-center items-center transition-2"><div class="reel-content shadow-2 flex justify-center items-center"></div></div>
+                <div class="reel-item black flex justify-center items-center transition-2"><div class="reel-content shadow-2 flex justify-center items-center"></div></div>
+                <div class="reel-item red flex justify-center items-center transition-2"><div class="reel-content shadow-2 flex justify-center items-center"></div></div>
+                <div class="reel-item black flex justify-center items-center transition-2"><div class="reel-content shadow-2 flex justify-center items-center"></div></div>
+                <div class="reel-item red bait flex justify-center items-center transition-2"><div class="reel-content shadow-2 flex justify-center items-center"></div></div>
+                <div class="reel-item green flex justify-center items-center transition-2"><div class="reel-content shadow-2 flex justify-center items-center"></div></div>
+                <div class="reel-item black bait flex justify-center items-center transition-2"><div class="reel-content shadow-2 flex justify-center items-center"></div></div>
+                <div class="reel-item red flex justify-center items-center transition-2"><div class="reel-content shadow-2 flex justify-center items-center"></div></div>
+                <div class="reel-item black flex justify-center items-center transition-2"><div class="reel-content shadow-2 flex justify-center items-center"></div></div>
+                <div class="reel-item red flex justify-center items-center transition-2"><div class="reel-content shadow-2 flex justify-center items-center"></div></div>
+                <div class="reel-item black flex justify-center items-center transition-2"><div class="reel-content shadow-2 flex justify-center items-center"></div></div>
+                <div class="reel-item red flex justify-center items-center transition-2"><div class="reel-content shadow-2 flex justify-center items-center"></div></div>
+                <div class="reel-item black flex justify-center items-center transition-2"><div class="reel-content shadow-2 flex justify-center items-center"></div></div>
+            </div>
+        <% } %>
+    </div>
+
+    <div class="shadow horizontally shadow-left"></div>
+    <div class="shadow horizontally shadow-right"></div>
+
+    <div class="absolute top-0 bottom-0 left-0 right-0 flex justify-center">
+        <div class="pointer"></div>
+    </div>
+</div>

@@ -1,0 +1,297 @@
+/* ROULETTE & JACKPOT & UNBOXING */
+
+.group-reel {
+	transform: translate3d(0px, 0px, 0px);
+	position: absolute;
+	height: 100%;
+	width: auto;
+}
+
+/* END ROULETTE & JACKPOT & UNBOXING */
+
+.roulette-case {
+	height: 112px;
+	overflow: hidden;
+	background: var(--card);
+}
+
+.roulette-case .group-reel{
+	height: 86px;
+}
+
+.roulette-case .reel-item {
+	height: 86px;
+    width: 90px;
+	padding: 0px 5px;
+	border-radius: 6px;
+	opacity: 1;
+}
+
+.roulette-case .reel-item.loss {
+	opacity: 0.5;
+}
+
+.roulette-case .reel-item.won {
+	height: 96px;
+    width: 90px;
+	padding: 0px 0px;
+}
+
+.roulette-case .reel-item .reel-content {
+	height: 100%;
+	width: 100%;
+	font-size: 20px;
+    font-weight: 400;
+    color: var(--foreground);
+	border-radius: 8px;
+}
+
+.roulette-case .reel-item .reel-content:before {
+	content: "";
+	display: block;
+	height: 60%;
+	width: 100%;
+	opacity: 0.7;
+}
+
+.roulette-case .reel-item.red .reel-content {
+    background-color: #ce4141; /* color */
+}
+
+.roulette-case .reel-item.red:not(.bait) .reel-content:before {
+	background: url(../img/roulette/red.png) no-repeat 50% 50%;
+    background-size: contain;
+	background-position: 50%;
+}
+
+.roulette-case .reel-item.red.bait .reel-content:before {
+	background: url(../img/roulette/bait.png) no-repeat 50% 50%;
+    background-size: contain;
+	background-position: 50%;
+}
+
+.roulette-case .reel-item.green .reel-content {
+	background-color: #c9a227; /* color */
+}
+
+.roulette-case .reel-item.green .reel-content:before {
+	background: url(../img/roulette/green.png) no-repeat 50% 50%;
+    background-size: contain;
+	background-position: 50%;
+}
+
+.roulette-case .reel-item.black .reel-content {
+    background-color: #424750; /* color */
+}
+
+.roulette-case .reel-item.black:not(.bait) .reel-content:before {
+	background: url(../img/roulette/black.png) no-repeat 50% 50%;
+    background-size: contain;
+	background-position: 50%;
+}
+
+.roulette-case .reel-item.black.bait .reel-content:before {
+	background: url(../img/roulette/bait.png) no-repeat 50% 50%;
+    background-size: contain;
+	background-position: 50%;
+}
+
+.roulette-history .item {
+	height: 40px;
+    width: 40px;
+	border-radius: 4px;
+}
+
+.roulette-history .item:before {
+	content: "";
+	display: block;
+	height: 60%;
+	width: 100%;
+	opacity: 0.7;
+}
+
+.roulette-history .item.red {
+    background-color: #ce4141; /* color */
+}
+
+.roulette-history .item.red:not(.bait):before {
+	background: url(../img/roulette/red.png) no-repeat 50% 50%;
+    background-size: contain;
+	background-position: 50%;
+}
+
+.roulette-history .item.green {
+	background-color: #c9a227; /* color */
+}
+
+.roulette-history .item.green:before {
+	background: url(../img/roulette/green.png) no-repeat 50% 50%;
+    background-size: contain;
+	background-position: 50%;
+}
+
+.roulette-history .item.black {
+    background-color: #424750; /* color */
+}
+
+.roulette-history .item.black:not(.bait):before {
+	background: url(../img/roulette/black.png) no-repeat 50% 50%;
+    background-size: contain;
+	background-position: 50%;
+}
+
+.roulette-history .item:not(.red):not(.black).bait {
+    background-color: #9370db; /* color */
+}
+
+.roulette-history .item.bait:before {
+	background: url(../img/roulette/bait.png) no-repeat 50% 50%;
+    background-size: contain;
+	background-position: 50%;
+}
+
+.roulette-case .pointer {
+	width: 3px;
+    background-color: var(--color-white);
+    height: 100%;
+    box-shadow: 0px 0px 15px var(--color-white);
+}
+
+.roulette-bet img {
+	height: 26px;
+    font-size: 14px;
+}
+
+#roulette_panel_red .roulette-bet {
+	background-color: #ce4141 !important; /* color */
+}
+
+#roulette_panel_red {
+	color: #ce4141; /* color */
+}
+
+#roulette_panel_green .roulette-bet {
+	background-color: #c9a227 !important; /* color */
+}
+
+#roulette_panel_green {
+	color: #c9a227; /* color */
+}
+
+#roulette_panel_black .roulette-bet {
+	background-color: #424750 !important; /* color */
+}
+
+#roulette_panel_black {
+	color: #9d9d9d; /* color */
+}
+
+#roulette_panel_bait .roulette-bet {
+	background-color: #9370db !important; /* color */
+}
+
+#roulette_panel_bait {
+	color: var(--primary);
+}
+
+.roulette-panels .coin {
+    height: 20px;
+    width: 20px;
+}
+
+.roulette-betitem.stats-panel {
+	height: 50px;
+}
+
+.roulette-grid {
+	display: -ms-grid;
+    display: grid;
+	grid-template-columns: calc(40% - 10px) calc(20% - 10px) calc(40% - 10px);
+}
+
+#roulette_jackpot_greens .item {
+	height: 50px;
+    width: 50px;
+	border-radius: 4px;
+}
+
+#roulette_jackpot_greens .item:before {
+	content: "";
+	display: block;
+	height: 60%;
+	width: 100%;
+	opacity: 0.7;
+}
+
+#roulette_jackpot_greens .item {
+	background-color: #424750; /* color */
+}
+
+#roulette_jackpot_greens .item.active {
+	background-color: #c9a227 !important; /* color */
+}
+
+#roulette_jackpot_greens .item:before {
+	background: url(../img/roulette/green.png) no-repeat 50% 50%;
+    background-size: contain;
+	background-position: 50%;
+}
+
+.roulette-jackpot {
+	filter: drop-shadow(0rem 5rem 10rem var(--color-success));
+}
+
+.roulette-jackpot-info .coin {
+	height: 32px;
+    width: 32px;
+}
+
+.roulette-jackpot-info .amount {
+	color: var(--color-success);
+	font-size: 26px;
+    font-weight: bold;
+    letter-spacing: 4px;
+}
+
+@media (max-width: 768px){
+	.roulette-grid {
+		grid-template-columns: 100% !important;
+	}
+
+	.roulette-grid .roulette-jackpot {
+		margin-top: 10px;
+		grid-row-start: 3;
+	}
+	.roulette-grid .roulette-tab {
+		-webkit-box-align: flex-start;
+		-ms-flex-align: flex-start;
+		align-items: flex-start;
+	}
+}
+
+/* SKELETON */
+
+.roulette-history .skeleton.item-box {
+    height: 40px;
+    width: 40px;
+    border-radius: 4px;
+}
+
+.roulette-jackpot .skeleton.item-box {
+    height: 50px;
+    width: 50px;
+    border-radius: 4px;
+}
+
+.roulette-jackpot .skeleton.amount-box {
+    height: 40px;
+    width: 150px;
+    border-radius: 4px;
+}
+
+.roulette-case .skeleton.reel-box {
+    height: 86px;
+    width: 100%;
+}
+
+/* END SKELETON */

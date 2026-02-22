@@ -1,0 +1,182 @@
+<div class="slider right flex row items-center justify-start p-2 pullout_view" data-pullout="cart">
+	<i class="fa fa-shopping-cart" aria-hidden="true"></i>
+</div>
+
+<div class="pullout right flex column" data-pullout="cart">
+	<div class="m-2">
+        <% if((page == 'deposit' || page == 'withdraw') && app.paths.length > 1) { %>
+		<div class="grid split-column-2 gap-1">
+			<button class="button button-accent shadow-2 switch_panel active" data-id="offers" data-panel="cart">Cart</button>
+			<button class="button button-accent shadow-2 relative switch_panel" data-id="offers" data-panel="pending">Pending<div class="sop-medium-right bg-danger rounded-full flex justify-center items-center hidden" id="pending_count">0</div></button>
+		</div>
+		<% } else { %>
+		    <button class="button button-accent shadow-2 relative switch_panel width-full active" data-id="offers" data-panel="pending">Pending<div class="sop-medium-right bg-danger rounded-full flex justify-center items-center hidden" id="pending_count">0</div></button>
+		<% } %>
+	</div>
+
+	<div class="wrapper-page flex column height-full width-full">
+		<div class="wrapper-page switch_content flex column pr-1 pl-1 <% if((app.paths[0] != 'deposit' && app.paths[0] != 'withdraw') || app.paths.length <= 1) { %>hidden<% } %>" data-id="offers" data-panel="cart">
+			<div class="flex column gap-1">
+				<button class="confirm-offer button button-primary shadow-2 width-full" data-confirm="order">Confirm</button>
+
+                <% if(user) { %>
+                    <% if(page == 'deposit' && app.paths[1] == 'steam' && account.permissions.refill_shop) { %>
+                        <button class="confirm-offer button button-primary shadow-2 width-full" data-confirm="refill">Refill Shop</button>
+                    <% } %>
+                <% } %>
+			</div>
+
+			<div class="header-items">
+				<div class="text-left">Skins: <span id="cart_items_count">0</span></div>
+				<div class="text-right">Coins: <span id="cart_items_total">0.00</span></div>
+			</div>
+
+			<div class="flex gap-1 column width-full p-1 pt-2 pb-2 overflow-a" id="cart-items">
+
+			</div>
+		</div>
+
+		<div class="wrapper-page switch_content flex column pr-1 pl-1 <% if((page == 'deposit' || page == 'withdraw') && app.paths.length > 1) { %>hidden<% } %>" data-id="offers" data-panel="pending">
+			<div class="header-items">
+				<div class="text-left">Skins: <span id="padding_items_count">0</span></div>
+				<div class="text-right">Coins: <span id="padding_items_total">0.00</span></div>
+			</div>
+
+			<div class="grid gap-2 width-full p-1 pt-2 pb-2 overflow-a temp-payment-skins-list" id="pending-offers">
+
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="slider left flex row items-center justify-end p-2 pullout_view" data-pullout="chat">
+	<i class="fa fa-comments" aria-hidden="true"></i>
+</div>
+
+<div class="pullout left flex column" data-pullout="chat">
+	<%- include('../components/chatRain.ejs'); %>
+
+	<div class="chat-group flex column">
+		<div id="chat-area">
+            <% for(var i = 0; i < 10; i++){ %>
+                <%- include('../components/chatMessageSkeleton.ejs'); %>
+            <% } %>
+        </div>
+
+		<div class="flex column gap-2 p-2 relative">
+			<div class="button button-accent shadow-2 p-2 flex row gap-2 items-center justify-center hidden" id="chat_paused">
+                <i class="fa fa-pause" aria-hidden="true"></i>
+
+                <span>Chat is Paused</span>
+            </div>
+
+			<div class="emojis-panel flex row justify-center items-center gap-2 bg-secondary b-l2 rounded-1 p-2 transition-2 hidden">
+				<% [ 'smile', 'smiley', 'grin', 'pensive', 'weary', 'astonished', 'rolling_eyes', 'relaxed', 'wink', 'woozy_face', 'zany_face', 'hugging', 'joy', 'sob', 'grimacing', 'rofl', 'face_monocle', 'thinking', 'pleading_face', 'sleeping', 'sunglasses', 'heart_eyes', 'smiling_hearts', 'kissing_heart', 'star_struck', 'nerd', 'innocent', 'face_vomiting', 'money_mouth', 'cold_sweat', 'partying_face', 'exploding_head', 'rage', 'hot_face', 'cold_face', 'smiling_imp', 'alien', 'clown', 'scream_cat', 'smiley_cat', 'robot', 'ghost', 'skull', 'poop', 'jack_o_lantern', '100', 'bell', 'birthday', 'gift', 'first_place', 'trophy', 'tada', 'crown', 'fire', 'heart', 'broken_heart', 'wave', 'clap', 'raised_hands', 'thumbsup', 'peace', 'ok_hand', 'muscle', 'punch', 'moneybag' ].forEach(function(item){ %>
+                    <img class="chat-emoji" title=":<%= item %>:" data-emoji=":<%= item %>:" src="/img/emojis/<%= item %>.png">
+                <% }); %>
+
+                <% [ 'crypepe', 'firinpepe', 'happepe', 'monkachrist', 'okpepe', 'sadpepe' ].forEach(function(item){ %>
+                    <img class="chat-emoji" title=":<%= item %>:" data-emoji=":<%= item %>:" src="/img/emojis/<%= item %>.png">
+                <% }); %>
+
+                <% [ 'gaben', 'kappa', 'kappapride', 'kim', 'pogchamp', 'shaq' ].forEach(function(item){ %>
+                    <img class="chat-emoji" title=":<%= item %>:" data-emoji=":<%= item %>:" src="/img/emojis/<%= item %>.png">
+                <% }); %>
+
+                <% [ 'alert', 'awp', 'bananadance', 'carlton', 'fortdance', 'grenade', 'lolizard', 'partyblob', 'saxguy', 'squidab', 'turtle', 'zombie' ].forEach(function(item){ %>
+                    <img class="chat-emoji" title=":<%= item %>:" data-emoji=":<%= item %>:" src="/img/emojis/<%= item %>.gif">
+                <% }); %>
+
+                <% [ 'bet', 'cant', 'cashout', 'doit', 'dont', 'feelsbad', 'feelsgood', 'gg', 'gl', 'highroller', 'joinme', 'letsgo', 'win', 'lose', 'nice', 'sniped', 'midtick', 'lowtick' ].forEach(function(item){ %>
+                    <img class="chat-emoji" title=":<%= item %>:" data-emoji=":<%= item %>:" src="/img/emojis/<%= item %>.png">
+                <% }); %>
+			</div>
+
+			<form class="flex column gap-2 bg-card p-1 rounded-1" id="chat-input-form">
+				<div class="chat-reply flex row justify-between items-center gap-2 mt-1 ml-2 mr-2 hidden" id="chat_reply">
+					<div class="flex row items-center gap-2">
+						<i class="fa fa-reply" aria-hidden="true"></i>
+
+						<div class="inline-block">
+							<img class="avatar" src="">
+
+							<span class="name"></span>
+							<span class="message"></span>
+						</div>
+					</div>
+
+					<div class="pointer" id="chat_reply_close"><i class="fa fa-times" aria-hidden="true"></i></div>
+				</div>
+
+				<div class="flex row gap-2">
+					<input type="text" class="chat-input" placeholder="Type a message..." id="chat_message" maxlength="200" autocomplete="off">
+
+					<button type="submit" class="button button-primary shadow-2">Send</button>
+				</div>
+			</form>
+
+			<div class="flex row gap-1 width-full">
+                <%- include('../components/dropdownField.ejs', {
+                    type: 'top',
+                    id: 'chat_channel',
+                    items: [
+                        { name: '<div class="flex row items-center justify-between gap-2"><div class="flex row items-center gap-1"><img class="rounded-full" src="/img/lang/en.png"><span>English</span></div><div class="online flex row items-center" data-channel="en">0</div></div>', value: 'en' },
+                        { name: '<div class="flex row items-center justify-between gap-2"><div class="flex row items-center gap-1"><img class="rounded-full" src="/img/lang/ro.png"><span>Română</span></div><div class="online flex row items-center" data-channel="ro">0</div></div>', value: 'ro' },
+                        { name: '<div class="flex row items-center justify-between gap-2"><div class="flex row items-center gap-1"><img class="rounded-full" src="/img/lang/fr.png"><span>Français</span></div><div class="online flex row items-center" data-channel="fr">0</div></div>', value: 'fr' },
+                        { name: '<div class="flex row items-center justify-between gap-2"><div class="flex row items-center gap-1"><img class="rounded-full" src="/img/lang/ru.png"><span>Pусский</span></div><div class="online flex row items-center" data-channel="ru">0</div></div>', value: 'ru' },
+                        { name: '<div class="flex row items-center justify-between gap-2"><div class="flex row items-center gap-1"><img class="rounded-full" src="/img/lang/de.png"><span>German</span></div><div class="online flex row items-center" data-channel="de">0</div></div>', value: 'de' }
+                    ]
+                }); %>
+
+				<button class="button button-card rounded-1 font-8" id="chat_emojis"><i class="fa fa-smile-o" aria-hidden="true"></i></button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="pullout left flex column" data-pullout="menu">
+	<div class="menu wrapper-page flex column height-full width-full">
+		<div class="flex column gap-4 p-4" style="overflow: hidden; overflow-y: auto;">
+			<div class="flex column gap-4">
+				<% settings.games.original.forEach(function(item){ %>
+                    <a class="<% if(!item.enable && !account.permissions.play_disabled){ %>disabled<% } %>" href="/<%= item.game %>">
+                        <div class="item head flex items-center <% if(app.paths[0] == item.game) { %>active<% } %>">
+                            <img src="/img/menu/<%= item.game %>.png">
+                            <div class="ml-1"><%= item.name %></div>
+                        </div>
+                    </a>
+                <% }); %>
+			</div>
+
+			<div class="flex column gap-2">
+				<a href="/deposit"><div class="item <% if(page == 'deposit') { %>active<% } %>">Deposit</div></a>
+				<a href="/withdraw"><div class="item <% if(page == 'withdraw') { %>active<% } %>">Withdraw</div></a>
+				<a href="/fair"><div class="item <% if(page == 'fair') { %>active<% } %>">Provably Fair</div></a>
+				<a href="/faq"><div class="item <% if(page == 'faq') { %>active<% } %>">FAQ</div></a>
+				<a href="/tos"><div class="item <% if(page == 'tos') { %>active<% } %>">Terms Of Service</div></a>
+				<a href="/support"><div class="item <% if(page == 'support') { %>active<% } %>">Support</div></a>
+				<a href="/leaderboard"><div class="item <% if(page == 'leaderboard') { %>active<% } %>">Leaderboard</div></a>
+				<a href="/rewards"><div class="item <% if(page == 'rewards') { %>active<% } %>">Rewards</div></a>
+				<a href="/affiliates"><div class="item <% if(page == 'affiliates') { %>active<% } %>">Affiliates</div></a>
+				<a href="/account"><div class="item text-success <% if(page == 'profile') { %>active<% } %>">Profile</div></a>
+
+				<div class="item"><div class="text-success pointer" data-modal="show" data-id="#modal_dailycases_cases">Daily Cases</div></div>
+
+                <% if(user) { %>
+                    <% if(settings.allowed.admin.includes(user.userid)) { %><a href="/admin" target="_blank"><div class="item text-success">Admin</div></a><% } %>
+                <% } %>
+
+                <% if(user) { %>
+				    <div class="item"><div class="text-danger pointer" data-modal="show" data-id="#modal_auth_logout">Logout</div></div>
+				<% } else { %>
+				    <a href="/login?returnUrl=/<%= app.paths.join('/') %>"><div class="item"><div class="text-success pointer">Sign In</div></div></a>
+				<% } %>
+
+				<div class="flex gap-1 mt-2 font-10">
+					<a href="<%= app.links.twitter_page %>" target="_blank"><i class="fa fa-twitter" aria-hidden="true"></i></a>
+					<a href="<%= app.links.steam_group %>" target="_blank"><i class="fa fa-steam" aria-hidden="true"></i></a>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

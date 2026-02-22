@@ -1,0 +1,258 @@
+{
+    "allowed": {
+        "admin": [
+            "2d577aab-6157-4a36-b936-091ac77f62fb",
+            "cfccc07c-f0ed-4fd1-a26c-5f64402d18d3"
+        ]
+    },
+    "server": {
+        "binds": {
+            "steam": true,
+            "google": true,
+            "discord": true,
+            "facebook": false
+        }
+    },
+    "games": {
+        "status": true,
+        "games": {
+            "original": {
+                "roulette": {
+                    "enable": true,
+                    "name": "Roulette",
+                    "description": "Spin the wheel"
+                },
+                "dice": {
+                    "enable": true,
+                    "name": "Dice",
+                    "description": "Roll your luck"
+                },
+                "unboxing": {
+                    "enable": true,
+                    "name": "Unboxing",
+                    "description": "Unveil the mystery"
+                },
+                "casebattle": {
+                    "enable": true,
+                    "name": "Case Battle",
+                    "description": "Win the fight"
+                },
+                "upgrader": {
+                    "enable": true,
+                    "name": "Upgrader",
+                    "description": "Rise to fortune"
+                },
+                "minesweeper": {
+                    "enable": true,
+                    "name": "Minesweeper",
+                    "description": "Hit or miss"
+                },
+                "tower": {
+                    "enable": true,
+                    "name": "Tower",
+                    "description": "Climb the top"
+                },
+                "plinko": {
+                    "enable": true,
+                    "name": "Plinko",
+                    "description": "Bounce to win"
+                },
+                "blackjack": {
+                    "enable": true,
+                    "name": "Blackjack",
+                    "description": "Beat the dealer"
+                },
+                "baccarat": {
+                    "enable": true,
+                    "name": "Baccarat",
+                    "description": "Bet on fortune"
+                }
+            }
+        },
+        "bots": {
+            "enable": {
+                "casebattle": true
+            }
+        }
+    },
+    "payments": {
+        "status": true,
+        "manually": {
+            "amount": 0.01,
+            "enable": {
+                "steam": true,
+                "crypto": true
+            }
+        },
+        "methods": {
+            "steam": {
+                "cs2": {
+                    "enable": {
+                        "deposit": false,
+                        "withdraw": false
+                    },
+                    "name": "Counter-Strike 2"
+                },
+                "dota2": {
+                    "enable": {
+                        "deposit": false,
+                        "withdraw": false
+                    },
+                    "name": "Dota 2"
+                },
+                "tf2": {
+                    "enable": {
+                        "deposit": false,
+                        "withdraw": false
+                    },
+                    "name": "Team Fortress 2"
+                },
+                "rust": {
+                    "enable": {
+                        "deposit": false,
+                        "withdraw": false
+                    },
+                    "name": "Rust"
+                }
+            },
+            "crypto": {
+                "btc": {
+                    "enable": {
+                        "deposit": true,
+                        "withdraw": false
+                    },
+                    "network": "Bitcoin",
+                    "name": "Bitcoin"
+                },
+                "eth": {
+                    "enable": {
+                        "deposit": true,
+                        "withdraw": false
+                    },
+                    "network": "Ethereum",
+                    "name": "Ethereum"
+                },
+                "ltc": {
+                    "enable": {
+                        "deposit": true,
+                        "withdraw": false
+                    },
+                    "network": "Litecoin",
+                    "name": "Litecoin"
+                },
+                "bch": {
+                    "enable": {
+                        "deposit": true,
+                        "withdraw": false
+                    },
+                    "network": "Bitcoin Cash",
+                    "name": "Bitcoin Cash"
+                },
+                "usdttrc20": {
+                    "enable": {
+                        "deposit": true,
+                        "withdraw": false
+                    },
+                    "network": "Tron",
+                    "name": "Tether USD (Tron)"
+                },
+                "usdterc20": {
+                    "enable": {
+                        "deposit": true,
+                        "withdraw": false
+                    },
+                    "network": "Ethereum",
+                    "name": "Tether USD (Ethereum)"
+                },
+                "usdtbsc": {
+                    "enable": {
+                        "deposit": true,
+                        "withdraw": false
+                    },
+                    "network": "Binance Smart Chain",
+                    "name": "Tether USD (BSC)"
+                },
+                "usdtsol": {
+                    "enable": {
+                        "deposit": true,
+                        "withdraw": false
+                    },
+                    "network": "Solana",
+                    "name": "Tether USD (Solana)"
+                },
+                "usdtmatic": {
+                    "enable": {
+                        "deposit": true,
+                        "withdraw": false
+                    },
+                    "network": "Polygon",
+                    "name": "Tether USD (Polygon)"
+                },
+                "usdc": {
+                    "enable": {
+                        "deposit": true,
+                        "withdraw": false
+                    },
+                    "network": "Ethereum",
+                    "name": "USD Coin (Ethereum)"
+                },
+                "ton": {
+                    "enable": {
+                        "deposit": true,
+                        "withdraw": false
+                    },
+                    "network": "Ton",
+                    "name": "Ton"
+                },
+                "trx": {
+                    "enable": {
+                        "deposit": true,
+                        "withdraw": false
+                    },
+                    "network": "Tron",
+                    "name": "Tron"
+                },
+                "doge": {
+                    "enable": {
+                        "deposit": true,
+                        "withdraw": false
+                    },
+                    "network": "Dogecoin",
+                    "name": "Dogecoin"
+                },
+                "xrp": {
+                    "enable": {
+                        "deposit": true,
+                        "withdraw": false
+                    },
+                    "network": "Ripple",
+                    "name": "Ripple"
+                },
+                "bnbbsc": {
+                    "enable": {
+                        "deposit": true,
+                        "withdraw": false
+                    },
+                    "network": "Binance Smart Chain",
+                    "name": "Binance Coin (BSC)"
+                },
+                "sol": {
+                    "enable": {
+                        "deposit": true,
+                        "withdraw": false
+                    },
+                    "network": "Solana",
+                    "name": "Solana"
+                },
+                "shibbsc": {
+                    "enable": {
+                        "deposit": true,
+                        "withdraw": false
+                    },
+                    "network": "Binance Smart Chain",
+                    "name": "Shiba Inu (BSC)"
+                }
+            }
+        }
+    }
+}

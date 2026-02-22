@@ -1,0 +1,479 @@
+/* ============================================
+   VISUAL ENHANCEMENTS
+   Purely cosmetic polish — no functional changes
+   ============================================ */
+
+/* ---------- TEXT SELECTION ---------- */
+
+::selection {
+    background: color-mix(in oklab, var(--primary) 40%, transparent);
+    color: var(--foreground);
+}
+
+::-moz-selection {
+    background: color-mix(in oklab, var(--primary) 40%, transparent);
+    color: var(--foreground);
+}
+
+/* ---------- SMOOTH SCROLL ---------- */
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* ---------- FOCUS RING ---------- */
+
+:focus-visible {
+    outline: 2px solid color-mix(in oklab, var(--primary) 60%, transparent);
+    outline-offset: 2px;
+}
+
+/* ---------- IMPROVED SCROLLBAR ---------- */
+
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    border-radius: 100px;
+    background: color-mix(in oklab, var(--muted-foreground) 25%, transparent);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in oklab, var(--muted-foreground) 40%, transparent);
+}
+
+/* ---------- LINK HOVER ---------- */
+
+a {
+    transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+a:hover {
+    opacity: 0.85;
+}
+
+/* ---------- BUTTON ENHANCEMENTS ---------- */
+
+.button {
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.button:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.12);
+}
+
+.button:active {
+    transform: translateY(1px) scale(0.98);
+    filter: brightness(0.95);
+}
+
+.button.button-primary:hover,
+.button.button-success:hover {
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.4), 0 0 24px var(--glow-green), 0 0 48px color-mix(in oklab, var(--primary) 15%, transparent);
+}
+
+.button.button-danger:hover {
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.4), 0 0 20px color-mix(in oklab, var(--color-danger) 20%, transparent);
+}
+
+.button.button-info:hover {
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.4), 0 0 20px color-mix(in oklab, var(--color-info) 20%, transparent);
+}
+
+.button.button-warning:hover {
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.4), 0 0 20px color-mix(in oklab, var(--color-warning) 20%, transparent);
+}
+
+/* ---------- HEADER ENHANCEMENTS ---------- */
+
+.header {
+    backdrop-filter: blur(16px) saturate(1.4);
+    -webkit-backdrop-filter: blur(16px) saturate(1.4);
+}
+
+.header .games .select .list {
+    backdrop-filter: blur(12px) saturate(1.2);
+    -webkit-backdrop-filter: blur(12px) saturate(1.2);
+}
+
+.header .games .select .list .item {
+    transition: background 0.2s ease, padding-left 0.2s ease;
+}
+
+.header .games .select .list .item:hover {
+    padding-left: 28px;
+}
+
+.header .user .select .list .item {
+    transition: background 0.2s ease, padding-left 0.2s ease;
+}
+
+.header .user .select .list .item:hover {
+    background: var(--accent);
+    padding-left: 16px;
+}
+
+.header .user .avatar {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.header .user:hover .avatar {
+    transform: scale(1.08);
+    box-shadow: 0 0 12px color-mix(in oklab, var(--primary) 30%, transparent);
+}
+
+/* Progress bar glow */
+.progress-bar {
+    box-shadow: 0 0 6px color-mix(in oklab, var(--primary) 50%, transparent);
+}
+
+/* ---------- CARD ENHANCEMENTS ---------- */
+
+.bg-card {
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+/* ---------- TOAST ENHANCEMENTS ---------- */
+
+#toast-container > div,
+#toast-container:hover > div {
+    border-radius: 10px !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.toast-progress {
+    border-radius: 0 0 10px 10px;
+    height: 3px !important;
+}
+
+/* ---------- TABLE ENHANCEMENTS ---------- */
+
+.table-container {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.table-body .table-row {
+    transition: background 0.15s ease;
+}
+
+.table-body .table-row:hover {
+    background: color-mix(in oklab, var(--card) 100%, var(--accent));
+}
+
+/* ---------- INPUT ENHANCEMENTS ---------- */
+
+input, textarea {
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus, textarea:focus {
+    box-shadow: 0 0 0 2px color-mix(in oklab, var(--primary) 15%, transparent) !important;
+}
+
+/* ---------- MODAL ENHANCEMENTS ---------- */
+
+.modal .modal-backdrop {
+    backdrop-filter: blur(6px) saturate(1.2);
+    -webkit-backdrop-filter: blur(6px) saturate(1.2);
+}
+
+.modal .modal-dialog {
+    animation: modalSlideIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.modal .modal-content {
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5), 0 0 0 1px color-mix(in oklab, var(--accent) 50%, transparent);
+}
+
+/* ---------- FOOTER ENHANCEMENTS ---------- */
+
+.footer {
+    background: linear-gradient(180deg, color-mix(in oklab, var(--secondary) 95%, transparent), var(--secondary));
+    border-top: 1px solid color-mix(in oklab, var(--accent) 50%, transparent);
+}
+
+.footer-logo img {
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.footer-logo img:hover {
+    transform: scale(1.03);
+    filter: brightness(1.15);
+}
+
+.footer .column a {
+    transition: color 0.2s ease, padding-left 0.2s ease;
+    position: relative;
+}
+
+.footer .column a:hover {
+    padding-left: 4px;
+}
+
+.footer-bottom {
+    opacity: 0.85;
+}
+
+/* ---------- CAROUSEL ENHANCEMENTS ---------- */
+
+.carousel {
+    border-radius: 0.75rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+    border: 1px solid color-mix(in oklab, var(--accent) 40%, transparent);
+}
+
+.carousel .action {
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.carousel .action:hover {
+    background: color-mix(in oklab, var(--secondary) 70%, transparent) !important;
+    color: var(--primary);
+}
+
+.carousel .list .item .slot .title {
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+}
+
+.carousel .list .item .slot .description {
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* ---------- CHAT ENHANCEMENTS ---------- */
+
+.pullout[data-pullout="chat"] {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+#chat-input-form {
+    transition: box-shadow 0.25s ease, border-color 0.25s ease;
+    border: 1px solid transparent;
+}
+
+#chat-input-form:focus-within {
+    border-color: color-mix(in oklab, var(--primary) 30%, transparent);
+    box-shadow: 0 0 16px color-mix(in oklab, var(--primary) 10%, transparent);
+}
+
+.chat-emoji {
+    transition: transform 0.15s ease;
+}
+
+.chat-emoji:hover {
+    transform: scale(1.3);
+}
+
+/* ---------- DROPDOWN ENHANCEMENTS ---------- */
+
+.dropdown .list {
+    backdrop-filter: blur(12px) saturate(1.2);
+    -webkit-backdrop-filter: blur(12px) saturate(1.2);
+}
+
+/* ---------- HOME GAME CARDS ---------- */
+
+.home-games .item {
+    transition: top 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+                box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+                border-color 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.home-games .item:hover {
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), 0 0 20px color-mix(in oklab, var(--primary) 12%, transparent);
+    border-color: color-mix(in oklab, var(--primary) 35%, transparent);
+}
+
+.home-games .item .info .start .play {
+    transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+                width 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+                font-size 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+                box-shadow 0.4s ease;
+}
+
+.home-games .item:hover .info .start .play {
+    box-shadow: 0 0 24px rgba(255, 85, 72, 0.35);
+}
+
+/* ---------- LISTING / SKIN ITEMS ---------- */
+
+.listing-item {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.listing-item:not(.notaccepted):hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+#list_items .item {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+#list_items .item:not(.notaccepted):hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- BALANCE AREA PULSE ---------- */
+
+@keyframes balancePulse {
+    0%, 100% { text-shadow: none; }
+    50% { text-shadow: 0 0 8px color-mix(in oklab, var(--primary) 40%, transparent); }
+}
+
+.balances .balance .amount {
+    transition: color 0.3s ease;
+}
+
+/* ---------- COIN ICON SHINE ---------- */
+
+.coin {
+    transition: transform 0.3s ease;
+}
+
+.coin:hover {
+    transform: rotate(15deg) scale(1.1);
+}
+
+/* ---------- SECTION TITLE ACCENT ---------- */
+
+.section > .flex > .flex > .title {
+    position: relative;
+}
+
+.section > .flex > .flex > .title::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary), transparent);
+    border-radius: 2px;
+    margin-top: 4px;
+}
+
+/* ---------- BADGE / RANK GLOW ---------- */
+
+.chat-message-rank[data-rank="owner"],
+.chat-message-rank[data-rank="admin"] {
+    text-shadow: 0 0 6px currentColor;
+}
+
+/* ---------- PULLOUT SLIDER ---------- */
+
+.slider {
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.slider:hover {
+    color: var(--primary);
+}
+
+/* ---------- SKELETON SHIMMER ---------- */
+
+@keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+
+.skeleton {
+    background: linear-gradient(
+        90deg,
+        color-mix(in oklab, var(--card) 100%, transparent) 25%,
+        color-mix(in oklab, var(--accent) 60%, transparent) 50%,
+        color-mix(in oklab, var(--card) 100%, transparent) 75%
+    ) !important;
+    background-size: 200% 100% !important;
+    animation: shimmer 1.8s ease-in-out infinite !important;
+}
+
+/* ---------- SUBTLE BODY NOISE TEXTURE ---------- */
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.018;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 256px 256px;
+}
+
+/* ---------- SMOOTH PAGE FADE-IN ---------- */
+
+@keyframes pageIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.main-panel > .body {
+    animation: pageIn 0.4s ease-out;
+}
+
+/* ---------- HOVER LINE FOR NAV BUTTONS ---------- */
+
+.header .navigation > .flex > a > .button::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: var(--primary);
+    transition: width 0.25s ease, left 0.25s ease;
+    border-radius: 2px;
+}
+
+.header .navigation > .flex > a:hover > .button::after {
+    width: 60%;
+    left: 20%;
+}
+
+/* ---------- LIVE STATS COUNTER ---------- */
+
+@keyframes countPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+    100% { transform: scale(1); }
+}
+
+/* ---------- BETTER DISABLED STATE ---------- */
+
+.disabled {
+    filter: grayscale(0.3);
+    transition: opacity 0.2s ease, filter 0.2s ease;
+}
+
+/* ---------- MOBILE TOUCH FEEDBACK ---------- */
+
+@media (max-width: 768px) {
+    .button:active {
+        transform: scale(0.96);
+    }
+}

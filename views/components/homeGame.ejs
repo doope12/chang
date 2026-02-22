@@ -1,0 +1,22 @@
+<div class="item transition-5 <% if(!enable){ %>disabled<% } %>">
+    <% if(enable){ %>
+        <div class="info bg-secondary bg-opacity-50 transition-2">
+            <div class="rtp font-7 text-bold"><%= rtp %>% RTP</div>
+
+            <div class="start flex column gap-2 items-center">
+                <a href="/<%= game %>"><div class="play flex column items-center justify-center transition-5"><i class="fa fa-play" aria-hidden="true"></i></div></a>
+            </div>
+
+            <div class="name font-8 text-center text-bold ellipsis"><%= name %></div>
+        </div>
+    <% } else { %>
+        <div class="info bg-secondary bg-opacity-50 transition-2">
+            <div class="description font-7 text-center text-bold">This game is temporary disabled!</div>
+        </div>
+    <% } %>
+
+    <div class="name font-8 text-bold transition-5"><%= name %></div>
+    <div class="description font-6 text-bold transition-5"><%= description %></div>
+
+    <div class="image transition-5"><img src="<%= image %>"></div>
+</div>

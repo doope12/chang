@@ -1,0 +1,188 @@
+<div class="header">
+    <a href="/" class="logo flex justify-center items-center">
+        <img src="/img/logo.png">
+    </a>
+
+    <div class="navigation flex row items-center justify-between">
+        <div class="flex row justify-center gap-2 height-full">
+            <a class="height-full" href="/">
+                <button type="button" class="button button-card shadow-2 p-2 height-full flex row gap-2 items-center justify-center">
+                    <img src="/img/home.png">
+                </button>
+            </a>
+
+            <div class="games pointer">
+                <button type="button" class="button button-card shadow-2 p-2 height-full flex row gap-2 items-center justify-center">
+                    <img src="/img/games.png">
+
+                    <span>Games</span>
+
+                    <i class="fa fa-caret-down" aria-hidden="true"></i>
+                </button>
+
+                <div class="select transition-2 hidden">
+                    <div class="list bg-secondary flex column bb-l2 bl-l2 br-l2">
+                        <% settings.games.original.forEach(function(item){ %>
+                            <a class="<% if(!item.enable && !account.permissions.play_disabled){ %>disabled<% } %>" href="/<%= item.game %>">
+                                <div class="item flex row items-center gap-2">
+                                    <img src="/img/menu/<%= item.game %>.png">
+
+                                    <div class="flex column justify-center">
+                                        <div class="flex row items-end gap-2">
+                                            <span class="font-6 text-bold"><%= item.name %></span>
+                                            <span class="info font-4 text-bold text-danger">Disabled</span>
+                                        </div>
+
+                                        <span class="font-5 text-muted-foreground"><%= item.description %></span>
+                                    </div>
+                                </div>
+                            </a>
+                        <% }); %>
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" class="button button-success shadow-2 p-2 height-full flex row gap-2 items-center justify-center" data-modal="show" data-id="#modal_dailycases_cases">
+                <img src="/img/rewards.png">
+
+                <span>Rewards</span>
+            </button>
+        </div>
+
+        <div class="bg-dark rounded-0 b-l2 pl-2 pr-2 flex row items-center gap-4 relative height-full">
+            <div class="balances pointer flex row gap-2 items-center justify-center height-full">
+                <div class="balance flex row items-center justify-center gap-1" data-type="total">
+                    <div class="coin main"></div>
+                    <span class="amount">0.00</span>
+                </div>
+
+                <div class="flex row items-center justify-center font-9 height-full">
+                    <i class="fa fa-angle-down" aria-hidden="true"></i>
+                </div>
+
+                <div class="list bg-secondary flex column bb-l2 bl-l2 br-l2 transition-2 hidden">
+                    <div class="balance flex row items-center justify-between gap-2 width-full" data-type="main" data-balance="0.00">
+                        <div class="font-7 text-bold text-muted-foreground">Main</div>
+
+                        <div class="flex row items-center justify-center gap-1">
+                            <div class="coin main"></div>
+                            <span class="amount">0.00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex row justify-center gap-2 height-full">
+            <div class="flex row justify-center gap-2 height-full">
+                <a class="height-full" href="/deposit">
+                    <button type="button" class="button button-success shadow-2 p-2 height-full flex row gap-2 items-center justify-center">
+                        <img src="/img/deposit.png">
+
+                        <span>Deposit</span>
+                    </button>
+                </a>
+
+                <a class="height-full" href="/withdraw">
+                    <button type="button" class="button button-card shadow-2 p-2 height-full flex row gap-2 items-center justify-center">
+                        <img src="/img/withdraw.png">
+
+                        <span>Withdraw</span>
+                    </button>
+                </a>
+            </div>
+
+            <div class="flex row justify-center gap-2 height-full pl-2 bl-l2">
+                <% if(user) { %>
+                    <button type="button" class="panel button button-card shadow-2 p-2 height-full flex row gap-2 items-center justify-center" data-modal="show" data-id="#modal_user_inventory">
+                        <img src="/img/backpack.png">
+                    </button>
+
+                    <div class="user bg-card shadow-2 rounded-0 height-full flex row items-center justify-center gap-2 relative pointer">
+                        <img class="avatar" src="<%= user.avatar %>">
+
+                        <div class="name flex column justify-center gap-1">
+                            <div class="flex row items-center gap-1">
+                                <div class="text-primary" id="level_count">0</div>
+                                <div class="ellipsis"><%= user.name %></div>
+                            </div>
+
+                            <div class="progress-container">
+                                <div class="progress-bar transition-2 linear" id="level_bar" style="width: 0%;"></div>
+                            </div>
+                        </div>
+
+                        <i class="fa fa-caret-down" aria-hidden="true"></i>
+
+                        <div class="select transition-2 hidden">
+                            <div class="list bg-secondary flex column bb-l2 bl-l2 br-l2">
+                                <% if(user) { %>
+                                    <% if(settings.allowed.admin.includes(user.userid)) { %><a class="height-full" href="/admin" target="_blank"><div class="item flex row items-center gap-2 text-success"><i class="fa fa-ban" aria-hidden="true"></i><div>Admin Panel</div></div></a><% } %>
+                                <% } %>
+
+                                <a class="height-full" href="/account"><div class="item flex row items-center gap-2"><i class="fa fa-user" aria-hidden="true"></i><div>Account</div></div></a>
+                                <a class="height-full" href="/affiliates"><div class="item flex row items-center gap-2"><i class="fa fa-share-alt" aria-hidden="true"></i><div>Affiliates</div></div></a>
+                                <a class="height-full" href="/account/games"><div class="item flex row items-center gap-2"><i class="fa fa-history" aria-hidden="true"></i><div>Games History</div></div></a>
+                                <a class="height-full" href="/account/deposits"><div class="item flex row items-center gap-2"><i class="fa fa-exchange" aria-hidden="true"></i><div>Balance History</div></div></a>
+                                <a class="height-full" href="/account/settings"><div class="item flex row items-center gap-2"><i class="fa fa-cog" aria-hidden="true"></i><div>History</div></div></a>
+                                <a class="height-full" href="/account/security"><div class="item flex row items-center gap-2"><i class="fa fa-shield" aria-hidden="true"></i><div>Security</div></div></a>
+
+                                <div class="item flex row items-center gap-2 text-danger" data-modal="show" data-id="#modal_auth_logout"><i class="fa fa-sign-out" aria-hidden="true"></i><div>Logout</div></div>
+                            </div>
+                        </div>
+                    </div>
+                <% } else { %>
+                    <a class="height-full" href="/login?returnUrl=/<%= app.paths.join('/') %>">
+                        <button type="button" class="button button-card shadow-2 height-full flex justify-center items-center">Sign In</button>
+                    </a>
+                <% } %>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="header mobile flex row justify-between gap-2">
+    <a href="/" class="logo flex justify-start items-center">
+        <img src="/img/logo_mini.png">
+    </a>
+
+    <div class="navigation flex row items-center justify-end gap-2 height-full">
+        <% if(user) { %>
+            <div class="bg-dark rounded-0 b-l2 pl-2 pr-2 flex row items-center gap-4 relative height-full">
+                <div class="balances pointer flex row gap-2 items-center justify-center height-full">
+                    <div class="balance flex row items-center justify-center gap-1" data-type="total">
+                        <div class="coin main"></div>
+                        <span class="amount">0.00</span>
+                    </div>
+
+                    <div class="flex row items-center justify-center font-9 height-full">
+                        <i class="fa fa-angle-down" aria-hidden="true"></i>
+                    </div>
+
+                    <div class="list bg-secondary flex column bb-l2 bl-l2 br-l2 transition-2 hidden">
+                        <div class="balance flex row items-center justify-between gap-2 width-full" data-type="main" data-balance="0.00">
+                            <div class="font-7 text-bold text-muted-foreground">Main</div>
+
+                            <div class="flex row items-center justify-center gap-1">
+                                <div class="coin main"></div>
+                                <span class="amount">0.00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" class="panel button button-card shadow-2 p-2 height-full flex row gap-2 items-center justify-center" data-modal="show" data-id="#modal_user_inventory">
+                <img src="/img/backpack.png">
+            </button>
+        <% } else { %>
+            <a class="height-full" href="/login?returnUrl=/<%= app.paths.join('/') %>">
+                <button type="button" class="button button-card shadow-2 height-full flex justify-center items-center">Sign In</button>
+            </a>
+        <% } %>
+
+        <button class="button pullout_view" data-pullout="menu"><i class="fa fa-bars" aria-hidden="true"></i></button>
+        <button class="button pullout_view" data-pullout="chat"><i class="fa fa-times" aria-hidden="true"></i></button>
+        <button class="button pullout_view" data-pullout="cart"><i class="fa fa-times" aria-hidden="true"></i></button>
+    </div>
+</div>

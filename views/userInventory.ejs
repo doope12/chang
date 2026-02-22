@@ -1,0 +1,142 @@
+<div class="flex column fill gap-2">
+	<div class="flex column fill gap-4">
+        <div class="flex column gap-2">
+            <div class="flex column gap-4 bg-card bg-opacity-50 rounded-1 b-l2 pt-8 pb-4 pl-4 pr-4">
+                <div class="flex column gap-4 items-center">
+                    <div class="flex column gap-2 items-center">
+                        <div class="avatar-field tier-<%= response.user.user.level.tier %>">
+                            <img class="avatar icon-huge rounded-full" src="<%= response.user.user.avatar %>">
+                        </div>
+
+                        <div class="flex justify-center gap-2 text-bold font-10">
+                            <div class="text-capitalised chat-link-<%= response.user.user.rank %>"><%= response.user.user.rank %></div>
+
+                            <div class="ellipsis"><%= response.user.user.name %></div>
+                        </div>
+
+                        <div class="level-bar flex items-center gap-1">
+                            <div class="text-bold">Lvl. <%= Math.min(response.user.user.level.level + 1, 100) - 1 %></div>
+
+                            <div class="progress-container rounded-0">
+                                <% var style = 'style="width: ' + response.user.user.level.progress + '%;"'; %>
+
+                                <div class="progress-bar transition-2 linear rounded-0" <%- style %>></div>
+                                <div class="progress-content flex row justify-center items-center gap-1 text-bold">
+                                    <span><%= response.user.user.level.have %></span>
+                                    <span>/</span>
+                                    <span><%= response.user.user.level.next %></span>
+                                </div>
+                            </div>
+
+                            <div class="text-bold"><%= Math.min(response.user.user.level.level + 1, 100) %></div>
+                        </div>
+                    </div>
+
+                    <% if(account.permissions.view_user){ %>
+                        <a href="/admin/users/<%= response.user.user.userid %>" target="_blank"><button class="button button-primary shadow-2">Manage</button></a>
+                    <% } %>
+                </div>
+
+                <div class="flex responsive row gap-2 items-center justify-between">
+                    <div class="text-muted-foreground">Member since <%= response.user.user.created %></div>
+                    <div><span class="text-muted-foreground">User ID:</span> <%= response.user.user.userid %></div>
+                </div>
+            </div>
+
+            <div class="flex responsive row gap-2">
+                <div class="flex column items-center gap-1 bg-card bg-opacity-50 rounded-1 b-l2 p-4 width-full">
+                    <div class="text-muted-foreground text-bold">Deposited</div>
+                    <div class="flex row items-center justify-center gap-1">
+                        <div class="coin main"></div>
+                        <span class="text-primary font-10"><%= response.user.stats.deposited %></span>
+                    </div>
+                </div>
+
+                <div class="flex column items-center gap-1 bg-card bg-opacity-50 rounded-1 b-l2 p-4 width-full">
+                    <div class="text-muted-foreground text-bold">Withdrawn</div>
+                    <div class="flex row items-center justify-center gap-1">
+                        <div class="coin main"></div>
+                        <span class="text-primary font-10"><%= response.user.stats.withdrawn %></span>
+                    </div>
+                </div>
+
+                <div class="flex column items-center gap-1 bg-card bg-opacity-50 rounded-1 b-l2 p-4 width-full">
+                    <div class="text-muted-foreground text-bold">Wagered</div>
+                    <div class="flex row items-center justify-center gap-1">
+                        <div class="coin main"></div>
+                        <span class="text-primary font-10"><%= response.user.stats.wagered %></span>
+                    </div>
+                </div>
+
+                <div class="flex column items-center gap-1 bg-card bg-opacity-50 rounded-1 b-l2 p-4 width-full">
+                    <div class="text-muted-foreground text-bold">Profit</div>
+                    <div class="flex row items-center justify-center gap-1">
+                        <div class="coin main"></div>
+                        <span class="text-primary font-10"><%= response.user.stats.profit %></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="account-tabs top flex wrap row gap-2 bb-l2">
+            <a href="/user/<%= response.user.user.userid %>/inventory"><button class="button active">Inventory</button></a>
+
+            <% if(account.permissions.view_user){ %>
+                <a href="/user/<%= response.user.user.userid %>/deposits"><button class="button">Balance History</button></a>
+                <a href="/user/<%= response.user.user.userid %>/games"><button class="button">Games History</button></a>
+                <a href="/user/<%= response.user.user.userid %>/transactions"><button class="button">Transactions History</button></a>
+            <% } %>
+        </div>
+
+        <div class="flex column fill gap-1">
+            <div class="flex row gap-1">
+                <%- include('./components/inputField.ejs', {
+                    type: 'text',
+                    placeholder: 'Search Item',
+                    id: 'user_inventory_search'
+                }); %>
+
+                <%- include('./components/dropdownField.ejs', {
+                    type: 'bottom',
+                    placeholder: 'Game',
+                    id: 'user_inventory_game',
+                    items: [
+                        { name: 'Counter-Strike 2', value: 'cs2' },
+                        { name: 'Rust', value: 'rust' }
+                    ]
+                }); %>
+
+                <%- include('./components/dropdownField.ejs', {
+                    type: 'bottom',
+                    placeholder: 'Order by',
+                    id: 'user_inventory_order',
+                    items: [
+                        { name: 'Latest', value: 0 },
+                        { name: 'Name A-Z', value: 1 },
+                        { name: 'Name Z-A', value: 2 },
+                        { name: 'Price acending', value: 3 },
+                        { name: 'Price descending', value: 4 }
+                    ]
+                }); %>
+            </div>
+
+            <div class="flex column fill gap-2">
+                <div class="height-full fill" id="user_inventory">
+                    <div class="in-grid flex justify-center items-center font-8 p-4 history_message">No items found</div>
+                </div>
+
+                <div class="flex items-center justify-center bg-secondary p-2 bt-l2">
+                    <div class="pagination-content flex row gap-2 width-full" id="pagination_user_inventory">
+                        <div class="flex row gap-2 justify-between items-center width-full">
+                            <div class="pagination-item flex items-center justify-center" data-page="1">«</div>
+
+                            <div class="bg-card rounded-1 b-l2 pl-2 pr-2 flex row items-center justify-center height-full">1/1</div>
+
+                            <div class="pagination-item flex items-center justify-center" data-page="1">»</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

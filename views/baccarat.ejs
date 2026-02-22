@@ -1,0 +1,67 @@
+<div class="baccarat-layout flex justify-center">
+    <div class="baccarat-panel bg-card bg-opacity-50 rounded-1 b-d2 flex column gap-2">
+        <div class="flex row justify-end">
+            <button class="button button-accent shadow-2" id="baccarat_fair" data-modal="show" data-id="#modal_fair_baccarat">Provably fair</button>
+        </div>
+
+        <div class="baccarat-status text-center text-muted-foreground" id="baccarat_status">Place a bet to start.</div>
+
+        <%- include('./components/betAmount.ejs', { game: 'baccarat', amount: '0.01', actions: [ 'clear', '0.10', '1.00', '10.00', 'max' ], features: [] }); %>
+
+        <div class="baccarat-bet-types flex column gap-2">
+            <div class="text-bold text-sm">Bet On</div>
+            <div class="flex row gap-2">
+                <button class="button button-primary shadow-2 width-full baccarat-bet-type active" data-bet="player" id="baccarat_type_player">Player</button>
+                <button class="button button-warning shadow-2 width-full baccarat-bet-type" data-bet="banker" id="baccarat_type_banker">Banker</button>
+                <button class="button button-success shadow-2 width-full baccarat-bet-type" data-bet="tie" id="baccarat_type_tie">Tie</button>
+            </div>
+            <div class="baccarat-payout-info flex row justify-between text-muted-foreground text-xs">
+                <span>Player 2x</span>
+                <span>Banker 1.95x</span>
+                <span>Tie 9x</span>
+            </div>
+        </div>
+
+        <div class="bet-cashout bg-secondary rounded-1 b-l2 flex row justify-between items-center gap-2 pl-4 pr-4 pt-2 pb-2 disabled">
+            <div class="flex row items-center justify-center gap-1">
+                <div class="coin main"></div>
+                <span>Result</span>
+            </div>
+
+            <div class="flex column items-end justify-center gap-1">
+                <span class="amount" id="baccarat_cashout_amount">0.00</span>
+
+                <div class="profit">
+                    <span data-type="negative">-</span>
+                    <span data-type="positive">+</span>
+
+                    <span class="positive" id="baccarat_cashout_profit">0.00</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="baccarat-actions flex column gap-2">
+            <button class="button button-primary shadow-2 large width-full" id="baccarat_bet">Deal Cards</button>
+        </div>
+    </div>
+
+    <div class="baccarat-table bg-card bg-opacity-50 rounded-1 b-d2 flex column gap-4">
+        <div class="baccarat-hand">
+            <div class="baccarat-hand-header flex row justify-between items-center">
+                <div class="text-bold">Banker</div>
+                <div class="baccarat-total" id="baccarat_banker_total">-</div>
+            </div>
+            <div class="baccarat-cards" id="baccarat_banker_hand"></div>
+        </div>
+
+        <div class="baccarat-divider"></div>
+
+        <div class="baccarat-hand">
+            <div class="baccarat-hand-header flex row justify-between items-center">
+                <div class="text-bold">Player</div>
+                <div class="baccarat-total" id="baccarat_player_total">-</div>
+            </div>
+            <div class="baccarat-cards" id="baccarat_player_hand"></div>
+        </div>
+    </div>
+</div>

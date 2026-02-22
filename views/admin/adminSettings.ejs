@@ -1,0 +1,301 @@
+<div class="flex column gap-2">
+    <div class="flex column gap-2 bg-card bg-opacity-50 rounded-1 b-l2 p-2 width-full">
+        <div class="text-left text-bold font-8">Maintenance Mode</div>
+
+        <div class="flex column gap-1">
+            <div class="text-muted-foreground">Temporarily disable public access to the website while performing updates or maintenance.</div>
+            <div class="text-muted-foreground">Maintenance status: <% if(response.settings.maintenance.status) { %><span class="text-danger">Active - Reason: <%= response.settings.maintenance.reason %></span><% } else { %><span class="text-success">Inactive</span><% } %></div>
+        </div>
+
+        <div class="flex row responsive gap-2 width-full">
+            <%- include('../components/dropdownField.ejs', {
+                type: 'bottom',
+                placeholder: 'Status',
+                id: 'admin_maintenance_status',
+                items: [
+                    { name: 'Enable', value: 1 },
+                    { name: 'Disable', value: 0 }
+                ]
+            }); %>
+
+            <%- include('../components/inputField.ejs', {
+                type: 'text',
+                placeholder: 'Reason',
+                id: 'admin_maintenance_reason',
+                errors: [ 'required' ],
+                features: [
+                    '<button class="button button-primary shadow-2" id="admin_maintenance_set">Set</button>'
+                ]
+            }); %>
+        </div>
+    </div>
+
+    <div class="flex column gap-2 bg-card bg-opacity-50 rounded-1 b-l2 p-2 width-full">
+        <div class="text-left text-bold font-8">Game Modes</div>
+
+        <div class="text-muted-foreground">Toggle to enable or disable all game modes on the website. Enable or disable this specific game mode.</div>
+
+        <div class="flex row items-center gap-2">
+            <%- include('../components/dropdownField.ejs', {
+                type: 'bottom',
+                placeholder: 'Status',
+                classes: [ 'admin_control_settings' ],
+                attributes: [
+                    { name: 'data-settings', value: 'games_status' }
+                ],
+                selected: response.settings.games.status ? 0 : 1,
+                items: [
+                    { name: 'Enable', value: 1 },
+                    { name: 'Disable', value: 0 }
+                ]
+            }); %>
+
+            <button class="button button-primary shadow-2 admin_dropdown_settings" data-settings="games_status">Set</button>
+        </div>
+    </div>
+
+    <div class="flex column gap-2 bg-card bg-opacity-50 rounded-1 b-l2 p-2 width-full">
+        <div class="text-left text-bold font-8">Payments</div>
+
+        <div class="text-muted-foreground">Enable or disable all deposit and withdrawal functionality for users.</div>
+
+        <div class="flex row items-center gap-2">
+            <%- include('../components/dropdownField.ejs', {
+                type: 'bottom',
+                placeholder: 'Status',
+                classes: [ 'admin_control_settings' ],
+                attributes: [
+                    { name: 'data-settings', value: 'payments_status' }
+                ],
+                selected: response.settings.payments.status ? 0 : 1,
+                items: [
+                    { name: 'Enable', value: 1 },
+                    { name: 'Disable', value: 0 }
+                ]
+            }); %>
+
+            <button class="button button-primary shadow-2 admin_dropdown_settings" data-settings="payments_status">Set</button>
+        </div>
+    </div>
+
+    <div class="flex column gap-2 bg-card bg-opacity-50 rounded-1 b-l2 p-2 width-full">
+        <div class="text-left text-bold font-8">Admin Access</div>
+
+        <div class="text-muted-foreground">Grant or revoke administrative privileges for users on the website.</div>
+        <div class="text-muted-foreground">List of users with admin rights: <span class="text-success"><%= response.settings.allowed.admin.join(', ') %></span></div>
+
+        <%- include('../components/inputField.ejs', {
+            type: 'text',
+            placeholder: 'User Id',
+            id: 'admin_admin_access_userid',
+            errors: [ 'required' ],
+            features: [
+                '<button class="button button-primary shadow-2" id="admin_admin_access_set">Set</button>',
+                '<button class="button button-primary shadow-2" id="admin_admin_access_unset">Unset</button>'
+            ]
+        }); %>
+    </div>
+
+    <div class="flex column gap-2 bg-card bg-opacity-50 rounded-1 b-l2 p-2 width-full">
+        <div class="text-left text-bold font-8">Deposit Bonus Codes</div>
+
+        <div class="text-muted-foreground">Generate a code that users can redeem for a bonus when making a deposit.</div>
+
+        <div class="flex column width-full">
+            <div class="flex row responsive gap-2 width-full">
+                <%- include('../components/inputField.ejs', {
+                    type: 'text',
+                    placeholder: 'Referral',
+                    id: 'admin_deposit_bonuses_referral',
+                    errors: [ 'required' ]
+                }); %>
+
+                <%- include('../components/inputField.ejs', {
+                    type: 'text',
+                    placeholder: 'Code',
+                    id: 'admin_deposit_bonuses_code',
+                    errors: [ 'required' ],
+                    features: [
+                        '<button class="button button-primary shadow-2" id="admin_deposit_bonuses_create">Create</button>'
+                    ]
+                }); %>
+            </div>
+
+            <div class="flex column gap-2">
+                <%- include('../components/inputField.ejs', {
+                    type: 'text',
+                    placeholder: 'Search Deposit Bonus',
+                    id: 'admin_deposit_bonuses_search'
+                }); %>
+
+                <div class="table-container">
+                    <div class="table-header">
+                        <div class="table-row">
+                            <div class="table-column text-left">Code</div>
+                            <div class="table-column text-left">Referral</div>
+                            <div class="table-column text-left">Uses</div>
+                            <div class="table-column text-left">Amount</div>
+                            <div class="table-column text-right">Action</div>
+                        </div>
+                    </div>
+
+                    <div class="table-body" id="admin_deposit_bonuses">
+                        <% if(response.settings.deposit_bonuses.list.length > 0){ %>
+                            <% response.settings.deposit_bonuses.list.forEach(function(item){ %>
+                                <div class="table-row">
+                                    <div class="table-column text-left pointer" data-copy="text" data-text="<%= item.code %>"><%= item.code %></div>
+                                    <div class="table-column text-left pointer" data-copy="text" data-text="<%= item.referral %>"><%= item.referral %></div>
+                                    <div class="table-column text-left"><%= item.uses %></div>
+                                    <div class="table-column text-left"><%= item.amount %></div>
+
+                                    <div class="table-column full text-right">
+                                        <button class="button button-primary shadow-2 admin_deposit_bonuses_remove" data-id="<%= item.id %>">Remove</button>
+                                    </div>
+                                </div>
+                            <% }); %>
+                        <% } else { %>
+                            <div class="table-row">
+                                <div class="table-column text-center">No data found</div>
+                            </div>
+                        <% } %>
+                    </div>
+
+                    <div class="table-footer">
+                        <div class="flex items-center justify-center bg-secondary p-2">
+                            <div class="pagination-content flex row gap-2" id="pagination_admin_deposit_bonuses">
+                                <div class="pagination-item flex items-center justify-center" data-page="1">«</div>
+
+                                <div class="flex row gap-1">
+                                    <% var imin_page = response.settings.deposit_bonuses.page - 3; %>
+                                    <% var imax_page = response.settings.deposit_bonuses.page + 3; %>
+
+                                    <% var min_page = Math.max(1, imin_page - (imax_page > response.settings.deposit_bonuses.pages ? imax_page - response.settings.deposit_bonuses.pages : 0)); %>
+                                    <% var max_page = Math.min(response.settings.deposit_bonuses.pages, imax_page + (imin_page < 1 ? 1 - imin_page : 0)); %>
+
+                                    <% for(var i = min_page; i <= max_page; i++){ %>
+                                        <div class="pagination-item flex items-center justify-center <% if(response.settings.deposit_bonuses.page == i) { %>active<% } %>" data-page="<%= i %>"><%= i %></div>
+                                    <% } %>
+                                </div>
+
+                                <div class="pagination-item flex items-center justify-center" data-page="<%= response.settings.deposit_bonuses.pages %>">»</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="flex column gap-2 bg-card bg-opacity-50 rounded-1 b-l2 p-2 width-full">
+        <div class="text-left text-bold font-8">Push Notifications (will be implemented)</div>
+
+        <div class="text-muted-foreground">Manage and send push notifications to users to alert them about updates, promotions, or important messages.</div>
+
+        <%- include('../components/inputField.ejs', {
+            type: 'text',
+            placeholder: 'Notification',
+            id: 'admin_notification_message',
+            errors: [ 'required' ],
+            features: [
+                '<button class="button button-primary shadow-2" id="admin_notify_push">Push</button>'
+            ]
+        }); %>
+    </div>
+
+    <div class="flex column gap-2 bg-card bg-opacity-50 rounded-1 b-l2 p-2 width-full">
+        <div class="text-left text-bold font-8">Tracking Links</div>
+
+        <div class="text-muted-foreground">Create and manage internal tracking links to monitor performance of promotional efforts.</div>
+
+        <div class="flex column width-full">
+            <div class="flex row responsive gap-2 width-full">
+                <%- include('../components/dropdownField.ejs', {
+                    type: 'bottom',
+                    placeholder: 'Expire',
+                    id: 'admin_tracking_links_expire',
+                    items: [
+                        { name: 'Never', value: 'permanent' },
+                        { name: 'One day', value: '1days' },
+                        { name: 'One week', value: '7days' },
+                        { name: 'One month', value: '1months' }
+                    ]
+                }); %>
+
+                <%- include('../components/inputField.ejs', {
+                    type: 'text',
+                    placeholder: 'Usage',
+                    id: 'admin_tracking_links_usage',
+                    errors: [ 'required' ],
+                    features: [
+                        '<button class="button button-primary shadow-2" id="admin_tracking_links_create">Create</button>'
+                    ]
+                }); %>
+            </div>
+
+            <div class="flex column gap-2">
+                <%- include('../components/inputField.ejs', {
+                    type: 'text',
+                    placeholder: 'Search Tracking Link',
+                    id: 'admin_tracking_links_search'
+                }); %>
+
+                <div class="table-container">
+                    <div class="table-header">
+                        <div class="table-row">
+                            <div class="table-column text-left">Raferral</div>
+                            <div class="table-column text-left">User Id</div>
+                            <div class="table-column text-left">Usage</div>
+                            <div class="table-column text-right">Action</div>
+                        </div>
+                    </div>
+
+                    <div class="table-body" id="admin_tracking_links">
+                        <% if(response.settings.tracking_links.list.length > 0){ %>
+                            <% response.settings.tracking_links.list.forEach(function(item){ %>
+                                <div class="table-row">
+                                    <div class="table-column text-left pointer" data-copy="text" data-text="<%= item.referral %>"><%= item.referral %></div>
+                                    <div class="table-column text-left pointer" data-copy="text" data-text="<%= item.userid %>"><%= item.userid %></div>
+                                    <div class="table-column text-left"><%= item.usage %></div>
+
+                                    <div class="table-column full text-right">
+                                        <div class="flex responsive row justify-end gap-1">
+                                            <button class="button button-primary shadow-2" data-copy="text" data-text="<%= item.link %>">Copy link</button>
+                                            <button class="button button-primary shadow-2 admin_tracking_joins_dashboard" data-id="<%= item.id %>">Dashboard</button>
+                                            <button class="button button-danger shadow-2 admin_tracking_links_remove" data-id="<%= item.id %>">Remove</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            <% }); %>
+                        <% } else { %>
+                            <div class="table-row">
+                                <div class="table-column text-center">No data found</div>
+                            </div>
+                        <% } %>
+                    </div>
+
+                    <div class="table-footer">
+                        <div class="flex items-center justify-center bg-secondary p-2">
+                            <div class="pagination-content flex row gap-2" id="pagination_admin_tracking_links">
+                                <div class="pagination-item flex items-center justify-center" data-page="1">«</div>
+
+                                <div class="flex row gap-1">
+                                    <% var imin_page = response.settings.tracking_links.page - 3; %>
+                                    <% var imax_page = response.settings.tracking_links.page + 3; %>
+
+                                    <% var min_page = Math.max(1, imin_page - (imax_page > response.settings.tracking_links.pages ? imax_page - response.settings.tracking_links.pages : 0)); %>
+                                    <% var max_page = Math.min(response.settings.tracking_links.pages, imax_page + (imin_page < 1 ? 1 - imin_page : 0)); %>
+
+                                    <% for(var i = min_page; i <= max_page; i++){ %>
+                                        <div class="pagination-item flex items-center justify-center <% if(response.settings.tracking_links.page == i) { %>active<% } %>" data-page="<%= i %>"><%= i %></div>
+                                    <% } %>
+                                </div>
+
+                                <div class="pagination-item flex items-center justify-center" data-page="<%= response.settings.tracking_links.pages %>">»</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,17 @@
+<div class="chat-message flex column gap-2 relative p-1">
+    <div class="flex row items-center gap-1 relative width-full pl-1">
+        <%- include('./userAvatarSkeleton.ejs', { size: 'medium' }); %>
+
+        <div class="chat-message-header flex column justify-center gap-1">
+            <div class="flex row gap-4 justify-between items-center">
+                <div class="skeleton skeleton-card text-large-box"></div>
+
+                <div class="skeleton skeleton-card text-small-box"></div>
+            </div>
+
+            <div class="skeleton skeleton-card text-medium-box"></div>
+        </div>
+    </div>
+
+    <div class="skeleton skeleton-card chat-message-box"></div>
+</div>

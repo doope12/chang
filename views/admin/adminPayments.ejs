@@ -1,0 +1,259 @@
+<div class="flex column gap-2">
+    <div class="flex column gap-2 bg-card bg-opacity-50 rounded-1 b-l2 p-2">
+        <div class="text-left text-bold font-8">Confirmation Listings</div>
+
+        <div class="flex row gap-2">
+            <button class="button button-accent shadow-2 dashboard-load switch_panel active" data-id="confirmation" data-panel="crypto">Crypto</button>
+            <button class="button button-accent shadow-2 dashboard-load switch_panel" data-id="confirmation" data-panel="steam">Steam</button>
+        </div>
+
+        <div class="switch_content" data-id="confirmation" data-panel="crypto">
+            <div class="table-container">
+                <div class="table-header">
+                    <div class="table-row">
+                        <div class="table-column text-left">Id</div>
+                        <div class="table-column text-left">User Id</div>
+                        <div class="table-column text-left">Amount</div>
+                        <div class="table-column text-left">Currency</div>
+                        <div class="table-column text-left">Date</div>
+                        <div class="table-column text-right">Action</div>
+                    </div>
+                </div>
+
+                <div class="table-body" id="admin_crypto_confirmations">
+                    <% if(response.payments.crypto.list.length > 0){ %>
+                        <% response.payments.crypto.list.forEach(function(item){ %>
+                            <div class="table-row">
+                                <div class="table-column text-left">#<%= item.id %></div>
+                                <div class="table-column text-left pointer" data-copy="text" data-text="<%= item.userid %>"><%= item.userid %></div>
+                                <div class="table-column text-left"><%= item.amount %></div>
+                                <div class="table-column text-left text-upper"><%= item.currency %></div>
+                                <div class="table-column text-left"><%= item.date %></div>
+
+                                <div class="table-column full text-right">
+                                    <div class="flex responsive row justify-end gap-1">
+                                        <button class="button button-primary shadow-2 admin_trades_confirm" data-method="crypto" data-trade="<%= item.id %>">Confirm</button>
+                                        <button class="button button-primary shadow-2 admin_trades_cancel" data-method="crypto" data-trade="<%= item.id %>">Cancel</button>
+                                    </div>
+                                </div>
+                            </div>
+                        <% }); %>
+                    <% } else { %>
+                        <div class="table-row">
+                            <div class="table-column text-center">No data found</div>
+                        </div>
+                    <% } %>
+                </div>
+
+                <div class="table-footer">
+                    <div class="flex items-center justify-center bg-secondary p-2">
+                        <div class="pagination-content flex row gap-2" id="pagination_admin_crypto_confirmations">
+                            <div class="pagination-item flex items-center justify-center" data-page="1">«</div>
+
+                            <div class="flex row gap-1">
+                                <% var imin_page = response.payments.crypto.page - 3; %>
+                                <% var imax_page = response.payments.crypto.page + 3; %>
+
+                                <% var min_page = Math.max(1, imin_page - (imax_page > response.payments.crypto.pages ? imax_page - response.payments.crypto.pages : 0)); %>
+                                <% var max_page = Math.min(response.payments.crypto.pages, imax_page + (imin_page < 1 ? 1 - imin_page : 0)); %>
+
+                                <% for(var i = min_page; i <= max_page; i++){ %>
+                                    <div class="pagination-item flex items-center justify-center <% if(response.payments.crypto.page == i) { %>active<% } %>" data-page="<%= i %>"><%= i %></div>
+                                <% } %>
+                            </div>
+
+                            <div class="pagination-item flex items-center justify-center" data-page="<%= response.payments.crypto.pages %>">»</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="switch_content hidden" data-id="confirmation" data-panel="steam">
+            <div class="table-container">
+                <div class="table-header">
+                    <div class="table-row">
+                        <div class="table-column text-left">Id</div>
+                        <div class="table-column text-left">User Id</div>
+                        <div class="table-column text-left">Amount</div>
+                        <div class="table-column text-left">Items</div>
+                        <div class="table-column text-left">Game</div>
+                        <div class="table-column text-left">Date</div>
+                        <div class="table-column text-right">Action</div>
+                    </div>
+                </div>
+
+                <div class="table-body" id="admin_steam_confirmations">
+                    <% if(response.payments.steam.list.length > 0){ %>
+                        <% response.payments.steam.list.forEach(function(item){ %>
+                            <div class="table-row">
+                                <div class="table-column text-left">#<%= item.id %></div>
+                                <div class="table-column text-left pointer" data-copy="text" data-text="<%= item.userid %>"><%= item.userid %></div>
+                                <div class="table-column text-left"><%= item.amount %></div>
+                                <div class="table-column text-left text-primary pointer admin_trades_items" data-items="<%= item.items %>">View Items</div>
+                                <div class="table-column text-left text-upper"><%= item.game %></div>
+                                <div class="table-column text-left"><%= item.date %></div>
+
+                                <div class="table-column full text-right">
+                                    <div class="flex responsive row justify-end gap-1">
+                                        <button class="button button-primary shadow-2 admin_trades_confirm" data-method="steam" data-trade="<%= item.id %>">Confirm</button>
+                                        <button class="button button-primary shadow-2 admin_trades_cancel" data-method="steam" data-trade="<%= item.id %>">Cancel</button>
+                                    </div>
+                                </div>
+                            </div>
+                        <% }); %>
+                    <% } else { %>
+                        <div class="table-row">
+                            <div class="table-column text-center">No data found</div>
+                        </div>
+                    <% } %>
+                </div>
+
+                <div class="table-footer">
+                    <div class="flex items-center justify-center bg-secondary p-2">
+                        <div class="pagination-content flex row gap-2" id="pagination_admin_steam_confirmations">
+                            <div class="pagination-item flex items-center justify-center" data-page="1">«</div>
+
+                            <div class="flex row gap-1">
+                                <% var imin_page = response.payments.steam.page - 3; %>
+                                <% var imax_page = response.payments.crypto.page + 3; %>
+
+                                <% var min_page = Math.max(1, imin_page - (imax_page > response.payments.crypto.pages ? imax_page - response.payments.crypto.pages : 0)); %>
+                                <% var max_page = Math.min(response.payments.crypto.pages, imax_page + (imin_page < 1 ? 1 - imin_page : 0)); %>
+
+                                <% for(var i = min_page; i <= max_page; i++){ %>
+                                    <div class="pagination-item flex items-center justify-center <% if(response.payments.crypto.page == i) { %>active<% } %>" data-page="<%= i %>"><%= i %></div>
+                                <% } %>
+                            </div>
+
+                            <div class="pagination-item flex items-center justify-center" data-page="<%= response.payments.crypto.pages %>">»</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="flex column gap-2 bg-card bg-opacity-50 rounded-1 b-l2 p-2 width-full">
+        <div class="text-left text-bold font-8">Confirmations Amount</div>
+
+        <div class="text-muted-foreground">The minimum amount that requires manual confirmation by an admin before processing a withdrawal.</div>
+
+        <%- include('../components/inputField.ejs', {
+            type: 'text',
+            placeholder: 'Confirmations Amount',
+            id: 'admin_payments_manually_amount_value',
+            value: response.payments.manually.amount,
+            errors: [ 'required', 'number', 'greater' ],
+            features: [
+                '<button class="button button-primary shadow-2" id="admin_payments_manually_amount_set">Set</button>'
+            ]
+        }); %>
+    </div>
+
+    <div class="flex column items-start gap-2 bg-card bg-opacity-50 rounded-1 b-l2 p-2 width-full">
+        <div class="text-left text-bold font-8">Crypto Confirmations</div>
+
+        <div class="text-muted-foreground">If this is enabled, an admin must to confirm manually the Crypto withdrawals before processing.</div>
+
+        <%- include('../components/switchField.ejs', {
+            placeholder: 'Crypto Confirmations',
+            classes: [ 'admin_switch_settings' ],
+            attributes: [
+                { name: 'data-settings', value: 'payments_manually_enable_crypto' }
+            ],
+            checked: response.payments.manually.enable.crypto
+        }); %>
+    </div>
+
+    <div class="flex column items-start gap-2 bg-card bg-opacity-50 rounded-1 b-l2 p-2 width-full">
+        <div class="text-left text-bold font-8">Steam Confirmations</div>
+
+        <div class="text-muted-foreground">If this is enabled, an admin must to confirm manually the Steam withdrawals before processing.</div>
+
+        <%- include('../components/switchField.ejs', {
+            placeholder: 'Steam Confirmations',
+            classes: [ 'admin_switch_settings' ],
+            attributes: [
+                { name: 'data-settings', value: 'payments_manually_enable_steam' }
+            ],
+            checked: response.payments.manually.enable.steam
+        }); %>
+    </div>
+
+    <div class="flex column items-start gap-2 bg-card bg-opacity-50 rounded-1 b-l2 p-2 width-full">
+        <div class="text-left text-bold font-8">Steam Deposits Methods</div>
+
+        <div class="text-muted-foreground">Enable or disable Steam methods to control their availability for deposits.</div>
+
+        <div class="flex row wrap gap-2">
+            <% response.payments.enable.steam.forEach(function(item){ %>
+                <%- include('../components/switchField.ejs', {
+                    placeholder: item.name,
+                    classes: [ 'admin_switch_settings' ],
+                    attributes: [
+                        { name: 'data-settings', value: 'payments_methods_steam_' + item.method + '_enable_deposit' }
+                    ],
+                    checked: item.enable.deposit
+                }); %>
+            <% }); %>
+        </div>
+    </div>
+
+    <div class="flex column items-start gap-2 bg-card bg-opacity-50 rounded-1 b-l2 p-2 width-full">
+        <div class="text-left text-bold font-8">Steam Withdraw Methods</div>
+
+        <div class="text-muted-foreground">Enable or disable Steam methods to control their availability for withdrawals.</div>
+
+        <div class="flex row wrap gap-2">
+            <% response.payments.enable.steam.forEach(function(item){ %>
+                <%- include('../components/switchField.ejs', {
+                    placeholder: item.name,
+                    classes: [ 'admin_switch_settings' ],
+                    attributes: [
+                        { name: 'data-settings', value: 'payments_methods_steam_' + item.method + '_enable_withdraw' }
+                    ],
+                    checked: item.enable.withdraw
+                }); %>
+            <% }); %>
+        </div>
+    </div>
+
+    <div class="flex column items-start gap-2 bg-card bg-opacity-50 rounded-1 b-l2 p-2 width-full">
+        <div class="text-left text-bold font-8">Crypto Deposits Methods</div>
+
+        <div class="text-muted-foreground">Enable or disable Crypto methods to control their availability for deposits.</div>
+
+        <div class="flex row wrap gap-2">
+            <% response.payments.enable.crypto.forEach(function(item){ %>
+                <%- include('../components/switchField.ejs', {
+                    placeholder: item.name,
+                    classes: [ 'admin_switch_settings' ],
+                    attributes: [
+                        { name: 'data-settings', value: 'payments_methods_crypto_' + item.method + '_enable_deposit' }
+                    ],
+                    checked: item.enable.deposit
+                }); %>
+            <% }); %>
+        </div>
+    </div>
+
+    <div class="flex column items-start gap-2 bg-card bg-opacity-50 rounded-1 b-l2 p-2 width-full">
+        <div class="text-left text-bold font-8">Crypto Withdraw Methods</div>
+
+        <div class="text-muted-foreground">Enable or disable Crypto methods to control their availability for withdrawals.</div>
+
+        <div class="flex row wrap gap-2">
+            <% response.payments.enable.crypto.forEach(function(item){ %>
+                <%- include('../components/switchField.ejs', {
+                    placeholder: item.name,
+                    classes: [ 'admin_switch_settings' ],
+                    attributes: [
+                        { name: 'data-settings', value: 'payments_methods_crypto_' + item.method + '_enable_withdraw' }
+                    ],
+                    checked: item.enable.withdraw
+                }); %>
+            <% }); %>
+        </div>
+    </div>
+</div>

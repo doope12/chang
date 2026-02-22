@@ -1,0 +1,36 @@
+<div class="flex column gap-1">
+	<div class="flex justify-between gap-2">
+		<a href="/deposit"><button class="button button-accent shadow-2"><i class="fa fa-arrow-left mr-1"></i> Back to Options</button></a>
+
+        <div class="flex row items-center gap-2">
+            <button class="button button-accent shadow-2" data-modal="show" data-id="#modal_steam_webapi_token"><i class="fa fa-info-circle mr-1"></i> Missing items?</button>
+            <button class="button button-primary shadow-2" id="refresh_inventory">Refresh</button>
+	    </div>
+	</div>
+
+	<div class="flex gap-1">
+		<%- include('./components/inputField.ejs', {
+            type: 'text',
+            placeholder: 'Search Item',
+            id: 'items_search'
+        }); %>
+
+		<%- include('./components/dropdownField.ejs', {
+            type: 'bottom',
+            placeholder: 'Order by',
+            id: 'items_order',
+            items: [
+                { name: 'Price descending', value: 0 },
+                { name: 'Price acending', value: 1 },
+                { name: 'Name A-Z', value: 2 },
+                { name: 'Name Z-A', value: 3 }
+            ]
+        }); %>
+	</div>
+
+	<div class="height-full payment-skins-list" id="list_items">
+        <% for(var i = 0; i < 100; i++){ %>
+            <%- include('./components/paymentSkinDepositSkeleton.ejs'); %>
+        <% } %>
+    </div>
+</div>

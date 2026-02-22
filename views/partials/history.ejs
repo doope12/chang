@@ -1,0 +1,26 @@
+<div class="bet-history flex column items-center gap-2">
+	<div class="bet-select flex row items-center justify-center">
+		<button class="button history-load active" data-type="all_bets">All bets</button>
+		<button class="button history-load" data-type="big_bets">Big bets</button>
+		<% if(page != 'home') { %><button class="button history-load" data-type="game_bets">Game bets</button><% } %>
+		<button class="button history-load" data-type="my_bets">My bets</button>
+	</div>
+
+	<div class="table-container width-full">
+		<div class="table-header">
+			<div class="table-row">
+				<div class="table-column text-left">User</div>
+				<div class="table-column text-left">Game</div>
+				<div class="table-column text-left">Wager</div>
+				<div class="table-column text-left">Multiplier</div>
+				<div class="table-column text-right">Payout</div>
+			</div>
+		</div>
+
+		<div class="table-body" id="history_list">
+			<% for(var i = 0; i < 10; i++){ %>
+                <%- include('../components/liveHistorySkeleton.ejs'); %>
+            <% } %>
+		</div>
+	</div>
+</div>
